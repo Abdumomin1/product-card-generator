@@ -24,7 +24,7 @@
                     colors: {
                         egger: {
                             blue: '#18354A',
-                            cream: '#F4F3EA',
+                            cream: '#F5F6EC',
                             yellow: '#F3C95B',
                             red: '#EE3124',
                             green: '#0D7A11',
@@ -36,6 +36,36 @@
         }
     </script>
     <style>
+        /* Локальные шрифты Lato для точного рендера на HTML5 Canvas */
+        @font-face {
+            font-family: 'Lato';
+            src: url('./Lato-BlackItalic.ttf') format('truetype');
+            font-weight: 900;
+            font-style: italic;
+            font-display: block;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('./Lato-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: block;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('./Lato-BoldItalic.ttf') format('truetype');
+            font-weight: 700;
+            font-style: italic;
+            font-display: block;
+        }
+        @font-face {
+            font-family: 'Lato';
+            src: url('./Lato-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: block;
+        }
+
         /* Кастомный скроллбар */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #1e293b; }
@@ -407,7 +437,7 @@
                 <div class="flex items-center gap-2.5">
                     <i class="ph-fill ph-Stack text-amber-400 text-2xl"></i>
                     <div>
-                        <h3 class="font-bold text-base text-white">Привязка твоих файлов «Шаблон 1.png», «Шаблон 2.png» и шрифтов</h3>
+                        <h3 class="font-bold text-base text-white">Привязка файлов «template_no_bevel.png», «template_bevel.png» и шрифтов</h3>
                         <p class="text-xs text-slate-400">Загрузи их один раз — они сохранятся в памяти твоего браузера навсегда</p>
                     </div>
                 </div>
@@ -417,7 +447,7 @@
             </div>
 
             <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 text-xs text-amber-200 leading-relaxed">
-                <strong>Как это работает:</strong> В приложение уже встроен точный векторный шаблон ЭГГЕР, поэтому оно работает сразу. Но если ты выберешь здесь свои файлы <code class="bg-slate-950 px-1.5 py-0.5 rounded">Шаблон 1.png</code> и <code class="bg-slate-950 px-1.5 py-0.5 rounded">Шаблон 2.png</code> (или положишь их рядом с <code class="bg-slate-950 px-1.5 py-0.5 rounded">index.html</code> на GitHub), генератор будет накладывать именно твои оригинальные PNG-файлы, аккуратно закрашивая старые надписи кремовым цветом <code class="bg-slate-950 px-1 py-0.5 rounded">#F4F3EA</code> и вписывая новые!
+                <strong>Как это работает:</strong> Генератор автоматически подгружает оригинальные PNG-шаблоны <code class="bg-slate-950 px-1.5 py-0.5 rounded">template_no_bevel.png</code> и <code class="bg-slate-950 px-1.5 py-0.5 rounded">template_bevel.png</code> из папки репозитория, аккуратно закрашивая старые надписи кремовым цветом <code class="bg-slate-950 px-1 py-0.5 rounded">#F5F6EC</code> и вписывая новые!
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -425,13 +455,13 @@
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <span class="text-xs font-bold text-white">Шаблон 1.png (Без Фаски)</span>
-                            <span id="tpl1Badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Встроенный</span>
+                            <span class="text-xs font-bold text-white">template_no_bevel.png (Без Фаски)</span>
+                            <span id="tpl1Badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Загрузка...</span>
                         </div>
                         <p class="text-[11px] text-slate-400 mb-3">Используется автоматически, когда выбран режим «Без Фаски».</p>
                     </div>
                     <label class="cursor-pointer py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-center text-amber-300 transition block">
-                        <i class="ph-bold ph-UploadSimple mr-1"></i> Выбрать Шаблон 1.png
+                        <i class="ph-bold ph-UploadSimple mr-1"></i> Выбрать template_no_bevel.png
                         <input type="file" accept="image/png" class="hidden" onchange="uploadCustomTemplate(1, event)">
                     </label>
                 </div>
@@ -440,13 +470,13 @@
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <span class="text-xs font-bold text-white">Шаблон 2.png (С фаской V4)</span>
-                            <span id="tpl2Badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Встроенный</span>
+                            <span class="text-xs font-bold text-white">template_bevel.png (С фаской V4)</span>
+                            <span id="tpl2Badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Загрузка...</span>
                         </div>
                         <p class="text-[11px] text-slate-400 mb-3">Используется автоматически, когда выбран режим «С фаской».</p>
                     </div>
                     <label class="cursor-pointer py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-center text-amber-300 transition block">
-                        <i class="ph-bold ph-UploadSimple mr-1"></i> Выбрать Шаблон 2.png
+                        <i class="ph-bold ph-UploadSimple mr-1"></i> Выбрать template_bevel.png
                         <input type="file" accept="image/png" class="hidden" onchange="uploadCustomTemplate(2, event)">
                     </label>
                 </div>
@@ -547,11 +577,16 @@
             setupDragAndDrop();
             updateBevelButtonsUI();
 
-            // 1. Создаем реалистичную дефолтную текстуру дуба (как на EHL039 Дуб паркетный),
-            // чтобы карточка выглядела на 100% готовой сразу при открытии
-            state.decorImage = createProceduralOakTexture();
+            // 1. Загружаем дефолтный декор EHL039 Дуб паркетный.jpg (или процедурную текстуру, если файл не найден)
+            const defaultDecor = await tryFetchImage('./EHL039 Дуб паркетный.jpg');
+            if (defaultDecor) {
+                state.decorImage = defaultDecor;
+                document.getElementById('titleInput').value = 'EHL039 Дуб паркетный';
+            } else {
+                state.decorImage = createProceduralOakTexture();
+            }
 
-            // 2. Пробуем загрузить сохраненные шаблоны из localStorage или напрямую из папки GitHub Pages
+            // 2. Загружаем реальные PNG-шаблоны (template_no_bevel.png и template_bevel.png) и локальные шрифты Lato
             await tryLoadTemplates();
 
             // 3. Дожидаемся полной загрузки веб-шрифтов Lato и отрисовываем холст
@@ -572,12 +607,12 @@
                 state.template1Image = await loadImageFromSrc(savedTpl1);
                 updateTemplateBadge(1, 'Загружен PNG');
             } else {
-                // Пробуем подтянуть из этой же папки на GitHub Pages
-                for (const path of ['./Шаблон 1.png', './template_no_bevel.png']) {
+                // Подтягиваем template_no_bevel.png из корня репозитория
+                for (const path of ['./template_no_bevel.png', './Шаблон 1.png']) {
                     const img = await tryFetchImage(path);
                     if (img) {
                         state.template1Image = img;
-                        updateTemplateBadge(1, 'Из папки репо');
+                        updateTemplateBadge(1, 'template_no_bevel.png');
                         break;
                     }
                 }
@@ -587,34 +622,38 @@
                 state.template2Image = await loadImageFromSrc(savedTpl2);
                 updateTemplateBadge(2, 'Загружен PNG');
             } else {
-                for (const path of ['./Шаблон 2.png', './template_bevel.png']) {
+                // Подтягиваем template_bevel.png из корня репозитория
+                for (const path of ['./template_bevel.png', './Шаблон 2.png']) {
                     const img = await tryFetchImage(path);
                     if (img) {
                         state.template2Image = img;
-                        updateTemplateBadge(2, 'Из папки репо');
+                        updateTemplateBadge(2, 'template_bevel.png');
                         break;
                     }
                 }
             }
 
-            // Попытка подхватить локальные .ttf из папки репозитория, если они там лежат
-            tryLoadRepoFont('Lato', './Lato-BlackItalic.ttf', { weight: '900', style: 'italic' });
-            tryLoadRepoFont('Lato', './Lato-Bold.ttf', { weight: '700', style: 'normal' });
-            tryLoadRepoFont('Lato', './Lato-BoldItalic.ttf', { weight: '700', style: 'italic' });
-            tryLoadRepoFont('Lato', './Lato-Regular.ttf', { weight: '400', style: 'normal' });
+            const statusBadge = document.getElementById('templateStatusBadge');
+            if (statusBadge && (state.template1Image || state.template2Image)) {
+                statusBadge.textContent = 'PNG Шаблоны активны';
+            }
+
+            // Гарантированная подгрузка локальных .ttf через Canvas FontFace API
+            await Promise.all([
+                tryLoadRepoFont('Lato', './Lato-BlackItalic.ttf', { weight: '900', style: 'italic' }),
+                tryLoadRepoFont('Lato', './Lato-Bold.ttf', { weight: '700', style: 'normal' }),
+                tryLoadRepoFont('Lato', './Lato-BoldItalic.ttf', { weight: '700', style: 'italic' }),
+                tryLoadRepoFont('Lato', './Lato-Regular.ttf', { weight: '400', style: 'normal' })
+            ]);
         }
 
         async function tryLoadRepoFont(family, url, descriptors) {
             try {
-                const res = await fetch(url, { method: 'HEAD' });
-                if (res.ok) {
-                    const font = new FontFace(family, `url(${encodeURI(url)})`, descriptors);
-                    const loaded = await font.load();
-                    document.fonts.add(loaded);
-                    renderCard();
-                }
+                const font = new FontFace(family, `url(${encodeURI(url)})`, descriptors);
+                const loaded = await font.load();
+                document.fonts.add(loaded);
             } catch (e) {
-                // Игнорируем, если локального файла нет рядом — работает Google Fonts Lato
+                // Игнорируем, если локального файла нет рядом — работает @font-face / Google Fonts Lato
             }
         }
 
@@ -733,49 +772,55 @@
                 : 'Шаблон 1 (Без Фаски)';
         }
 
-        // Закраска старого текста на пользовательских PNG-шаблонах (Шаблон 1.png / Шаблон 2.png)
+        // Закраска старого текста на пользовательских PNG-шаблонах (template_no_bevel.png / template_bevel.png)
         function maskBakedTemplateText(ctx, hasBevel) {
             const debug = document.getElementById('debugMasksToggle').checked;
-            const creamColor = '#F4F3EA';
+            const creamColor = '#F5F6EC';
+            const bevelInner = document.getElementById('bevelInnerInput').value.trim().toUpperCase();
 
             // Выверенные до пикселя прямоугольники старого текста на шаблонах 1000x1000
             const masks = [
                 // Заголовок "EHL135 Дуб Репино"
-                { x: 160, y: 804, w: 680, h: 43 },
+                { x: 160, y: 806, w: 680, h: 42 },
 
-                // Иконка 1 (Толщина): текст "8 мм" внутри над стрелкой (стрелка лежит на y: 903..930)
-                { x: 75, y: 873, w: 70, h: 28 },
+                // Иконка 1 (Толщина): текст "8 мм" внутри над стрелкой (стрелка лежит на y: 905..931)
+                { x: 80, y: 883, w: 57, h: 20 },
                 // Иконка 1: нижняя подпись "Толщина / 8мм"
-                { x: 42, y: 952, w: 126, h: 45 },
+                { x: 45, y: 955, w: 120, h: 42 },
 
                 // Иконка 2 (Класс нагрузки): верхняя подпись "Класс Нагрузки / 32-33 Класс"
-                { x: 168, y: 856, w: 146, h: 42 },
-                // Иконка 2: текст внутри капли "32/33 / КЛАСС"
-                { x: 196, y: 912, w: 72, h: 60 },
+                { x: 168, y: 858, w: 146, h: 40 },
+                // Иконка 2: число "32/33" внутри капли (сужено сверху, чтобы не задеть дугу рамки)
+                { x: 204, y: 919, w: 52, h: 29 },
+                // Иконка 2: слово "КЛАСС" внутри капли
+                { x: 199, y: 953, w: 62, h: 15 },
 
                 // Иконка 3 (AC4/AC5): внутри капли
-                { x: 327, y: 882, w: 76, h: 44 },
+                { x: 328, y: 890, w: 71, h: 28 },
                 // Иконка 3: нижняя подпись "Износостойкость / AC4-5 Класс"
-                { x: 292, y: 950, w: 158, h: 46 },
+                { x: 292, y: 955, w: 158, h: 42 },
 
                 // Иконка 4 (Эко E1 / КМ5): верхняя подпись "Класс Эко / Безопасности"
-                { x: 446, y: 856, w: 132, h: 42 },
+                { x: 448, y: 858, w: 128, h: 40 },
                 // Иконка 4: зеленый текст "E1" внутри капли
-                { x: 470, y: 915, w: 72, h: 62 },
+                { x: 475, y: 925, w: 62, h: 42 },
 
                 // Иконка 5 (Влагостойкий): нижняя подпись
-                { x: 575, y: 954, w: 146, h: 43 },
+                { x: 575, y: 960, w: 146, h: 36 },
 
                 // Иконка 6 (Фаска): верхняя подпись "Без Фаски" / "С фаской"
-                { x: 722, y: 864, w: 116, h: 31 },
+                { x: 725, y: 872, w: 110, h: 24 },
 
                 // Иконка 7 (CLIC it): нижняя подпись
-                { x: 855, y: 955, w: 118, h: 40 }
+                { x: 855, y: 960, w: 118, h: 36 }
             ];
 
-            // Если включен Шаблон 2 (С фаской), маскируем также индекс "V4" внутри иконки, чтобы писать свой
-            if (hasBevel) {
-                masks.push({ x: 755, y: 912, w: 42, h: 29 });
+            // Если включен Шаблон 2 (С фаской) и индекс отличается от заводского "V4",
+            // аккуратно очищаем "V4" не задевая линии скоса плит (y >= 932)
+            if (hasBevel && bevelInner !== 'V4') {
+                masks.push({ x: 758, y: 914, w: 34, h: 17 });
+                masks.push({ x: 763, y: 931, w: 28, h: 4 });
+                masks.push({ x: 785, y: 935, w: 8, h: 4 });
             }
 
             masks.forEach(m => {
@@ -814,56 +859,56 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            // 1. ЦЕНТРАЛЬНЫЙ ЗАГОЛОВОК (Lato Black Italic)
+            // 1. ЦЕНТРАЛЬНЫЙ ЗАГОЛОВОК (Lato Black Italic, #18354A, Y=824)
             ctx.fillStyle = darkBlue;
-            ctx.font = 'italic 900 38px "Lato", sans-serif';
-            ctx.fillText(title, 500, 825);
+            ctx.font = 'italic 900 37px "Lato", sans-serif';
+            ctx.fillText(title, 500, 824);
 
             // 2. ИКОНКА 1: ТОЛЩИНА
-            // Внутри капли над стрелкой: "8 мм"
-            ctx.font = 'italic 900 25px "Lato", sans-serif';
-            ctx.fillText(`${thickness} мм`, 110, 890);
+            // Внутри капли над стрелкой: "X мм"
+            ctx.font = 'italic 900 24.5px "Lato", sans-serif';
+            ctx.fillText(`${thickness} мм`, 108, 893);
 
-            // Под каплей: "Толщина" / "8мм"
+            // Под каплей: "Толщина" / "Xмм"
             ctx.font = 'italic 900 18.5px "Lato", sans-serif';
             ctx.fillText('Толщина', 104, 964);
-            ctx.fillText(`${thickness}мм`, 104, 985);
+            ctx.fillText(`${thickness}мм`, 104, 983);
 
             // 3. ИКОНКА 2: КЛАСС НАГРУЗКИ
-            // Над каплей: "Класс Нагрузки" / "33 Класс"
+            // Над каплей: "Класс Нагрузки" / "XX Класс"
             ctx.font = 'italic 900 18px "Lato", sans-serif';
-            ctx.fillText('Класс Нагрузки', 242, 868);
-            ctx.fillText(`${loadClass} Класс`, 242, 889);
+            ctx.fillText('Класс Нагрузки', 242, 869);
+            ctx.fillText(`${loadClass} Класс`, 242, 888);
 
-            // Внутри капли: "33" и "КЛАСС"
-            ctx.font = 'normal 700 34px "Lato", sans-serif';
-            ctx.fillText(loadClass, 230, 932);
-            ctx.font = 'normal 400 18px "Lato", sans-serif';
-            ctx.fillText('КЛАСС', 231, 958);
+            // Внутри капли: "XX" и "КЛАСС"
+            ctx.font = 'normal 700 36px "Lato", sans-serif';
+            ctx.fillText(loadClass, 228, 934);
+            ctx.font = 'normal 400 18.5px "Lato", sans-serif';
+            ctx.fillText('КЛАСС', 230, 961);
 
             // 4. ИКОНКА 3: ИЗНОСОСТОЙКОСТЬ (AC4 / AC5)
-            // Внутри капли: "AC5"
-            ctx.font = 'normal 700 34px "Lato", sans-serif';
-            ctx.fillText(acRating, 365, 905);
+            // Внутри капли: "ACX"
+            ctx.font = 'normal 700 36px "Lato", sans-serif';
+            ctx.fillText(acRating, 362, 905);
 
-            // Под каплей: "Износостойкость" / "AC5 Класс"
+            // Под каплей: "Износостойкость" / "ACX Класс"
             ctx.font = 'italic 900 18.5px "Lato", sans-serif';
-            ctx.fillText('Износостойкость', 371, 962);
-            ctx.fillText(`${acRating} Класс`, 371, 984);
+            ctx.fillText('Износостойкость', 371, 964);
+            ctx.fillText(`${acRating} Класс`, 371, 983);
 
             // 5. ИКОНКА 4: ЭКО БЕЗОПАСНОСТЬ (E1) / ПОЖАРНАЯ (KM5) / ГАРАНТИЯ
             ctx.fillStyle = darkBlue;
             ctx.font = 'italic 900 18px "Lato", sans-serif';
-            ctx.fillText(ecoLine1, 512, 868);
-            ctx.fillText(ecoLine2, 512, 889);
+            ctx.fillText(ecoLine1, 512, 869);
+            ctx.fillText(ecoLine2, 512, 888);
 
             // Внутри капли зеленым цветом (#0D7A11)
             ctx.fillStyle = ecoGreen;
             if (ecoValue.length <= 2) {
-                ctx.font = 'normal 900 50px "Lato", sans-serif';
-                ctx.fillText(ecoValue, 507, 947);
+                ctx.font = 'normal 900 52px "Lato", sans-serif';
+                ctx.fillText(ecoValue, 506, 948);
             } else if (ecoValue.length <= 4) {
-                ctx.font = 'normal 900 30px "Lato", sans-serif';
+                ctx.font = 'normal 900 32px "Lato", sans-serif';
                 ctx.fillText(ecoValue, 505, 947);
             } else {
                 // Например "25 лет" в 2 строки или компактно
@@ -872,7 +917,7 @@
                     ctx.font = 'normal 900 30px "Lato", sans-serif';
                     ctx.fillText(parts[0], 505, 935);
                     ctx.font = 'normal 700 18px "Lato", sans-serif';
-                    ctx.fillText(parts[1], 505, 960);
+                    ctx.fillText(parts[1], 505, 959);
                 } else {
                     ctx.font = 'normal 900 22px "Lato", sans-serif';
                     ctx.fillText(ecoValue, 505, 947);
@@ -883,11 +928,11 @@
             ctx.fillStyle = darkBlue;
             ctx.font = 'italic 900 18.5px "Lato", sans-serif';
             if (waterBottom2) {
-                ctx.fillText(waterBottom1, 648, 963);
+                ctx.fillText(waterBottom1, 647, 964);
                 ctx.fillStyle = '#0369A1';
-                ctx.fillText(waterBottom2, 648, 985);
+                ctx.fillText(waterBottom2, 647, 983);
             } else {
-                ctx.fillText(waterBottom1, 648, 970);
+                ctx.fillText(waterBottom1, 647, 971);
             }
 
             // Если указан часовой бейдж (например "24ч", "48ч", "72ч", "100ч")
@@ -906,26 +951,30 @@
             // 7. ИКОНКА 6: ФАСКА (С фаской V4 / Без Фаски)
             ctx.fillStyle = darkBlue;
             ctx.font = 'italic 900 18.5px "Lato", sans-serif';
-            ctx.fillText(bevelLabel, 780, 882);
+            ctx.fillText(bevelLabel, 781, 882);
 
             if (state.hasBevel && bevelInner) {
-                // В Шаблоне 2 рисуем "V" крупнее и "4" чуть меньше, один в один как в оригинале
-                ctx.fillStyle = darkBlue;
-                if (bevelInner.toUpperCase() === 'V4') {
-                    ctx.font = 'normal 700 31px "Lato", sans-serif';
-                    ctx.fillText('V', 769, 928);
-                    ctx.font = 'normal 700 23px "Lato", sans-serif';
-                    ctx.fillText('4', 786, 931);
-                } else {
-                    ctx.font = 'normal 700 26px "Lato", sans-serif';
-                    ctx.fillText(bevelInner, 776, 928);
+                // Если загружен оригинальный PNG template_bevel.png и выбран "V4", оставляем заводской "V4" нетронутым;
+                // иначе отрисовываем поверх
+                const hasRealBevelTpl = Boolean(state.template2Image);
+                if (!(hasRealBevelTpl && bevelInner.toUpperCase() === 'V4')) {
+                    ctx.fillStyle = darkBlue;
+                    if (bevelInner.toUpperCase() === 'V4') {
+                        ctx.font = 'normal 700 31px "Lato", sans-serif';
+                        ctx.fillText('V', 770, 926);
+                        ctx.font = 'normal 700 23px "Lato", sans-serif';
+                        ctx.fillText('4', 786, 929);
+                    } else {
+                        ctx.font = 'normal 700 24px "Lato", sans-serif';
+                        ctx.fillText(bevelInner, 776, 925);
+                    }
                 }
             }
 
             // 8. ИКОНКА 7: ЗАМКОВОЕ СОЕДИНЕНИЕ (CLIC it)
             ctx.fillStyle = darkBlue;
             ctx.font = 'italic 900 18.5px "Lato", sans-serif';
-            ctx.fillText(lockName, 914, 970);
+            ctx.fillText(lockName, 914, 971);
         }
 
         // ============================================================================
