@@ -1,0 +1,148 @@
+{
+  "brands": {
+    "Egger": {
+      "id": "Egger",
+      "name": "Egger",
+      "logoText": "Э Г Г Е Р",
+      "accentColor": "#F04E45",
+      "defaultCountry": "Россия / Германия",
+      "countryBadgeLines": ["Сделано", "в России"],
+      "countryFlagColors": ["#E5E7EB", "#0095FF", "#FF0000"],
+      "supportedLockTypes": ["CLIC it!", "UNI fit!", "Just Click!"],
+      "defaultLock": "CLIC it!",
+      "categories": ["laminate"],
+      "defaultCategory": "laminate",
+      "templates": {
+        "no_bevel": "assets/templates/egger_no_bevel.png",
+        "bevel": "assets/templates/egger_bevel_v4.png"
+      },
+      "officialDomains": ["egger.com"]
+    },
+    "AGT": {
+      "id": "AGT",
+      "name": "AGT",
+      "logoText": "A G T",
+      "accentColor": "#E30613",
+      "defaultCountry": "Турция",
+      "countryBadgeLines": ["Сделано", "в Турции"],
+      "countryFlagColors": ["#E30613", "#FFFFFF", "#E30613"],
+      "supportedLockTypes": ["Uniclic"],
+      "defaultLock": "Uniclic",
+      "categories": ["laminate"],
+      "defaultCategory": "laminate",
+      "templates": {
+        "no_bevel": "assets/templates/agt_no_bevel.png",
+        "bevel": "assets/templates/agt_bevel_v4.png"
+      },
+      "officialDomains": ["agt.com.tr"]
+    },
+    "Swiss Krono": {
+      "id": "Swiss Krono",
+      "name": "Swiss Krono",
+      "logoText": "SWISS KRONO",
+      "accentColor": "#D4002A",
+      "defaultCountry": "Швейцария / Россия",
+      "countryBadgeLines": ["Швейцарское", "качество"],
+      "countryFlagColors": ["#D4002A", "#FFFFFF", "#0095FF"],
+      "supportedLockTypes": ["5G", "Angle-Angle", "Double Clic", "Aqua Lock"],
+      "defaultLock": "5G",
+      "categories": ["laminate"],
+      "defaultCategory": "laminate",
+      "templates": {
+        "no_bevel": "assets/templates/swisskrono_no_bevel.png",
+        "bevel": "assets/templates/swisskrono_bevel_v4.png"
+      },
+      "officialDomains": ["swisskrono.com"]
+    },
+    "Kronotex": {
+      "id": "Kronotex",
+      "name": "Kronotex",
+      "logoText": "KRONOTEX",
+      "accentColor": "#005596",
+      "defaultCountry": "Германия",
+      "countryBadgeLines": ["Сделано", "в Германии"],
+      "countryFlagColors": ["#1F2937", "#DD0000", "#FFCE00"],
+      "supportedLockTypes": ["5G", "Clic"],
+      "defaultLock": "5G",
+      "categories": ["laminate"],
+      "defaultCategory": "laminate",
+      "templates": {
+        "no_bevel": "assets/templates/kronotex_no_bevel.png",
+        "bevel": "assets/templates/kronotex_bevel_v4.png"
+      },
+      "officialDomains": ["kronotex.com", "kronoflooring.com"]
+    },
+    "Kronopol": {
+      "id": "Kronopol",
+      "name": "Kronopol",
+      "logoText": "KRONOPOL",
+      "accentColor": "#C8102E",
+      "defaultCountry": "Польша",
+      "countryBadgeLines": ["Сделано", "в Польше"],
+      "countryFlagColors": ["#FFFFFF", "#DC143C", "#DC143C"],
+      "supportedLockTypes": ["5G", "Angle-Angle", "Aqua Zero"],
+      "defaultLock": "5G",
+      "categories": ["laminate"],
+      "defaultCategory": "laminate",
+      "templates": {
+        "no_bevel": "assets/templates/kronopol_no_bevel.png",
+        "bevel": "assets/templates/kronopol_bevel_v4.png"
+      },
+      "officialDomains": ["kronopol.pl", "swisskrono.com"]
+    },
+    "Ultrafloor": {
+      "id": "Ultrafloor",
+      "name": "Ultrafloor",
+      "logoText": "ULTRAFLOOR",
+      "accentColor": "#0284C7",
+      "defaultCountry": "Россия / Китай",
+      "countryBadgeLines": ["Стандарт", "Качества"],
+      "countryFlagColors": ["#E5E7EB", "#0095FF", "#FF0000"],
+      "supportedLockTypes": ["Uniclic"],
+      "defaultLock": "Uniclic",
+      "categories": ["laminate"],
+      "defaultCategory": "laminate",
+      "templates": {
+        "no_bevel": "assets/templates/ultrafloor_bevel_v4.png",
+        "bevel": "assets/templates/ultrafloor_bevel_v4.png"
+      },
+      "officialDomains": []
+    },
+    "Бамонт": {
+      "id": "Бамонт",
+      "name": "Бамонт",
+      "logoText": "Б А М О Н Т",
+      "accentColor": "#B45309",
+      "defaultCountry": "Россия",
+      "countryBadgeLines": ["Сделано", "в России"],
+      "countryFlagColors": ["#E5E7EB", "#0095FF", "#FF0000"],
+      "supportedLockTypes": ["Uniclic", "Lock"],
+      "defaultLock": "Uniclic",
+      "categories": ["laminate"],
+      "defaultCategory": "laminate",
+      "templates": {
+        "no_bevel": "assets/templates/bamont_bevel_v4.png",
+        "bevel": "assets/templates/bamont_bevel_v4.png"
+      },
+      "officialDomains": []
+    },
+    "Паркет": {
+      "id": "Паркет",
+      "name": "Паркет / Инженерная доска",
+      "logoText": "WOOD PARQUET",
+      "accentColor": "#92400E",
+      "defaultCountry": "Россия / Европа",
+      "countryBadgeLines": ["Натуральное", "дерево 100%"],
+      "countryFlagColors": ["#16A34A", "#92400E", "#F59E0B"],
+      "supportedLockTypes": ["5G (Välinge)", "Barclick", "T&G (Шип-паз)"],
+      "defaultLock": "5G (Välinge)",
+      "categories": ["parquet"],
+      "defaultCategory": "parquet",
+      "templates": {
+        "no_bevel": "assets/templates/parquet_default_v4.png",
+        "bevel": "assets/templates/parquet_default_v4.png"
+      },
+      "officialDomains": []
+    }
+  }
+}

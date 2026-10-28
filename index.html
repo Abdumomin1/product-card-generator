@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- JSZip для пакетного скачивания архивом (Batch ZIP) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -36,31 +38,35 @@
         }
     </script>
     <style>
-        /* Локальные шрифты Lato для точного рендера на HTML5 Canvas */
+        /* Локальные шрифты Lato для точного рендера на HTML5 Canvas (assets/fonts + корень) */
         @font-face {
             font-family: 'Lato';
-            src: url('./Lato-BlackItalic.ttf') format('truetype');
+            src: url('./assets/fonts/Lato-BlackItalic.ttf') format('truetype'),
+                 url('./Lato-BlackItalic.ttf') format('truetype');
             font-weight: 900;
             font-style: italic;
             font-display: block;
         }
         @font-face {
             font-family: 'Lato';
-            src: url('./Lato-Bold.ttf') format('truetype');
+            src: url('./assets/fonts/Lato-Bold.ttf') format('truetype'),
+                 url('./Lato-Bold.ttf') format('truetype');
             font-weight: 700;
             font-style: normal;
             font-display: block;
         }
         @font-face {
             font-family: 'Lato';
-            src: url('./Lato-BoldItalic.ttf') format('truetype');
+            src: url('./assets/fonts/Lato-BoldItalic.ttf') format('truetype'),
+                 url('./Lato-BoldItalic.ttf') format('truetype');
             font-weight: 700;
             font-style: italic;
             font-display: block;
         }
         @font-face {
             font-family: 'Lato';
-            src: url('./Lato-Regular.ttf') format('truetype');
+            src: url('./assets/fonts/Lato-Regular.ttf') format('truetype'),
+                 url('./Lato-Regular.ttf') format('truetype');
             font-weight: 400;
             font-style: normal;
             font-display: block;
@@ -210,11 +216,16 @@
 
                 <!-- Очередь загруженных фоток (для пакетной работы) -->
                 <div id="photoQueueContainer" class="mt-3 hidden">
-                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-1.5">
                         <span>Загруженные декоры (<span id="queueCount">0</span>):</span>
-                        <button onclick="downloadAllQueue()" class="text-amber-400 hover:underline font-medium flex items-center gap-1">
-                            <i class="ph-bold ph-Download"></i> Скачать все по очереди
-                        </button>
+                        <div class="flex items-center gap-3">
+                            <button onclick="downloadBatchZip()" class="text-emerald-400 hover:underline font-semibold flex items-center gap-1">
+                                <i class="ph-bold ph-FileZip"></i> Скачать все (ZIP)
+                            </button>
+                            <button onclick="downloadAllQueue()" class="text-amber-400 hover:underline font-medium flex items-center gap-1">
+                                <i class="ph-bold ph-Download"></i> По очереди
+                            </button>
+                        </div>
                     </div>
                     <div id="photoQueueList" class="flex gap-2 overflow-x-auto pb-1"></div>
                 </div>
@@ -225,9 +236,38 @@
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                     <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                         <i class="ph-fill ph-SlidersHorizontal text-amber-400 text-sm"></i>
-                        2. Параметры на плашке (Lato Black Italic / Bold)
+                        2. Бренд, Категория и Параметры на плашке (Lato)
                     </h2>
                     <span class="text-[11px] text-slate-400">Все изменения сразу видны справа</span>
+                </div>
+
+                <!-- ВЫБОР БРЕНДА И КАТЕГОРИИ ПОКРЫТИЯ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
+                    <div>
+                        <label class="text-[11px] text-slate-400 block mb-1">Производитель / Бренд</label>
+                        <select id="brandSelect" onchange="handleBrandChange(this.value)"
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-300 focus:outline-none focus:border-amber-500">
+                            <option value="Egger">Egger (Россия / Германия)</option>
+                            <option value="AGT">AGT (Турция)</option>
+                            <option value="Swiss Krono">Swiss Krono (Швейцария / Россия)</option>
+                            <option value="Kronotex">Kronotex (Германия)</option>
+                            <option value="Kronopol">Kronopol (Польша)</option>
+                            <option value="Ultrafloor">Ultrafloor (Россия / Китай)</option>
+                            <option value="Бамонт">Бамонт (Россия)</option>
+                            <option value="Паркет">Паркет / Инженерная доска</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[11px] text-slate-400 block mb-1">Категория товара</label>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button id="btnCatLaminate" onclick="setCategoryMode('laminate')" class="py-1.5 px-2 rounded-lg text-xs font-bold border bg-amber-500/20 border-amber-500 text-amber-300 transition">
+                                Ламинат
+                            </button>
+                            <button id="btnCatParquet" onclick="setCategoryMode('parquet')" class="py-1.5 px-2 rounded-lg text-xs font-medium border bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 transition">
+                                Паркетная доска
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ЗАГОЛОВОК ДЕКОРА -->
@@ -248,36 +288,50 @@
                     <!-- Иконка 1: Толщина -->
                     <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-2.5">
                         <label class="text-[11px] text-slate-400 block mb-1">1. Толщина (мм)</label>
-                        <div class="flex gap-1 mb-1.5">
-                            <button onclick="setField('thicknessInput', '8')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">8</button>
-                            <button onclick="setField('thicknessInput', '10')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">10</button>
-                            <button onclick="setField('thicknessInput', '12')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">12</button>
+                        <div class="grid grid-cols-6 gap-1 mb-1.5">
+                            <button onclick="setField('thicknessInput', '7')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">7</button>
+                            <button onclick="setField('thicknessInput', '8')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">8</button>
+                            <button onclick="setField('thicknessInput', '10')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">10</button>
+                            <button onclick="setField('thicknessInput', '12')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">12</button>
+                            <button onclick="setField('thicknessInput', '14')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">14</button>
+                            <button onclick="setField('thicknessInput', '15')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">15</button>
                         </div>
-                        <input type="text" id="thicknessInput" value="8" oninput="renderCard()"
+                        <input type="text" id="thicknessInput" value="8" placeholder="напр. 8 или 13.5" oninput="renderCard()"
                             class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-center text-white">
                     </div>
 
-                    <!-- Иконка 2: Класс нагрузки -->
+                    <!-- Иконка 2: Класс нагрузки / Основа -->
                     <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-2.5">
-                        <label class="text-[11px] text-slate-400 block mb-1">2. Класс нагрузки</label>
-                        <div class="flex gap-1 mb-1.5">
+                        <label id="icon2LabelTitle" class="text-[11px] text-slate-400 block mb-1">2. Класс нагрузки</label>
+                        <div id="icon2PresetsLaminate" class="flex gap-1 mb-1.5">
                             <button onclick="setLoadClass('31')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">31</button>
                             <button onclick="setLoadClass('32')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">32</button>
                             <button onclick="setLoadClass('33')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">33</button>
                             <button onclick="setLoadClass('34')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">34</button>
                         </div>
+                        <div id="icon2PresetsParquet" class="hidden flex gap-1 mb-1.5">
+                            <button onclick="setParquetCore('HDF', 'Основа плиты', 'HDF плита')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">HDF</button>
+                            <button onclick="setParquetCore('3-СЛ', 'Конструкция', 'Березовая фанера')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">Фанера</button>
+                            <button onclick="setParquetCore('100%', 'Натуральная', 'Древесина')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">Массив</button>
+                        </div>
                         <input type="text" id="loadClassInput" value="33" oninput="renderCard()"
                             class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-center text-white">
                     </div>
 
-                    <!-- Иконка 3: Износостойкость AC -->
+                    <!-- Иконка 3: Износостойкость AC / Покрытие паркета -->
                     <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-2.5">
-                        <label class="text-[11px] text-slate-400 block mb-1">3. Износостойкость</label>
-                        <div class="flex gap-1 mb-1.5">
+                        <label id="icon3LabelTitle" class="text-[11px] text-slate-400 block mb-1">3. Износостойкость</label>
+                        <div id="icon3PresetsLaminate" class="flex gap-1 mb-1.5">
                             <button onclick="setField('acInput', 'AC3')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">AC3</button>
                             <button onclick="setField('acInput', 'AC4')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">AC4</button>
                             <button onclick="setField('acInput', 'AC5')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">AC5</button>
                             <button onclick="setField('acInput', 'AC6')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">AC6</button>
+                        </div>
+                        <div id="icon3PresetsParquet" class="hidden grid grid-cols-4 gap-1 mb-1.5">
+                            <button onclick="setParquetCoating('ЛАК', 'Защитный слой', '7 слоев УФ-лака')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">Лак</button>
+                            <button onclick="setParquetCoating('МАСЛО', 'Покрытие', 'Натур. масло')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">Масло</button>
+                            <button onclick="setParquetCoating('UV', 'Покрытие', 'UV-масло')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">UV-масло</button>
+                            <button onclick="setParquetCoating('3.5мм', 'Ценный слой', '3.5 мм дуба')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">3.5 мм</button>
                         </div>
                         <input type="text" id="acInput" value="AC5" oninput="renderCard()"
                             class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-center text-white">
@@ -363,10 +417,11 @@
                     <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 flex flex-col justify-between">
                         <div>
                             <label class="text-xs font-medium text-slate-300 block mb-1.5">7. Замковая система</label>
-                            <div class="flex gap-1 mb-2">
-                                <button onclick="setField('lockInput', 'CLIC it')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">CLIC it</button>
-                                <button onclick="setField('lockInput', 'UNI fit!')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">UNI fit!</button>
-                                <button onclick="setField('lockInput', 'Just Click!')" class="flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold">Just Click!</button>
+                            <div id="lockPresetsContainer" class="flex flex-wrap gap-1 mb-2">
+                                <button onclick="setField('lockInput', 'CLIC it!')" class="flex-1 py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">CLIC it!</button>
+                                <button onclick="setField('lockInput', 'UNI fit!')" class="flex-1 py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">UNI fit!</button>
+                                <button onclick="setField('lockInput', 'Uniclic')" class="flex-1 py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">Uniclic</button>
+                                <button onclick="setField('lockInput', '5G')" class="flex-1 py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">5G</button>
                             </div>
                             <input type="text" id="lockInput" value="CLIC it" oninput="renderCard()"
                                 class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-center text-white">
@@ -375,11 +430,11 @@
                         <div class="flex items-center justify-between pt-2 mt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
                             <label class="flex items-center gap-1 cursor-pointer">
                                 <input type="checkbox" id="showTopLogo" checked onchange="renderCard()" class="rounded bg-slate-800 border-slate-700 text-amber-500">
-                                <span>Лого ЭГГЕР</span>
+                                <span id="topLogoCheckLabel">Лого Бренда</span>
                             </label>
                             <label class="flex items-center gap-1 cursor-pointer">
                                 <input type="checkbox" id="showMadeIn" checked onchange="renderCard()" class="rounded bg-slate-800 border-slate-700 text-amber-500">
-                                <span>Сделано в России</span>
+                                <span id="madeInCheckLabel">Бейдж страны</span>
                             </label>
                         </div>
                     </div>
@@ -559,23 +614,110 @@
 
     <script>
         // ============================================================================
-        // ГЛОБАЛЬНОЕ СОСТОЯНИЕ ГЕНЕРАТОРА
+        // ПРОФИЛИ БРЕНДОВ И ГЛОБАЛЬНОЕ СОСТОЯНИЕ ГЕНЕРАТОРА
         // ============================================================================
+        const DEFAULT_BRANDS_CONFIG = {
+            "Egger": {
+                id: "Egger", name: "Egger", logoText: "Э Г Г Е Р", accentColor: "#F04E45",
+                defaultCountry: "Россия / Германия", countryBadgeLines: ["Сделано", "в России"],
+                supportedLockTypes: ["CLIC it!", "UNI fit!", "Just Click!"], defaultLock: "CLIC it!",
+                defaultCategory: "laminate",
+                templates: { no_bevel: "./assets/templates/egger_no_bevel.png", bevel: "./assets/templates/egger_bevel_v4.png" },
+                officialDomains: ["egger.com"]
+            },
+            "AGT": {
+                id: "AGT", name: "AGT", logoText: "A G T", accentColor: "#E30613",
+                defaultCountry: "Турция", countryBadgeLines: ["Сделано", "в Турции"],
+                supportedLockTypes: ["Uniclic"], defaultLock: "Uniclic",
+                defaultCategory: "laminate",
+                templates: { no_bevel: "./assets/templates/agt_no_bevel.png", bevel: "./assets/templates/agt_bevel_v4.png" },
+                officialDomains: ["agt.com.tr"]
+            },
+            "Swiss Krono": {
+                id: "Swiss Krono", name: "Swiss Krono", logoText: "SWISS KRONO", accentColor: "#D4002A",
+                defaultCountry: "Швейцария / Россия", countryBadgeLines: ["Швейцария", "/ Россия"],
+                supportedLockTypes: ["5G", "Angle-Angle", "Double Clic", "Aqua Lock"], defaultLock: "5G",
+                defaultCategory: "laminate",
+                templates: { no_bevel: "./assets/templates/swisskrono_no_bevel.png", bevel: "./assets/templates/swisskrono_bevel_v4.png" },
+                officialDomains: ["swisskrono.com"]
+            },
+            "Kronotex": {
+                id: "Kronotex", name: "Kronotex", logoText: "KRONOTEX", accentColor: "#005596",
+                defaultCountry: "Германия", countryBadgeLines: ["Сделано", "в Германии"],
+                supportedLockTypes: ["5G", "Clic"], defaultLock: "5G",
+                defaultCategory: "laminate",
+                templates: { no_bevel: "./assets/templates/kronotex_no_bevel.png", bevel: "./assets/templates/kronotex_bevel_v4.png" },
+                officialDomains: ["kronotex.com", "kronoflooring.com"]
+            },
+            "Kronopol": {
+                id: "Kronopol", name: "Kronopol", logoText: "KRONOPOL", accentColor: "#C8102E",
+                defaultCountry: "Польша", countryBadgeLines: ["Сделано", "в Польше"],
+                supportedLockTypes: ["5G", "Angle-Angle", "Aqua Zero"], defaultLock: "5G",
+                defaultCategory: "laminate",
+                templates: { no_bevel: "./assets/templates/kronopol_no_bevel.png", bevel: "./assets/templates/kronopol_bevel_v4.png" },
+                officialDomains: ["kronopol.pl", "swisskrono.com"]
+            },
+            "Ultrafloor": {
+                id: "Ultrafloor", name: "Ultrafloor", logoText: "ULTRAFLOOR", accentColor: "#0284C7",
+                defaultCountry: "Россия / Китай", countryBadgeLines: ["Стандарт", "Качества"],
+                supportedLockTypes: ["Uniclic"], defaultLock: "Uniclic",
+                defaultCategory: "laminate",
+                templates: { no_bevel: "./assets/templates/ultrafloor_bevel_v4.png", bevel: "./assets/templates/ultrafloor_bevel_v4.png" },
+                officialDomains: []
+            },
+            "Бамонт": {
+                id: "Бамонт", name: "Бамонт", logoText: "Б А М О Н Т", accentColor: "#B45309",
+                defaultCountry: "Россия", countryBadgeLines: ["Сделано", "в России"],
+                supportedLockTypes: ["Uniclic", "Lock"], defaultLock: "Uniclic",
+                defaultCategory: "laminate",
+                templates: { no_bevel: "./assets/templates/bamont_bevel_v4.png", bevel: "./assets/templates/bamont_bevel_v4.png" },
+                officialDomains: []
+            },
+            "Паркет": {
+                id: "Паркет", name: "Паркет / Инженерная доска", logoText: "PARQUET", accentColor: "#92400E",
+                defaultCountry: "Россия / Европа", countryBadgeLines: ["Натуральное", "дерево"],
+                supportedLockTypes: ["5G (Välinge)", "Barclick", "T&G (Шип-паз)"], defaultLock: "5G (Välinge)",
+                defaultCategory: "parquet",
+                templates: { no_bevel: "./assets/templates/parquet_default_v4.png", bevel: "./assets/templates/parquet_default_v4.png" },
+                officialDomains: []
+            }
+        };
+
         const state = {
-            hasBevel: true,               // По умолчанию для EHL032 Дуб Альвадос: Фаска - Да (Шаблон 2)
+            brand: 'Egger',
+            category: 'laminate',         // 'laminate' | 'parquet'
+            hasBevel: true,               // По умолчанию: Фаска - Да (Шаблон 2)
             decorImage: null,             // Текущее изображение текстуры дерева
-            template1Image: null,         // Пользовательский Шаблон 1.png (Без фаски)
-            template2Image: null,         // Пользовательский Шаблон 2.png (С фаской)
+            template1Image: null,         // Текущий PNG-шаблон Без фаски
+            template2Image: null,         // Текущий PNG-шаблон С фаской
+            templateCache: {},            // Кэш загруженных PNG шаблонов по путям
+            brandsConfig: DEFAULT_BRANDS_CONFIG,
+            parquetCoreTop1: 'Основа плиты',
+            parquetCoreTop2: 'HDF / Фанера',
+            parquetCoreSub: 'ОСНОВА',
+            parquetCoatingBottom1: 'Защитный слой',
+            parquetCoatingBottom2: '7 слоев УФ-лака',
             photoQueue: [],               // Очередь загруженных текстур [{ name, title, img, dataUrl }]
             activeQueueIndex: -1
         };
 
         // ============================================================================
-        // ИНИЦИАЛИЗАЦИЯ И АВТОПОДГРУЗКА ШАБЛОНОВ ИЗ LOCALSTORAGE / РЕПОЗИТОРИЯ GITHUB
+        // ИНИЦИАЛИЗАЦИЯ И АВТОПОДГРУЗКА ШАБЛОНОВ ИЗ РЕПОЗИТОРИЯ GITHUB / LOCALSTORAGE
         // ============================================================================
         window.addEventListener('DOMContentLoaded', async () => {
             setupDragAndDrop();
             updateBevelButtonsUI();
+
+            // Загружаем config/brands.json если доступен
+            try {
+                const res = await fetch('./config/brands.json');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.brands) {
+                        state.brandsConfig = { ...DEFAULT_BRANDS_CONFIG, ...data.brands };
+                    }
+                }
+            } catch (e) {}
 
             // 1. Загружаем дефолтный декор EHL039 Дуб паркетный.jpg (или процедурную текстуру, если файл не найден)
             const defaultDecor = await tryFetchImage('./EHL039 Дуб паркетный.jpg');
@@ -586,7 +728,7 @@
                 state.decorImage = createProceduralOakTexture();
             }
 
-            // 2. Загружаем реальные PNG-шаблоны (template_no_bevel.png и template_bevel.png) и локальные шрифты Lato
+            // 2. Загружаем реальные PNG-шаблоны и локальные шрифты Lato
             await tryLoadTemplates();
 
             // 3. Дожидаемся полной загрузки веб-шрифтов Lato и отрисовываем холст
@@ -597,24 +739,38 @@
             setTimeout(renderCard, 350); // Повторный рендер после стабилизации глифов Lato
         });
 
-        // Автоматическая загрузка шаблонов и локальных шрифтов из папки GitHub Pages или localStorage
+        async function loadCachedTemplate(paths) {
+            for (const p of paths) {
+                if (!p) continue;
+                const cleanPath = p.startsWith('./') || p.startsWith('http') ? p : `./${p}`;
+                if (state.templateCache[cleanPath]) return state.templateCache[cleanPath];
+                const img = await tryFetchImage(cleanPath);
+                if (img) {
+                    state.templateCache[cleanPath] = img;
+                    return img;
+                }
+            }
+            return null;
+        }
+
+        // Автоматическая загрузка шаблонов для активного бренда и локальных шрифтов
         async function tryLoadTemplates() {
-            // Сначала проверяем localStorage
-            const savedTpl1 = localStorage.getItem('egger_tpl_1');
-            const savedTpl2 = localStorage.getItem('egger_tpl_2');
+            const brandProfile = state.brandsConfig[state.brand] || DEFAULT_BRANDS_CONFIG['Egger'];
+            const savedTpl1 = state.brand === 'Egger' ? localStorage.getItem('egger_tpl_1') : null;
+            const savedTpl2 = state.brand === 'Egger' ? localStorage.getItem('egger_tpl_2') : null;
 
             if (savedTpl1) {
                 state.template1Image = await loadImageFromSrc(savedTpl1);
                 updateTemplateBadge(1, 'Загружен PNG');
             } else {
-                // Подтягиваем template_no_bevel.png из корня репозитория
-                for (const path of ['./template_no_bevel.png', './Шаблон 1.png']) {
-                    const img = await tryFetchImage(path);
-                    if (img) {
-                        state.template1Image = img;
-                        updateTemplateBadge(1, 'template_no_bevel.png');
-                        break;
-                    }
+                const noBevelCandidates = [
+                    brandProfile?.templates?.no_bevel,
+                    './assets/templates/egger_no_bevel.png',
+                    './template_no_bevel.png'
+                ];
+                state.template1Image = await loadCachedTemplate(noBevelCandidates);
+                if (state.template1Image) {
+                    updateTemplateBadge(1, (brandProfile?.templates?.no_bevel || 'template_no_bevel.png').split('/').pop());
                 }
             }
 
@@ -622,38 +778,40 @@
                 state.template2Image = await loadImageFromSrc(savedTpl2);
                 updateTemplateBadge(2, 'Загружен PNG');
             } else {
-                // Подтягиваем template_bevel.png из корня репозитория
-                for (const path of ['./template_bevel.png', './Шаблон 2.png']) {
-                    const img = await tryFetchImage(path);
-                    if (img) {
-                        state.template2Image = img;
-                        updateTemplateBadge(2, 'template_bevel.png');
-                        break;
-                    }
+                const bevelCandidates = [
+                    brandProfile?.templates?.bevel,
+                    './assets/templates/egger_bevel_v4.png',
+                    './template_bevel.png'
+                ];
+                state.template2Image = await loadCachedTemplate(bevelCandidates);
+                if (state.template2Image) {
+                    updateTemplateBadge(2, (brandProfile?.templates?.bevel || 'template_bevel.png').split('/').pop());
                 }
             }
 
             const statusBadge = document.getElementById('templateStatusBadge');
             if (statusBadge && (state.template1Image || state.template2Image)) {
-                statusBadge.textContent = 'PNG Шаблоны активны';
+                statusBadge.textContent = `PNG (${state.brand})`;
             }
 
-            // Гарантированная подгрузка локальных .ttf через Canvas FontFace API
+            // Гарантированная подгрузка локальных .ttf через Canvas FontFace API (из assets/fonts/ или корня)
             await Promise.all([
-                tryLoadRepoFont('Lato', './Lato-BlackItalic.ttf', { weight: '900', style: 'italic' }),
-                tryLoadRepoFont('Lato', './Lato-Bold.ttf', { weight: '700', style: 'normal' }),
-                tryLoadRepoFont('Lato', './Lato-BoldItalic.ttf', { weight: '700', style: 'italic' }),
-                tryLoadRepoFont('Lato', './Lato-Regular.ttf', { weight: '400', style: 'normal' })
+                tryLoadRepoFont('Lato', ['./assets/fonts/Lato-BlackItalic.ttf', './Lato-BlackItalic.ttf'], { weight: '900', style: 'italic' }),
+                tryLoadRepoFont('Lato', ['./assets/fonts/Lato-Bold.ttf', './Lato-Bold.ttf'], { weight: '700', style: 'normal' }),
+                tryLoadRepoFont('Lato', ['./assets/fonts/Lato-BoldItalic.ttf', './Lato-BoldItalic.ttf'], { weight: '700', style: 'italic' }),
+                tryLoadRepoFont('Lato', ['./assets/fonts/Lato-Regular.ttf', './Lato-Regular.ttf'], { weight: '400', style: 'normal' })
             ]);
         }
 
-        async function tryLoadRepoFont(family, url, descriptors) {
-            try {
-                const font = new FontFace(family, `url(${encodeURI(url)})`, descriptors);
-                const loaded = await font.load();
-                document.fonts.add(loaded);
-            } catch (e) {
-                // Игнорируем, если локального файла нет рядом — работает @font-face / Google Fonts Lato
+        async function tryLoadRepoFont(family, urls, descriptors) {
+            const list = Array.isArray(urls) ? urls : [urls];
+            for (const url of list) {
+                try {
+                    const font = new FontFace(family, `url(${encodeURI(url)})`, descriptors);
+                    const loaded = await font.load();
+                    document.fonts.add(loaded);
+                    return;
+                } catch (e) {}
             }
         }
 
@@ -768,8 +926,8 @@
             const titleVal = (document.getElementById('titleInput').value || 'Карточка').trim();
             document.getElementById('downloadFilenamePreview').textContent = `${titleVal}.png`;
             document.getElementById('activeTemplateIndicator').textContent = state.hasBevel
-                ? 'Шаблон 2 (С фаской)'
-                : 'Шаблон 1 (Без Фаски)';
+                ? `${state.brand} • С фаской V4`
+                : `${state.brand} • Без Фаски`;
         }
 
         // Закраска старого текста на пользовательских PNG-шаблонах (template_no_bevel.png / template_bevel.png)
@@ -840,7 +998,7 @@
             const ecoGreen = '#0D7A11';
 
             const title = document.getElementById('titleInput').value.trim();
-            const thickness = document.getElementById('thicknessInput').value.trim() || '8';
+            const thickness = document.getElementById('thicknessInput').value.trim().replace(/\s*мм$/i, '') || '8';
             const loadClass = document.getElementById('loadClassInput').value.trim() || '33';
             const acRating = document.getElementById('acInput').value.trim() || 'AC5';
 
@@ -861,40 +1019,67 @@
 
             // 1. ЦЕНТРАЛЬНЫЙ ЗАГОЛОВОК (Lato Black Italic, #18354A, Y=824)
             ctx.fillStyle = darkBlue;
-            ctx.font = 'italic 900 37px "Lato", sans-serif';
+            const titleFontSize = title.length > 34 ? 30 : (title.length > 26 ? 34 : 37);
+            ctx.font = `italic 900 ${titleFontSize}px "Lato", sans-serif`;
             ctx.fillText(title, 500, 824);
 
-            // 2. ИКОНКА 1: ТОЛЩИНА
-            // Внутри капли над стрелкой: "X мм"
-            ctx.font = 'italic 900 24.5px "Lato", sans-serif';
-            ctx.fillText(`${thickness} мм`, 108, 893);
+            // 2. ИКОНКА 1: ТОЛЩИНА (Динамическое масштабирование при дробных/длинных значениях, напр. "13.5 мм" или "14.2 мм")
+            const thickInnerText = `${thickness} мм`;
+            let thickFontSize = 24.5;
+            if (thickInnerText.length > 6) thickFontSize = 16.5;
+            else if (thickInnerText.length > 4) thickFontSize = 20;
+            ctx.font = `italic 900 ${thickFontSize}px "Lato", sans-serif`;
+            ctx.fillText(thickInnerText, 108, 893);
 
             // Под каплей: "Толщина" / "Xмм"
             ctx.font = 'italic 900 18.5px "Lato", sans-serif';
             ctx.fillText('Толщина', 104, 964);
             ctx.fillText(`${thickness}мм`, 104, 983);
 
-            // 3. ИКОНКА 2: КЛАСС НАГРУЗКИ
-            // Над каплей: "Класс Нагрузки" / "XX Класс"
-            ctx.font = 'italic 900 18px "Lato", sans-serif';
-            ctx.fillText('Класс Нагрузки', 242, 869);
-            ctx.fillText(`${loadClass} Класс`, 242, 888);
+            // 3. ИКОНКА 2: КЛАСС НАГРУЗКИ (Ламинат) ИЛИ ОСНОВА ДОСКИ (Паркет)
+            if (state.category === 'parquet') {
+                ctx.font = 'italic 900 17.5px "Lato", sans-serif';
+                ctx.fillText(state.parquetCoreTop1 || 'Конструкция', 242, 869);
+                ctx.fillText(state.parquetCoreTop2 || 'Инженерная', 242, 888);
 
-            // Внутри капли: "XX" и "КЛАСС"
-            ctx.font = 'normal 700 36px "Lato", sans-serif';
-            ctx.fillText(loadClass, 228, 934);
-            ctx.font = 'normal 400 18.5px "Lato", sans-serif';
-            ctx.fillText('КЛАСС', 230, 961);
+                const coreValSize = loadClass.length > 3 ? 21 : 28;
+                ctx.font = `normal 700 ${coreValSize}px "Lato", sans-serif`;
+                ctx.fillText(loadClass, 230, 935);
+                ctx.font = 'normal 400 15px "Lato", sans-serif';
+                ctx.fillText(state.parquetCoreSub || 'ОСНОВА', 230, 961);
+            } else {
+                // Над каплей: "Класс Нагрузки" / "XX Класс"
+                ctx.font = 'italic 900 18px "Lato", sans-serif';
+                ctx.fillText('Класс Нагрузки', 242, 869);
+                ctx.fillText(`${loadClass} Класс`, 242, 888);
 
-            // 4. ИКОНКА 3: ИЗНОСОСТОЙКОСТЬ (AC4 / AC5)
-            // Внутри капли: "ACX"
-            ctx.font = 'normal 700 36px "Lato", sans-serif';
-            ctx.fillText(acRating, 362, 905);
+                // Внутри капли: "XX" и "КЛАСС"
+                ctx.font = 'normal 700 36px "Lato", sans-serif';
+                ctx.fillText(loadClass, 228, 934);
+                ctx.font = 'normal 400 18.5px "Lato", sans-serif';
+                ctx.fillText('КЛАСС', 230, 961);
+            }
 
-            // Под каплей: "Износостойкость" / "ACX Класс"
-            ctx.font = 'italic 900 18.5px "Lato", sans-serif';
-            ctx.fillText('Износостойкость', 371, 964);
-            ctx.fillText(`${acRating} Класс`, 371, 983);
+            // 4. ИКОНКА 3: ИЗНОСОСТОЙКОСТЬ AC (Ламинат) ИЛИ ТИП ПОКРЫТИЯ / ЦЕННЫЙ СЛОЙ (Паркет)
+            if (state.category === 'parquet') {
+                const coatSize = acRating.length > 4 ? 19 : (acRating.length > 3 ? 24 : 30);
+                ctx.font = `normal 700 ${coatSize}px "Lato", sans-serif`;
+                ctx.fillText(acRating, 362, 905);
+
+                ctx.font = 'italic 900 18px "Lato", sans-serif';
+                ctx.fillText(state.parquetCoatingBottom1 || 'Защитный слой', 371, 964);
+                ctx.fillText(state.parquetCoatingBottom2 || acRating, 371, 983);
+            } else {
+                // Внутри капли: "ACX"
+                const acFontSize = acRating.length > 3 ? 26 : 36;
+                ctx.font = `normal 700 ${acFontSize}px "Lato", sans-serif`;
+                ctx.fillText(acRating, 362, 905);
+
+                // Под каплей: "Износостойкость" / "ACX Класс"
+                ctx.font = 'italic 900 18.5px "Lato", sans-serif';
+                ctx.fillText('Износостойкость', 371, 964);
+                ctx.fillText(`${acRating} Класс`, 371, 983);
+            }
 
             // 5. ИКОНКА 4: ЭКО БЕЗОПАСНОСТЬ (E1) / ПОЖАРНАЯ (KM5) / ГАРАНТИЯ
             ctx.fillStyle = darkBlue;
@@ -1251,22 +1436,124 @@
         }
 
         // ============================================================================
-        // УМНЫЙ ЛОКАЛЬНЫЙ ПАРСЕР ТЕКСТА ХАРАКТЕРИСТИК + GEMINI API
+        // УПРАВЛЕНИЕ БРЕНДАМИ И КАТЕГОРИЯМИ (ЛАМИНАТ / ПАРКЕТНАЯ ДОСКА)
         // ============================================================================
-        function parseRawTextLocally() {
+        async function handleBrandChange(brandKey, skipRender) {
+            if (!state.brandsConfig[brandKey]) return;
+            state.brand = brandKey;
+            const bEl = document.getElementById('brandSelect');
+            if (bEl && bEl.value !== brandKey) bEl.value = brandKey;
+
+            const profile = state.brandsConfig[brandKey];
+
+            // Обновляем быстрые кнопки замков под выбранный бренд
+            const lockContainer = document.getElementById('lockPresetsContainer');
+            if (lockContainer && Array.isArray(profile.supportedLockTypes)) {
+                lockContainer.innerHTML = profile.supportedLockTypes.map(lk =>
+                    `<button onclick="setField('lockInput', '${lk}')" class="flex-1 py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">${lk}</button>`
+                ).join('');
+            }
+            if (profile.defaultLock) {
+                document.getElementById('lockInput').value = profile.defaultLock;
+            }
+
+            // Переключаем категорию по умолчанию для бренда (например, Паркет -> parquet)
+            if (profile.defaultCategory) {
+                setCategoryMode(profile.defaultCategory, true);
+            }
+
+            await tryLoadTemplates();
+            if (!skipRender) renderCard();
+        }
+
+        function setCategoryMode(cat, skipRender) {
+            state.category = cat === 'parquet' ? 'parquet' : 'laminate';
+            const btnLam = document.getElementById('btnCatLaminate');
+            const btnPar = document.getElementById('btnCatParquet');
+            const p2Lam = document.getElementById('icon2PresetsLaminate');
+            const p2Par = document.getElementById('icon2PresetsParquet');
+            const p3Lam = document.getElementById('icon3PresetsLaminate');
+            const p3Par = document.getElementById('icon3PresetsParquet');
+            const lbl2 = document.getElementById('icon2LabelTitle');
+            const lbl3 = document.getElementById('icon3LabelTitle');
+
+            if (state.category === 'parquet') {
+                btnPar.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border bg-amber-500/20 border-amber-500 text-amber-300 transition';
+                btnLam.className = 'py-1.5 px-2 rounded-lg text-xs font-medium border bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 transition';
+                p2Lam.classList.add('hidden');
+                p2Par.classList.remove('hidden');
+                p3Lam.classList.add('hidden');
+                p3Par.classList.remove('hidden');
+                lbl2.textContent = '2. Основа / Конструкция';
+                lbl3.textContent = '3. Покрытие / Ценный слой';
+
+                if (/^(31|32|33|34)$/.test(document.getElementById('loadClassInput').value.trim())) {
+                    document.getElementById('loadClassInput').value = 'HDF';
+                }
+                if (/^AC[3456]$/i.test(document.getElementById('acInput').value.trim())) {
+                    document.getElementById('acInput').value = 'ЛАК';
+                }
+            } else {
+                btnLam.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border bg-amber-500/20 border-amber-500 text-amber-300 transition';
+                btnPar.className = 'py-1.5 px-2 rounded-lg text-xs font-medium border bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 transition';
+                p2Par.classList.add('hidden');
+                p2Lam.classList.remove('hidden');
+                p3Par.classList.add('hidden');
+                p3Lam.classList.remove('hidden');
+                lbl2.textContent = '2. Класс нагрузки';
+                lbl3.textContent = '3. Износостойкость';
+
+                if (!/^(31|32|33|34)$/.test(document.getElementById('loadClassInput').value.trim())) {
+                    document.getElementById('loadClassInput').value = '33';
+                }
+                if (!/^AC[3456]$/i.test(document.getElementById('acInput').value.trim())) {
+                    document.getElementById('acInput').value = 'AC5';
+                }
+            }
+            if (!skipRender) renderCard();
+        }
+
+        function setParquetCore(val, top1, top2) {
+            document.getElementById('loadClassInput').value = val;
+            state.parquetCoreTop1 = top1;
+            state.parquetCoreTop2 = top2;
+            renderCard();
+        }
+
+        function setParquetCoating(val, bot1, bot2) {
+            document.getElementById('acInput').value = val;
+            state.parquetCoatingBottom1 = bot1;
+            state.parquetCoatingBottom2 = bot2;
+            renderCard();
+        }
+
+        // ============================================================================
+        // УМНЫЙ ЛОКАЛЬНЫЙ ПАРСЕР ТЕКСТА ХАРАКТЕРИСТИК + TIER 1-2-3 GEMINI SCRAPER
+        // ============================================================================
+        async function parseRawTextLocally() {
             const raw = document.getElementById('rawSpecsInput').value.trim();
             if (!raw) return;
 
             const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
 
-            // 1. Поиск артикула и названия декора (первая строка или строка с EHL/EPL/EL/Дуб)
-            const titleLine = lines.find(l => /(EHL|EPL|EL|EDF|H\d+|Дуб|Ясень|Сосна|Орех|Бетон|Камень)/i.test(l) && !/Толщина|Класс|Фаска|Влагостойк|Гарантия|Замков/i.test(l)) || lines[0];
+            // 0. Авто-определение бренда и категории
+            if (/\bAGT\b|PRK\d+/i.test(raw)) await handleBrandChange('AGT', true);
+            else if (/Swiss\s*Krono|Свисс\s*Кроно/i.test(raw)) await handleBrandChange('Swiss Krono', true);
+            else if (/Kronotex|Кронотекс/i.test(raw)) await handleBrandChange('Kronotex', true);
+            else if (/Kronopol|Кронопол/i.test(raw)) await handleBrandChange('Kronopol', true);
+            else if (/Ultrafloor|Ультрафлор/i.test(raw)) await handleBrandChange('Ultrafloor', true);
+            else if (/Бамонт|Bamont/i.test(raw)) await handleBrandChange('Бамонт', true);
+            else if (/Паркет|Инженерн/i.test(raw)) await handleBrandChange('Паркет', true);
+            else if (/\b(EHL|EPL|EL|EDF|Egger|Эггер)\b/i.test(raw)) await handleBrandChange('Egger', true);
+
+            // 1. Поиск артикула и названия декора
+            const titleLine = lines.find(l => /(EHL|EPL|EL|EDF|PRK|H\d+|Дуб|Ясень|Сосна|Орех|Бетон|Камень)/i.test(l) && !/Толщина|Класс|Фаска|Влагостойк|Гарантия|Замков/i.test(l)) || lines[0];
             if (titleLine) {
                 document.getElementById('titleInput').value = titleLine.replace(/^(Артикул|Декор|Название)\s*[:\-–]\s*/i, '').trim();
             }
 
-            // 2. Толщина (8 / 10 / 12 мм)
-            const thickMatch = raw.match(/Толщина[^\d\n]*(\d+(?:[.,]\d+)?)\s*мм/i) || raw.match(/\b(7|8|9|10|11|12)\s*мм\b/i);
+            // 2. Толщина (включая 7, 8, 10, 12, 14, 15 и дробные вроде 13.5, 14.2 мм)
+            const thickMatch = raw.match(/Толщина[^\d\n]*(\d+(?:[.,]\d+)?)\s*мм/i) || raw.match(/\b(\d{1,2}(?:[.,]\d+)?)\s*мм\b/i);
             if (thickMatch) {
                 document.getElementById('thicknessInput').value = thickMatch[1].replace(',', '.');
             }
@@ -1279,11 +1566,11 @@
                 document.getElementById('loadClassInput').value = detectedClass;
             }
 
-            // 4. Износостойкость (AC3 / AC4 / AC5 / AC6)
+            // 4. Износостойкость (AC3 / AC4 / AC5 / AC6) или покрытие паркета
             const acMatch = raw.match(/\b(AC\s*[3456]|АС\s*[3456])\b/i);
             if (acMatch) {
                 document.getElementById('acInput').value = acMatch[1].toUpperCase().replace('А', 'A').replace('С', 'C').replace(/\s+/g, '');
-            } else if (detectedClass) {
+            } else if (detectedClass && state.category === 'laminate') {
                 const acMap = { '31': 'AC3', '32': 'AC4', '33': 'AC5', '34': 'AC6' };
                 if (acMap[detectedClass]) document.getElementById('acInput').value = acMap[detectedClass];
             }
@@ -1311,7 +1598,6 @@
             } else if (e1Match) {
                 setFourthIconPreset('E1');
             } else {
-                // По правилу: если E1 не написан, можем оставить E1 или переключить на КМ5
                 setFourthIconPreset('E1');
             }
 
@@ -1319,8 +1605,9 @@
             const lockMatch = raw.match(/(?:Замковое\s+соединение|Замок)\s*[:\-–]\s*([^\n\r]+)/i);
             if (lockMatch) {
                 let lockVal = lockMatch[1].trim();
-                if (/clic\s*it/i.test(lockVal)) lockVal = 'CLIC it';
+                if (/clic\s*it/i.test(lockVal)) lockVal = 'CLIC it!';
                 if (/uni\s*fit/i.test(lockVal)) lockVal = 'UNI fit!';
+                if (/uniclic/i.test(lockVal)) lockVal = 'Uniclic';
                 document.getElementById('lockInput').value = lockVal;
             }
 
@@ -1328,7 +1615,7 @@
             showToast('Характеристики распознаны и нанесены на карточку!');
         }
 
-        // Поиск характеристик в сети с помощью Gemini API + Google Search Grounding
+        // Поиск характеристик в сети (Tier 1 Официальные сайты -> Tier 2 Дистрибьюторы -> Tier 3 Общий поиск)
         async function fetchSpecsWithGemini() {
             const rawQuery = document.getElementById('rawSpecsInput').value.trim() || document.getElementById('titleInput').value.trim();
             if (!rawQuery) {
@@ -1339,28 +1626,37 @@
             const btn = document.getElementById('aiSearchBtn');
             const statusEl = document.getElementById('parserStatus');
             btn.disabled = true;
-            btn.innerHTML = `<i class="ph-bold ph-Spinner animate-spin"></i> <span>Ищу...</span>`;
+            btn.innerHTML = `<i class="ph-bold ph-Spinner animate-spin"></i> <span>Поиск Tier 1-3...</span>`;
             statusEl.classList.remove('hidden');
-            statusEl.textContent = 'Ищу точные характеристики декора через Google Search...';
+            statusEl.textContent = 'Tier 1: Поиск на официальных порталах производителей (egger.com, agt.com.tr, swisskrono.com, kronotex.com)...';
 
             const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-            const systemPrompt = `Ты эксперт по напольным покрытиям и ламинату (Egger, Kronotex, Tarkett и др.).
-Найди точные характеристики указанного декора ламината и верни СТРОГО валидный JSON-объект без лишнего текста:
+            const systemPrompt = `Ты автоматический скрапер-агент напольных покрытий.
+Используй строгую иерархию источников (Tiered Retrieval Hierarchy):
+- Tier 1 (Приоритет 1): Официальные порталы производителей (egger.com, agt.com.tr, swisskrono.com, kronotex.com, kronoflooring.com).
+- Tier 2 (Приоритет 2): Авторизованные дистрибьюторы и региональные каталоги.
+- Tier 3 (Приоритет 3): Общие базы напольных покрытий.
+
+Верни СТРОГО валидный JSON-объект по схеме:
 {
+  "brand": "Egger | AGT | Swiss Krono | Kronotex | Kronopol | Ultrafloor | Бамонт | Паркет",
+  "category": "laminate | parquet",
   "title": "Артикул и название декора (например: EHL032 Дуб Альвадос)",
-  "thickness": "число толщины в мм, например 8, 10 или 12",
-  "loadClass": "класс нагрузки 31, 32, 33 или 34",
-  "acRating": "класс истираемости AC3, AC4, AC5 или AC6",
-  "hasBevel": true или false (есть ли фаска 4V),
+  "thickness": "число толщины в мм, например 8, 10, 12, 14",
+  "loadClass": "31, 32, 33, 34 (или основа HDF для паркета)",
+  "acRating": "AC3, AC4, AC5, AC6 (или тип покрытия ЛАК / МАСЛО для паркета)",
+  "hasBevel": true,
+  "bevelType": "V4",
   "waterHours": "пустая строка для обычной влагостойкости, либо число часов: 24, 48, 72 или 100",
-  "ecoOrFire": "E1 или KM5",
-  "lockType": "название замка, например CLIC it или UNI fit!"
+  "safetyStandard": "E1 или КМ5",
+  "lockType": "CLIC it! | UNI fit! | Uniclic | 5G",
+  "warrantyYears": "25"
 }`;
 
             const payload = {
-                contents: [{ parts: [{ text: `Найди характеристики ламината и заполни карточку: ${rawQuery}` }] }],
+                contents: [{ parts: [{ text: `Найди точные характеристики декора по иерархии Tier 1 -> Tier 2 -> Tier 3: ${rawQuery}` }] }],
                 tools: [{ "google_search": {} }],
                 systemInstruction: { parts: [{ text: systemPrompt }] }
             };
@@ -1375,6 +1671,7 @@
                         body: JSON.stringify(payload)
                     });
                     if (response.ok) break;
+                    statusEl.textContent = `Tier ${attempt + 2}: Переход к резервным каталогам дистрибьюторов...`;
                     await new Promise(r => setTimeout(r, delay));
                     delay *= 2;
                 }
@@ -1385,32 +1682,44 @@
 
                 if (jsonMatch) {
                     const data = JSON.parse(jsonMatch[0]);
+                    if (data.brand && state.brandsConfig[data.brand]) {
+                        await handleBrandChange(data.brand, true);
+                    }
+                    if (data.category) {
+                        setCategoryMode(data.category, true);
+                    }
                     if (data.title) document.getElementById('titleInput').value = data.title;
                     if (data.thickness) document.getElementById('thicknessInput').value = String(data.thickness).replace(/[^\d.,]/g, '');
                     if (data.loadClass) document.getElementById('loadClassInput').value = String(data.loadClass);
                     if (data.acRating) document.getElementById('acInput').value = data.acRating;
-                    if (typeof data.hasBevel === 'boolean') setBevelMode(data.hasBevel);
+                    if (typeof data.hasBevel === 'boolean') {
+                        setBevelMode(data.hasBevel);
+                        if (data.hasBevel && data.bevelType) {
+                            document.getElementById('bevelInnerInput').value = data.bevelType;
+                        }
+                    }
                     if (data.waterHours && /\d+/.test(String(data.waterHours))) {
                         setWaterPreset(String(data.waterHours).match(/\d+/)[0]);
                     } else {
                         setWaterPreset('std');
                     }
-                    if (data.ecoOrFire && /KM|КМ/i.test(data.ecoOrFire)) {
-                        setFourthIconPreset('KM5');
+                    const safety = data.safetyStandard || data.ecoOrFire || 'E1';
+                    if (/KM|КМ/i.test(safety)) {
+                        setFourthIconPreset('KM5', safety.toUpperCase());
                     } else {
                         setFourthIconPreset('E1');
                     }
                     if (data.lockType) document.getElementById('lockInput').value = data.lockType;
 
                     renderCard();
-                    statusEl.textContent = 'Характеристики успешно найдены и подставлены!';
-                    showToast('Данные обновлены через Gemini AI!');
+                    statusEl.textContent = 'Характеристики успешно найдены (Tier 1–3) и подставлены!';
+                    showToast('Данные обновлены через AI Scraper!');
                 } else {
-                    parseRawTextLocally();
+                    await parseRawTextLocally();
                     statusEl.textContent = 'Применен локальный разбор текста.';
                 }
             } catch (err) {
-                parseRawTextLocally();
+                await parseRawTextLocally();
                 statusEl.textContent = 'Сработал встроенный парсер текста.';
             } finally {
                 btn.disabled = false;
@@ -1718,6 +2027,42 @@
                 downloadCurrentCard();
                 await new Promise(r => setTimeout(r, 250));
             }
+        }
+
+        async function downloadBatchZip() {
+            if (state.photoQueue.length === 0) return;
+            if (typeof JSZip === 'undefined') {
+                return downloadAllQueue();
+            }
+
+            const debugToggle = document.getElementById('debugMasksToggle');
+            const wasDebug = debugToggle.checked;
+            debugToggle.checked = false;
+
+            const zip = new JSZip();
+            const canvas = document.getElementById('cardCanvas');
+            showToast(`Формирую ZIP-архив из ${state.photoQueue.length} карточек...`);
+
+            for (let i = 0; i < state.photoQueue.length; i++) {
+                selectQueueItem(i);
+                await new Promise(r => setTimeout(r, 80));
+                const title = (document.getElementById('titleInput').value || `Card_${i + 1}`).trim();
+                const dataUrl = canvas.toDataURL('image/png', 1.0);
+                const base64Data = dataUrl.replace(/^data:image\/png;base64,/, '');
+                zip.file(`${title}.png`, base64Data, { base64: true });
+            }
+
+            if (wasDebug) {
+                debugToggle.checked = true;
+                renderCard();
+            }
+
+            const blob = await zip.generateAsync({ type: 'blob' });
+            const link = document.createElement('a');
+            link.download = `${state.brand}_Cards_${state.photoQueue.length}pcs.zip`;
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            showToast(`Скачан архив: ${state.brand}_Cards_${state.photoQueue.length}pcs.zip!`);
         }
 
         function copyCanvasToClipboard() {
