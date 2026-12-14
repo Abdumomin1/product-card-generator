@@ -153,8 +153,11 @@
     } else if (coll) miss.push('AC');
     var lock = coll && coll.lock || '';
     if (coll && !lock) miss.push('замок');
-    var water = !coll ? [] : coll.waterHours ? ['Влагостойкость', coll.waterHours + ' ч'] : twoLines(coll.waterNote);
-    if (coll && !water.length) miss.push('влагостойкость');
+    // Часы без указания, что защищено (замок или вся доска), не рисуем — как и в тексте карточки.
+    var water = !coll ? [] : coll.waterHours ? (coll.waterNote ? ['Влагостойкость', coll.waterHours + ' ч'] : [])
+      : twoLines(coll.waterNote);
+    if (coll && !water.length) miss.push(coll.waterHours && !coll.waterNote
+      ? 'влагостойкость (' + coll.waterHours + ' ч, но не сказано, что защищено)' : 'влагостойкость');
     var extra = brand.extraValue && brand.extraSource ? brand : null;   // 4-й значок — только с источником
 
     return { miss: miss, data: {

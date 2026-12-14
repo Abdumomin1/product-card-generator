@@ -22,6 +22,7 @@ import io
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -44,9 +45,16 @@ def norm(text):
     return re.sub(r"[^0-9A-ZА-ЯЁ]+", "", text)
 
 
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return r.read()
+def get(url, tries=4):
+    """Factory sites drop big downloads now and then: retry a few times."""
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
+                return r.read()
+        except OSError:
+            if i == tries - 1:
+                raise
+            time.sleep(3 * (i + 1))
 
 
 def check_hosts(factory, page, image, sites):
