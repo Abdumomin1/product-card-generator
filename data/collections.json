@@ -13,8 +13,9 @@
    "waterHours": "24",
    "waterNote": "замок и поверхность",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl265-ivory%C2%A0-ueno-oak/ (толщина, класс, 24 ч, гарантия 25 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; AC5 указан только для ПРО 48 АКВА+); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте); этикетка образца ЭГГЕР ПРО 26+ «EPL265 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (8 мм, 33, без фаски, 25 лет, CLIC it!, ПРО 24 — 24 ч)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl265-ivory%C2%A0-ueno-oak/ (толщина, класс, 24 ч, гарантия 25 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; AC5 указан только для ПРО 48 АКВА+); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте); этикетка образца ЭГГЕР ПРО 26+ «EPL265 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (8 мм, 33, без фаски, 25 лет, CLIC it!, ПРО 24 — 24 ч) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -28,8 +29,9 @@
    "waterHours": "24",
    "waterNote": "замок и поверхность",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl264-brown-nikko-elm/ (12 мм, 33 кл, 24 ч, фаска, 25 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: 48 ч, AC5); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl264-brown-nikko-elm/ (12 мм, 33 кл, 24 ч, фаска, 25 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: 48 ч, AC5); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -43,8 +45,9 @@
    "waterHours": "24",
    "waterNote": "замок и поверхность",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl177-white-soria-oak/ (8 мм, 32 кл, 24 ч, фаска, 20 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: 48 ч, AC5); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl177-white-soria-oak/ (8 мм, 32 кл, 24 ч, фаска, 20 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: 48 ч, AC5); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -57,9 +60,11 @@
    "warrantyYears": "25",
    "lock": "CLIC it!",
    "waterHours": "48",
+   "waterNote": "бытовая влага, ISO 4760",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl245-white-levanto-marble/ (8 мм, 33 кл, АКВА+ 48 ч, широкий, 25 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: 48 ч, AC5); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl245-white-levanto-marble/ (8 мм, 33 кл, АКВА+ 48 ч, широкий, 25 лет); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: 48 ч, AC5); https://egger-russia.ru/upload/iblock/d78/qdcotc6f1q3iyr4njqhynfuq3mco402l.pdf (замок CLIC it!); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой | Влагостойкость 48 ч: https://www.egger-russia.ru/products/flooring/pro-2026/ — «ПРО 48 АКВА+ устойчив к бытовому воздействию влаги в течение 48 часов – подтверждено испытаниями по ISO 4760», 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -68,10 +73,12 @@
    "name": "Home",
    "thickClass": "10/33",
    "warrantyYears": "25",
+   "lock": "CLIC it!",
    "waterNote": "влагостойкая поверхность",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl105-white-creston-oak/ (10 мм, 33 кл, гарантия 25 лет, влагостойкость: влагостойкая поверхность); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl105-white-creston-oak/ (10 мм, 33 кл, гарантия 25 лет, влагостойкость: влагостойкая поверхность); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой | Замок CLIC it! — https://www.egger-russia.ru/products/flooring/home/ («Благодаря замковой системе CLIC it!») и https://www.egger-russia.ru/products/flooring/home-2026/ («простой замок Clic it!»), 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -80,10 +87,12 @@
    "name": "Home",
    "thickClass": "8/33",
    "warrantyYears": "25",
+   "lock": "CLIC it!",
    "waterNote": "влагостойкая поверхность",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl120-patoka-oak/ (8 мм, 33 кл, гарантия 25 лет, влагостойкость: влагостойкая поверхность); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl120-patoka-oak/ (8 мм, 33 кл, гарантия 25 лет, влагостойкость: влагостойкая поверхность); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой | Замок CLIC it! — https://www.egger-russia.ru/products/flooring/home/ («Благодаря замковой системе CLIC it!») и https://www.egger-russia.ru/products/flooring/home-2026/ («простой замок Clic it!»), 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -92,10 +101,12 @@
    "name": "Home",
    "thickClass": "12/33",
    "warrantyYears": "25",
+   "lock": "CLIC it!",
    "waterNote": "влагостойкая поверхность",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl235-light-baronia-oak/ (12 мм, 33 кл, гарантия 25 лет, влагостойкость: влагостойкая поверхность); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl235-light-baronia-oak/ (12 мм, 33 кл, гарантия 25 лет, влагостойкость: влагостойкая поверхность); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой | Замок CLIC it! — https://www.egger-russia.ru/products/flooring/home/ («Благодаря замковой системе CLIC it!») и https://www.egger-russia.ru/products/flooring/home-2026/ («простой замок Clic it!»), 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -104,9 +115,11 @@
    "name": "Home",
    "thickClass": "8/32",
    "warrantyYears": "20",
+   "lock": "CLIC it!",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl134-grey-repino-oak/ (8 мм, 32 кл, гарантия 20 лет, влагостойкость: Стандарт+ — не выводим, нет часов); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl134-grey-repino-oak/ (8 мм, 32 кл, гарантия 20 лет, влагостойкость: Стандарт+ — не выводим, нет часов); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой | Замок CLIC it! — https://www.egger-russia.ru/products/flooring/home/ («Благодаря замковой системе CLIC it!») и https://www.egger-russia.ru/products/flooring/home-2026/ («простой замок Clic it!»), 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -115,9 +128,11 @@
    "name": "Home",
    "thickClass": "8/32",
    "warrantyYears": "20",
+   "lock": "CLIC it!",
    "country": "Россия",
-   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl135-repino-oak/ (8 мм, 32 кл, гарантия 20 лет, влагостойкость: Стандарт+ — не выводим, нет часов); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl135-repino-oak/ (8 мм, 32 кл, гарантия 20 лет, влагостойкость: Стандарт+ — не выводим, нет часов); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на сайте) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой | Замок CLIC it! — https://www.egger-russia.ru/products/flooring/home/ («Благодаря замковой системе CLIC it!») и https://www.egger-russia.ru/products/flooring/home-2026/ («простой замок Clic it!»), 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -130,8 +145,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; https://swisskrono.ru/biom.html (AC5/33, 1380×191×8); фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; https://swisskrono.ru/biom.html (AC5/33, 1380×191×8); фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -144,8 +160,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -158,8 +175,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -172,8 +190,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -186,8 +205,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -200,8 +220,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -214,8 +235,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -228,8 +250,9 @@
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -242,8 +265,9 @@
    "warrantyYears": "15",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.; фаска V4 — https://swisskrono.ru/napolnye.html | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -255,8 +279,9 @@
    "warrantyYears": "15",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл. | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -268,8 +293,9 @@
    "warrantyYears": "5",
    "warrantyNote": "в жилых помещениях",
    "country": "Россия",
-   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл.",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "https://swisskrono.ru/napolnye.html (толщина, AC, класс); https://swisskrono.ru/garantiya.html (гарантия по классу, жилые помещения); завод ООО «СВИСС КРОНО», г. Шарья, Костромская обл. | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "AGT",
@@ -354,8 +380,9 @@
    "waterHours": "24",
    "waterNote": "замок и поверхность",
    "country": "Россия",
-   "source": "этикетка образца ЭГГЕР ПРО 26+ «EPL189 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (8 мм, 33, фаска V4, 25 лет, CLIC it!, ПРО 24 — 24 ч); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: AC5); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "этикетка образца ЭГГЕР ПРО 26+ «EPL189 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (8 мм, 33, фаска V4, 25 лет, CLIC it!, ПРО 24 — 24 ч); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: AC5); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -369,8 +396,9 @@
    "waterHours": "24",
    "waterNote": "замок и поверхность",
    "country": "Россия",
-   "source": "этикетка образца ЭГГЕР ПРО 26+ «EPL178 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (10 мм, 33, фаска V4, 25 лет, CLIC it!, ПРО 24 — 24 ч); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: AC5); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "этикетка образца ЭГГЕР ПРО 26+ «EPL178 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (10 мм, 33, фаска V4, 25 лет, CLIC it!, ПРО 24 — 24 ч); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: AC5); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -383,9 +411,11 @@
    "warrantyYears": "25",
    "lock": "CLIC it!",
    "waterHours": "48",
+   "waterNote": "бытовая влага, ISO 4760",
    "country": "Россия",
-   "source": "этикетка образца ЭГГЕР ПРО 26+ «EPL191 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (8 мм, 33, фаска V4, 25 лет, CLIC it!, ПРО 48 АКВА+ — 48 ч); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: AC5); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "этикетка образца ЭГГЕР ПРО 26+ «EPL191 print.ai», https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS (8 мм, 33, фаска V4, 25 лет, CLIC it!, ПРО 48 АКВА+ — 48 ч); https://www.egger-russia.ru/products/flooring/pro-2026/ (ПРО 24: гидрофобизация замка и водостойкий оверлей; ПРО 48 АКВА+: AC5); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой | Влагостойкость 48 ч: https://www.egger-russia.ru/products/flooring/pro-2026/ — «ПРО 48 АКВА+ устойчив к бытовому воздействию влаги в течение 48 часов – подтверждено испытаниями по ISO 4760», 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -398,8 +428,9 @@
    "warrantyYears": "25",
    "lock": "CLIC it!",
    "country": "Россия",
-   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC1011 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (8 мм, 33, фаска V4, гарантия 25* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru); сверено по ≥2 независимым сайтам продавцов (решение Абдумомина 12.12.2026): AC5 — https://vmetre.by/laminat/laminat-egger-classic-dub-belyij-pesok-epl219-33/4v/ (EC1011), https://dostroydom.by/product/laminat-egger-pro-classic-aqua-sosna-belaja-loft-epl234/ (EC1020), https://www.undhaus.ru/production.phtml?cat=2&scat=19&subcat=23080&id=7718 (EC1020)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC1011 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (8 мм, 33, фаска V4, гарантия 25* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru); сверено по ≥2 независимым сайтам продавцов (решение Абдумомина 12.12.2026): AC5 — https://vmetre.by/laminat/laminat-egger-classic-dub-belyij-pesok-epl219-33/4v/ (EC1011), https://dostroydom.by/product/laminat-egger-pro-classic-aqua-sosna-belaja-loft-epl234/ (EC1020), https://www.undhaus.ru/production.phtml?cat=2&scat=19&subcat=23080&id=7718 (EC1020) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -411,8 +442,9 @@
    "warrantyYears": "25",
    "lock": "CLIC it!",
    "country": "Россия",
-   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC062 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (12 мм, 33, фаска V4, гарантия 25* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC062 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (12 мм, 33, фаска V4, гарантия 25* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -425,8 +457,9 @@
    "warrantyYears": "20",
    "lock": "CLIC it!",
    "country": "Россия",
-   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC1007, EC1062 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (8 мм, 32, фаска V4, гарантия 20* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru); сверено по ≥2 независимым сайтам продавцов (решение Абдумомина 12.12.2026): AC4 — https://dostroydom.by/product/laminat-egger-pro-classic-dub-parketnyj-temnyj-epl019/, https://paluba.by/napolnye-pokrytiya/laminat/laminat-egger-classic-dub-parketnyij-tyomnyij-epl019/, https://m.21vek.by/laminate/comfortclassicec1007_egger_10439101.html, https://euro-standart.by/poly/laminat-egger/ (все EC1007)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC1007, EC1062 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (8 мм, 32, фаска V4, гарантия 20* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru); сверено по ≥2 независимым сайтам продавцов (решение Абдумомина 12.12.2026): AC4 — https://dostroydom.by/product/laminat-egger-pro-classic-dub-parketnyj-temnyj-epl019/, https://paluba.by/napolnye-pokrytiya/laminat/laminat-egger-classic-dub-parketnyij-tyomnyij-epl019/, https://m.21vek.by/laminate/comfortclassicec1007_egger_10439101.html, https://euro-standart.by/poly/laminat-egger/ (все EC1007) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -438,8 +471,9 @@
    "warrantyYears": "25",
    "lock": "CLIC it!",
    "country": "Россия",
-   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC1027 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (8 мм, 33, фаска V4, гарантия 25* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru)",
-   "checked": "2026-12-12"
+   "emission": "E1",
+   "source": "этикетка образца ЭГГЕР КОМФОРТ «EC1027 этикетка 120х140 мм», https://egger.picvar.io/links/icEhFs23f7SjZsA9PGMh6H (8 мм, 33, фаска V4, гарантия 25* лет — сноска не расшифрована, CLIC it!; AC, влагостойкости и страны на этикетке нет); заводы ЭГГЕР в г. Гагарин и Шуя (контакты на egger-russia.ru) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Ultrablack",
@@ -583,8 +617,9 @@
    "warrantyYears": "20",
    "lock": "CLIC it!",
    "country": "Россия",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC4: mnogopol.by (EPL215), amigo-spb.ru (Pro Classic 8/32); 20 лет: egger-laminate.ru, glavparket.ru, bmb.by, laminat-egger.com, mnogopol.by; CLIC it: bmb.by, ламинат24.рф; Россия: egger-laminate.ru, glavparket.ru",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC4: mnogopol.by (EPL215), amigo-spb.ru (Pro Classic 8/32); 20 лет: egger-laminate.ru, glavparket.ru, bmb.by, laminat-egger.com, mnogopol.by; CLIC it: bmb.by, ламинат24.рф; Россия: egger-laminate.ru, glavparket.ru | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -595,8 +630,9 @@
    "ac": "4",
    "warrantyYears": "20",
    "country": "Россия",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC4: mnogopol.by (EPL095), amigo-spb.ru; 20 лет: egger-laminate.ru, mnogopol.by, yultis.by; Россия: glavparket.ru (EPL095), dom-laminata.ru («Egger Pro Rus»). Замок не взят: CLIC it (mnogopol) / Just Clic (yultis)",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC4: mnogopol.by (EPL095), amigo-spb.ru; 20 лет: egger-laminate.ru, mnogopol.by, yultis.by; Россия: glavparket.ru (EPL095), dom-laminata.ru («Egger Pro Rus»). Замок не взят: CLIC it (mnogopol) / Just Clic (yultis) | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -605,8 +641,9 @@
    "name": "Pro Classic",
    "thickClass": "8/33",
    "ac": "5",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC5: mnogopol.by, td-tandem.kz (EPL139). Не взято: замок (CLIC it / Just clic! у keram-market), гарантия (25 лет только у mnogopol), страна (pollarium — Россия, evro-parket — «немецкий производитель»)",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC5: mnogopol.by, td-tandem.kz (EPL139). Не взято: замок (CLIC it / Just clic! у keram-market), гарантия (25 лет только у mnogopol), страна (pollarium — Россия, evro-parket — «немецкий производитель») | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -615,8 +652,9 @@
    "name": "Pro Classic",
    "thickClass": "12/33",
    "country": "Россия",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): Россия: egger-laminate.ru (Classic 12-33, «Производитель: Россия»), diskont-komplekt.ru («GAG» — Гагарин). Гарантия не взята: 25 (mnogopol, yultis) / 20 (egger-laminate.ru); AC5 только у mnogopol",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): Россия: egger-laminate.ru (Classic 12-33, «Производитель: Россия»), diskont-komplekt.ru («GAG» — Гагарин). Гарантия не взята: 25 (mnogopol, yultis) / 20 (egger-laminate.ru); AC5 только у mnogopol | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Эггер Гагарин",
@@ -625,8 +663,9 @@
    "name": "Pro Classic",
    "thickClass": "10/33",
    "country": "Россия",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): Россия: parket-sale.ru, polpol.ru («Pro Classic GAG»). Гарантия 25 лет только у majorfloor.ru; AC не указан",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): Россия: parket-sale.ru, polpol.ru («Pro Classic GAG»). Гарантия 25 лет только у majorfloor.ru; AC не указан | Класс эмиссии E1 — на сайте завода не указан; ставим по умолчанию по решению Абдумомина 14.12.2026 (обычный класс для Эггера). Заменить, если в паспорте другой",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -637,8 +676,9 @@
    "ac": "5",
    "warrantyYears": "25",
    "warrantyNote": "в жилых помещениях",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC5: 21vek.by, gemma.by (1815); 25 лет для жилых: mnogopol.by, lambud.by. Не взято: страна (pan.by, lambud — Россия / remontdoma24 — Швейцария), замок Aqua Out и 25 ч — по одному сайту",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): AC5: 21vek.by, gemma.by (1815); 25 лет для жилых: mnogopol.by, lambud.by. Не взято: страна (pan.by, lambud — Россия / remontdoma24 — Швейцария), замок Aqua Out и 25 ч — по одному сайту | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -647,8 +687,9 @@
    "name": "Woodroyal",
    "thickClass": "8/33",
    "warrantyYears": "25",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): 25 лет: otdelkino.ru, myflooring.ru (59767). Не взято: страна (Швейцария у otdelkino / Россия у glavparket), AC5 и замок AquaOut — по одному сайту",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): 25 лет: otdelkino.ru, myflooring.ru (59767). Не взято: страна (Швейцария у otdelkino / Россия у glavparket), AC5 и замок AquaOut — по одному сайту | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "Свисс Кроно",
@@ -657,8 +698,9 @@
    "name": "Royalife",
    "thickClass": "12/33",
    "country": "Россия",
-   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): Россия: cenypopolam.ru, moskeramika.ru, optorg.ru (59787). Не взято: гарантия (20 у myflooring / 15 у otdelkino), AC5 и замок AquaOut — по одному сайту",
-   "checked": "12.12.2026"
+   "emission": "E1",
+   "source": "Сайты продавцов (решение 12.12.2026, ≥2 совпадения): Россия: cenypopolam.ru, moskeramika.ru, optorg.ru (59787). Не взято: гарантия (20 у myflooring / 15 у otdelkino), AC5 и замок AquaOut — по одному сайту | Класс эмиссии E1 — https://swisskrono.ru/polezno.html («Свойства: Класс эмиссии E1»; «HDF… Класс экологической безопасности — Е1»), проверено 14.12.2026",
+   "checked": "14.12.2026"
   },
   {
    "factory": "AGT",
