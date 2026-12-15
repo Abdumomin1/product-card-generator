@@ -13,7 +13,7 @@
 | Ultrafloor | https://ultradecor.com/product/cpl-7/ | «Integrated Aqua Stop System» (влагостойкость). Замок не назван |
 | AGT | https://www.agt.com.tr/ | артикулы **PRK** + цифры |
 | Бамонт (Joss Beaumont) | https://jossbeaumont.ru/ | фото в интерьере и крупно по каждому декору, характеристики — см. ниже |
-| Кронопол | https://kronopol-russia.ru/ , https://www.swisskrono.com/pl-en/products/flooring/ | Кронопол входит в группу Swiss Krono (польский завод) |
+| Кронопол | https://www.swisskrono.com/pl-en/products/flooring/ (kronopol-russia.ru — магазин, убран 12.12.2026) | Кронопол входит в группу Swiss Krono (польский завод) |
 | Кронотекс | https://www.kronotex.ru/ , https://www.swisskrono.com/de-ru/produkcija/napolnye-pokrytija/kronotex-kollekcija/ | Кронотекс входит в группу Swiss Krono (немецкий завод) |
 | Солид (подложка, плинтус UHD) | https://www.solidgroup.ru/catalog/ | фото подложки, плинтусов, сопутствующих |
 
@@ -36,5 +36,8 @@
 для старых партий не подтверждены и на карточке не рисуются, пока нет этикетки или паспорта старой партии.
 Ёлочка продаётся парами досок **А** и **Б** (левая и правая) — в каталоге это одна карточка с двумя «размерами».
 
-Фото на сайте: у каждого декора первое — интерьер, второе — декор крупно. Оригиналы большие (до 3780 px):
+Обновлено 15.12.2026: для партии 33 класса замок JClick и AC5 у Gusto подтверждены постами канала завода,
+страна — Россия (завод в Ступино). Подробно — [docs/decisions.md](docs/decisions.md).
+
+Фото на сайте: в галерее декора сначала интерьеры, последним — декор крупно. Оригиналы большие (до 3780 px):
 адрес без `resize_cache/…/700_700_2/` отдаёт исходник.

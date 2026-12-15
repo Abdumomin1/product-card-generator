@@ -1,2 +1,5 @@
 __pycache__/
 .pytest_cache/
+# Obsidian: настройки окна и плагинов у каждого свои
+.obsidian/
+.trash/
