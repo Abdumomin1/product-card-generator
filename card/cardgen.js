@@ -170,7 +170,11 @@
     if (coll && coll.waterHours && !hrs) miss.push('влагостойкость ' + coll.waterHours + ' ч: не сказано, что защищено');
     var water = !coll ? [] : hrs ? ['Влагостойкость', hrs + ' ч'] : twoLines(coll.waterNote);
     if (coll && !water.length) miss.push('влагостойкость');
-    var extra = brand.extraValue && brand.extraSource ? brand : null;   // 4-й значок — только с источником
+    // 4-й значок: класс эмиссии из data/collections.json (там источник), иначе значок завода — только с источником.
+    var extra = coll && coll.emission
+      ? { extraTop: 'Класс Эко', extraBottom: 'Безопасности', extraValue: coll.emission, extraGreen: true }
+      : brand.extraValue && brand.extraSource ? brand : null;
+    if (coll && !extra) miss.push('класс эмиссии');
 
     return { miss: miss, data: {
       title: titleOf(brand.title, p),
@@ -187,7 +191,7 @@
     if (d.th) list.push({ kind: 'th', below: ['Толщина', d.th + 'мм'] });
     if (d.cl) list.push({ kind: 'cl', above: ['Класс Нагрузки', d.cl + ' Класс'] });
     if (d.ac) list.push({ kind: 'ac', below: ['Износостойкость', d.ac + ' Класс'] });
-    if (d.extra) list.push({ kind: 'extra', above: [b.extraTop, b.extraBottom] });
+    if (d.extra) list.push({ kind: 'extra', above: [d.extra.extraTop, d.extra.extraBottom] });
     if (d.water.length) list.push({ kind: 'water', below: d.water });
     if (d.bevel !== null) list.push({ kind: 'bevel', above: String(d.bevel ? b.bevelYes || 'С фаской' : b.bevelNo || 'Без Фаски').split('|') });
     if (d.lock) list.push({ kind: 'lock', below: [d.lock] });
@@ -222,8 +226,8 @@
       } else if (it.kind === 'ac') {
         fitText(g, d.ac, cx, cy + 1, 80, 'normal', '700', 39, 16, NAVY);
       } else if (it.kind === 'extra') {
-        var parts = String(b.extraValue).split(/\s+/).filter(Boolean);
-        var color = b.extraGreen ? GREEN : NAVY;
+        var parts = String(d.extra.extraValue).split(/\s+/).filter(Boolean);
+        var color = d.extra.extraGreen ? GREEN : NAVY;
         if (parts.length > 1) {
           fitText(g, parts[0], cx, cy - 13, 74, 'normal', '700', 25, 12, color);
           fitText(g, parts.slice(1).join(' '), cx, cy + 14, 74, 'normal', '700', 25, 12, color);
