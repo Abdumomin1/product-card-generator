@@ -30,6 +30,8 @@
   .tile .b { padding:9px 10px 11px; font-size:13.5px; }
   .tile .t { font-weight:600; overflow-wrap:anywhere; }
   .tile.off { opacity:.45; }
+  .tile details.cap { margin-top:6px; } .tile details.cap summary { cursor:pointer; color:var(--mut); }
+  .tile pre.ct { white-space:pre-wrap; font:13px/1.35 inherit; font-family:inherit; margin:6px 0; padding:7px; background:var(--bg2, #f4f4f4); border-radius:8px; }
   .tag { display:inline-block; font-size:12px; border-radius:6px; padding:1px 7px; margin:4px 4px 0 0; border:1px solid var(--line); color:var(--mut); }
   .tag.ok { color:var(--ok); border-color:var(--ok); } .tag.bad { color:var(--crit); border-color:var(--crit); } .tag.warn { color:var(--warn); border-color:var(--warn); }
   .chk { display:flex; gap:8px; align-items:center; margin-top:8px; color:var(--ink); font-size:14px; cursor:pointer; }
@@ -85,6 +87,13 @@
       <h2 style="flex:1;margin:0">2. Проверьте <span class="mut" id="count"></span></h2>
       <button id="clear" type="button">Очистить</button>
       <button class="pri" id="zip" type="button">Скачать отмеченные (ZIP)</button>
+      <button class="pri" id="zipTg" type="button">ZIP для рассылки в Telegram</button>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <label>Текст для рассылки: <select id="capFmt"></select></label>
+      <input type="text" id="capUntil" placeholder="до какой даты (утверждено)" hidden style="max-width:220px">
+      <input type="text" id="capLeft" placeholder="остаток из 1С, например «300 м²»" hidden style="max-width:260px">
+      <span class="mut">Текст — в формате Maff (эталон EPL265), только из «Каталога» и справочника коллекций. Цен нет.</span>
     </div>
     <div id="res"></div>
   </section>
@@ -107,6 +116,7 @@
 <script src="card/cardgen.js"></script>
 <script src="brands.js"></script>
 <script src="match.js"></script>
+<script src="card/caption.js"></script>
 <script>
 (function () {
   'use strict';
@@ -352,6 +362,8 @@
           '<div class="t">' + esc(x.p.nom) + '</div>' +
           '<span class="tag">' + esc(x.p.factory) + '</span><span class="tag">' + esc(x.p.coll) + '</span>' +
           (x.p.artInNom ? '' : '<span class="tag bad">артикул ' + esc(x.p.artFull) + ' не из этой номенклатуры</span>') + '<div class="miss"></div>' +
+          '<details class="cap"><summary>Текст для рассылки</summary><pre class="ct"></pre>' +
+          '<button type="button" data-copy="1">Копировать текст</button><div class="ctodo"></div></details>' +
           '<label class="chk"><input type="checkbox" data-on="1"' + (x.on ? ' checked' : '') + '> скачать</label></div></div>';
       }).join('') + '</div>';
     }).join('');
@@ -365,8 +377,36 @@
       t.querySelector('.cv').appendChild(x.canvas);
       var miss = cd.miss || [];
       t.querySelector('.miss').innerHTML = miss.length ? '<span class="tag warn">нет значка: ' + esc(miss.join(', ')) + '</span>' : '<span class="tag ok">все значки</span>';
+      var cap = captionOf(x);
+      t.querySelector('.ct').textContent = cap.text;
+      t.querySelector('.ctodo').innerHTML = cap.todo.map(function (s) { return '<span class="tag warn">' + esc(s) + '</span>'; }).join('');
     });
   }
+  // ───────── текст для рассылки ─────────
+  Object.keys(Caption.FORMATS).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = Caption.FORMATS[k].label; $('capFmt').appendChild(o);
+  });
+  function capOpts() { return { until: $('capUntil').value, left: $('capLeft').value }; }
+  function captionOf(x) {
+    return Caption.build(x.p, Match.collectionFor(x.p, COLLS), $('capFmt').value, capOpts());
+  }
+  function recaption() {
+    var need = Caption.FORMATS[$('capFmt').value].need;
+    $('capUntil').hidden = need !== 'until'; $('capLeft').hidden = need !== 'left';
+    [].forEach.call(document.querySelectorAll('#res .tile'), function (t) {
+      var x = ITEMS[+t.dataset.i].list[+t.dataset.j], cap = captionOf(x);
+      t.querySelector('.ct').textContent = cap.text;
+      t.querySelector('.ctodo').innerHTML = cap.todo.map(function (s) { return '<span class="tag warn">' + esc(s) + '</span>'; }).join('');
+    });
+  }
+  $('capFmt').onchange = recaption; $('capUntil').oninput = recaption; $('capLeft').oninput = recaption;
+  $('res').addEventListener('click', function (e) {
+    if (!e.target.dataset.copy) return;
+    var txt = e.target.closest('.tile').querySelector('.ct').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Текст скопирован'); },
+      function () { prompt('Скопируйте текст:', txt); });
+  });
+
   $('res').addEventListener('change', function (e) {
     if (!e.target.dataset.on) return;
     var t = e.target.closest('.tile'), x = ITEMS[+t.dataset.i].list[+t.dataset.j];
@@ -402,6 +442,42 @@
       toast('Готово: ' + Object.keys(names).length + ' файлов');
     }).catch(function () { toast('Не получилось собрать архив'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Скачать отмеченные (ZIP)'; });
+  };
+
+  // Архив для бота: папка раздела, в ней пары «NNN декор.jpg + .txt» — так, как читает
+  // maff-dealer-promo/promo/send_pack.py (отправка только на ADMIN_IDS, дилерам пересылает человек).
+  $('zipTg').onclick = function () {
+    var fmt = $('capFmt').value, f = Caption.FORMATS[fmt], picked = [], seen = {}, bad = [];
+    ITEMS.forEach(function (it) {
+      if (it.reg) it.list.forEach(function (x) {
+        if (!x.on || !x.canvas) return;
+        var k = Caption.decorKey(x.p);            // Left/Right и пары А/Б — одна карточка
+        if (seen[k]) return; seen[k] = 1;
+        var cap = captionOf(x);
+        if (!cap.ok) bad.push(x.p.nom + ': ' + cap.todo.join('; ')); else picked.push({ x: x, text: cap.text });
+      });
+    });
+    if (bad.length) { alert('Не собираю архив — исправьте:\n' + bad.slice(0, 5).join('\n')); return; }
+    if (!picked.length) { toast('Ничего не отмечено'); return; }
+    var btn = this; btn.disabled = true; btn.textContent = 'Собираю…';
+    var zip = new JSZip(), dir = zip.folder(f.dir);
+    zip.file('КАК ОТПРАВИТЬ.txt', 'Раздел: ' + f.label + ', карточек: ' + picked.length + '.\n\n' +
+      'Распакуйте архив в maff-dealer-promo/exports/ и проверьте:\n' +
+      '  python -m promo.send_pack exports/<папка> --dry-run\n' +
+      'Тестовая отправка себе (ADMIN_IDS из .env):\n' +
+      '  python -m promo.send_pack exports/<папка>\n' +
+      'Дилерам карточки пересылает человек — скрипт дилерам не пишет.\n');
+    Promise.all(picked.map(function (y, i) {
+      var base = String(i + 1).padStart(3, '0') + ' ' + Caption.decorName(y.x.p).replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+      dir.file(base + '.txt', y.text + '\n');
+      return new Promise(function (res) { y.x.canvas.toBlob(function (b) { dir.file(base + '.jpg', b); res(); }, 'image/jpeg', 0.9); });
+    })).then(function () { return zip.generateAsync({ type: 'blob' }); }).then(function (blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'рассылка-' + new Date().toISOString().slice(0, 10) + '.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('Готово: ' + picked.length + ' карточек с текстом');
+    }).catch(function () { toast('Не получилось собрать архив'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'ZIP для рассылки в Telegram'; });
   };
 
   // логотипы заводов загружаем заранее, иначе на карточке вместо логотипа будет текст

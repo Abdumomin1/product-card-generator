@@ -38,6 +38,14 @@
 СТМ: MELODIA (`card/logo-melodia.png`).
 Двери `card/logo-portika.png` (portika.ru) и `card/logo-zadoor.png` (za-door.ru) лежат без завода в `brands.js`.
 
+## Текст для рассылки в Telegram
+`card/caption.js` — формат Maff, тот же, что `maff-dealer-promo/promo/card_text.py` (эталон EPL265, утверждён 12.12.2026).
+Меняется формат там — менять и здесь; тест держит эталон. Источники — те же, что у значков; чего нет — строки нет.
+По умолчанию «✅ В наличии»: «Новый декор» и «Хит» выбирает человек, дату спеццены и остаток вводит человек.
+Цен в тексте нет. «ZIP для рассылки» — папка раздела с парами «NNN декор.jpg + .txt» для `promo.send_pack`,
+который шлёт только на ADMIN_IDS; дилерам пересылает человек.
+
 ## Проверка
 - `node --test tests/match.test.js` — разбор таблицы и поиск товара.
+- `node --test tests/caption.test.js` — текст для рассылки (эталон EPL265).
 - `python -m pytest tests/` — проверки `tools/add_photo.py` (нужен Pillow).
