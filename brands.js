@@ -17,8 +17,9 @@
  */
 window.BRANDS = {
   'Эггер Гагарин': {
-    // logo-egger.png взят с готовых карточек, источник неизвестен — не рисуется, пока нет официального файла.
-    logo: 'logo-egger.png', logoSource: '', name: 'ЭГГЕР', title: '{art} {decor}',
+    // Официальный логотип из шапки сайта завода (встроенный SVG), без изменений; PNG — его отрисовка 800 px.
+    logo: 'logo-egger-official.png',
+    logoSource: 'https://www.egger-russia.ru/ — логотип в шапке сайта (SVG id=header-app-logo), снят 15.12.2026; card/logo-egger-official.svg', name: 'ЭГГЕР', title: '{art} {decor}',
     // E1 был взят с готовых карточек, не с сайта завода. Вернуть, когда будет источник.
     extraTop: 'Класс Эко', extraBottom: 'Безопасности', extraValue: 'E1', extraGreen: true, extraSource: '',
     bevelYes: 'С фаской', bevelNo: 'Без Фаски',
