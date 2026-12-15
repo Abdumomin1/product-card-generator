@@ -2484,6 +2484,66 @@
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl288-nude-loire-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/a41/580l2hobiz3a072a8tc7wyvvidr0038o.jpg",
    "downloaded": "12.12.2026"
+  },
+  {
+   "file": "photos/Кронотекс/3181 Rip Oak White.jpg",
+   "sha256": "d42a055698f7ef59a97c9b478b55ce8ea0057159d0ceb571c7929109925b4902",
+   "factory": "Кронотекс",
+   "art": "3181",
+   "decor": "Дуб Рип белый",
+   "page": "https://www.kronotex.ru/Kollektsii/ROBUSTO/Rip-Oak-White-D-3181-0612163240.html",
+   "image": "https://www.kronotex.ru/assets/images/-UTQ3ZSbPIS76J0w4CDRoImfmo9qDeWVYU8IcszjMy9ymHIBGN84gk5D1sherbRL2K68=/D3181_ROBUSTO_interer_2.jpg.jpg",
+   "downloaded": "14.12.2026"
+  },
+  {
+   "file": "photos/Кронотекс/3223 Atlas Oak White.jpg",
+   "sha256": "767e39df4ce110a23bacfbb019665c5c414a0ad1becc37530e5b422da138aa3c",
+   "factory": "Кронотекс",
+   "art": "3223",
+   "decor": "Дуб Атлас белый",
+   "page": "https://www.kronotex.ru/Kollektsii/EXQUISIT/Atlas-Oak-White-D-3223-1016273439.html",
+   "image": "https://www.kronotex.ru/assets/images/-UTQ3ZSKYIC+gJxlrCjloIDqeDxR2kFFllD6ctP1H0Leoxrx9DaaSFyX6oQe,PPBg5o4=/D3223_EXQUISIT_interer_2.jpg.jpg",
+   "downloaded": "14.12.2026"
+  },
+  {
+   "file": "photos/Кронотекс/3773 Oak Silver.jpg",
+   "sha256": "97a65d1e2cdc992f87c776403934d1058c16443c91e1414885d47f74926240af",
+   "factory": "Кронотекс",
+   "art": "3773",
+   "decor": "Дуб серебристый",
+   "page": "https://www.kronotex.ru/Kollektsii/HERRINGBONE/Oak-Silver-D-3773-1016395659.html",
+   "image": "https://www.kronotex.ru/assets/images/-UTQ3ZXfMcSLxdB06DjBsdUa0LQjDEnmE7+6m9KPyPLc,jYFtO63TmAeR17cPClKfTxk=/D3773_HERRINGBONE_interer_2.jpg.jpg",
+   "downloaded": "14.12.2026"
+  },
+  {
+   "file": "photos/Кронотекс/4754 Hella Oak.jpg",
+   "sha256": "0e658352e36a39d3b816a403eff161264224b2252f0bf6754556b36613eba870",
+   "factory": "Кронотекс",
+   "art": "4754",
+   "decor": "Дуб Хелла",
+   "page": "https://www.kronotex.ru/Kollektsii/EXQUISIT/Hella-Oak-D-4754-2533455359.html",
+   "image": "https://www.kronotex.ru/assets/images/-UTQ3ZSWXJSzzdx5sDWBoICCLfi+lgJt5YOBjxofCFsXP12+3oT7UKuAxIweO8EXyOug=/D4754_EXQUISIT_interer_1.jpg.jpg",
+   "downloaded": "14.12.2026"
+  },
+  {
+   "file": "photos/Кронотекс/4765 Pettersson Oak grey.jpg",
+   "sha256": "012efb159ed2c9a2b6d6385b3f870ecb2975963a5a3ed9ec25e1a9f0e82f75aa",
+   "factory": "Кронотекс",
+   "art": "4765",
+   "decor": "Дуб серый Петерсон",
+   "page": "https://www.kronotex.ru/Kollektsii/EXQUISIT/Pettersson-Oak-grey-D-4765-0011212555.html",
+   "image": "https://www.kronotex.ru/assets/images/-UTQ3ZSWdIyKmI0tqCWJvcseAXGr0KJqCCULN3voSFlA30h3tr+P02nYLh,,OQrsIVWU=/D4765_EXQUISIT_interer_2.jpg.jpg",
+   "downloaded": "14.12.2026"
+  },
+  {
+   "file": "photos/Кронотекс/4797 Highland Oak Silver.jpg",
+   "sha256": "1c2ae01e6206bbd70f5dca3e953680faefcee55311b6682ecce8a01e216f0608",
+   "factory": "Кронотекс",
+   "art": "4797",
+   "decor": "Дуб Хайленд серебряный",
+   "page": "https://www.kronotex.ru/Kollektsii/MAMMUT-PLUS/Highland-Oak-Silver-D-4797-1724445152.html",
+   "image": "https://www.kronotex.ru/assets/images/-UTQ3ZSXMJiPxchw2BzluIfg1wwV4uSPbZG0i8h+GZUhwOpxzPNV+ateBVmIKDnAreO4=/D4797_MAMMUTPLUS_interer_1.jpg.jpg",
+   "downloaded": "14.12.2026"
   }
  ]
 }
