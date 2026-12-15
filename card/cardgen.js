@@ -165,7 +165,10 @@
     } else if (coll) miss.push('AC');
     var lock = coll && coll.lock || '';
     if (coll && !lock) miss.push('замок');
-    var water = !coll ? [] : coll.waterHours ? ['Влагостойкость', coll.waterHours + ' ч'] : twoLines(coll.waterNote);
+    // Часы без указания, что защищено (замок или вся доска), не рисуем — как в promo/card_text.py.
+    var hrs = coll && coll.waterNote ? coll.waterHours : '';
+    if (coll && coll.waterHours && !hrs) miss.push('влагостойкость ' + coll.waterHours + ' ч: не сказано, что защищено');
+    var water = !coll ? [] : hrs ? ['Влагостойкость', hrs + ' ч'] : twoLines(coll.waterNote);
     if (coll && !water.length) miss.push('влагостойкость');
     var extra = brand.extraValue && brand.extraSource ? brand : null;   // 4-й значок — только с источником
 

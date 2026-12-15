@@ -61,3 +61,9 @@ test('left/right boards and Joss Beaumont A/B pairs are one card', () => {
 test('every caption fits the Telegram limit', () => {
   P.forEach((p) => assert.ok(C.build(p, coll(p), 'new_arrival').text.length <= C.LIMIT));
 });
+
+test('water hours without what is protected are not written', () => {
+  const r = C.build(P[0], Object.assign({}, coll(P[0]), { waterNote: '' }), 'in_stock');
+  assert.doesNotMatch(r.text, /Влагостойкость/);
+  assert.ok(r.todo.some((s) => /не сказано, что защищено/.test(s)));
+});

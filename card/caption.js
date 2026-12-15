@@ -74,6 +74,8 @@
     var ac = v('ac');
     if (ac && AC_CLASS[ac] !== cl) { todo.push('AC' + ac + ' не сходится с классом ' + (cl || '?') + ' — AC не пишу'); ac = ''; }
     var hours = v('waterHours'), note = v('waterNote');
+    // Часы без указания, что защищено (замок или вся доска), ничего не говорят — не пишем (card_text.py, 15.12.2026).
+    if (hours && !note) { todo.push('влагостойкость ' + hours + ' ч: в источнике не сказано, что защищено — не пишу'); hours = ''; }
     var water = hours ? keycaps(hours) + ' ч' + (note ? ' (' + note + ')' : '') : note;
     var war = v('warrantyYears');
     var warText = war ? keycaps(war) + ' лет' + (v('warrantyNote') ? ' (' + v('warrantyNote') + ')' : '') : '';
