@@ -79,7 +79,11 @@ Kronospan = Ultrafloor (решение 12.12.2026).
 |---|---|---|---|
 | 1 | https://ultradecor.com/ | фото декоров (сейчас не отдаёт: Cloudflare / «Database Error»); «Integrated Aqua Stop System». Характеристик коллекций нет, замок не назван | 12.12.2026, Claude |
 | 1 | https://www.ultradecor.ru/ | характеристики коллекций (ошибка SSL-сертификата) | 12.12.2026, Claude |
-| 1 | https://kronospan.com/ru_UZ/decors/ | декоры Kronospan | 12.12.2026, Claude |
+| 1 | https://kronospan.com/ru_UZ/decors/ | декоры Kronospan с фото и характеристиками коллекции (замок, класс, AC, гарантия). Castello K470: Twin Clic, 32, AC4, 20 лет; 8072 и 8075 там нет (404). Влагостойкость и страну не пишет | 18.12.2026, Claude |
+| 4 | https://parket-step.ru/catalog/laminat/ultrafloor/ | Castello: Twin Clic, «влагостойкость да», Россия, КМ5 (дал владелец) | 18.12.2026, Claude |
+| 4 | https://floors-outlet.ru/catalog/laminat_ultrafloor/ | только список коллекций (Castello 8/32 без фаски; MAJESTIC 8/33 4V — у них бренд Eurohome), характеристик нет (дал владелец) | 18.12.2026, Claude |
+| 4 | https://www.rusroyal.ru/brands/ultrafloor/ | список товаров Atlantic, O.R.C.A.; Castello, MAJESTIC, ULTRASTEP нет (дал владелец) | 18.12.2026, Claude |
+| 4 | https://vmetre.by/laminat/ultrafloor/ | общий текст на весь бренд (Twin Click, «влагостойкая пропитка замков», фаска 4V — для Castello неверно), страна: «заводы Kastamonu в России» | 18.12.2026, Claude |
 
 Не источник: kronospan-laminate.ru — магазин официального дилера, не завод.
 
