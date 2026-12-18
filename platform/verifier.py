@@ -4,7 +4,7 @@ Layers (strict priority, never guessing):
 1. Local verified DB (`data/verified_products.json`, `data/collections.json`) + Google Sheets "Каталог".
 2. Official manufacturer websites (`data/sites.json`).
 3. Independent multi-source web consensus (>= 2 distinct domains agree without contradiction).
-4. Verified nomenclature & domain erudition rules (e.g., Aqua Out / Aqua Lock -> 24h water resistance,
+4. Verified nomenclature & domain erudition rules (e.g., Swiss Krono Aqua Lock -> AquaOut lock, 25 h at the joint,
    EN 13329 checks, brand-verified country/emission defaults).
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ LOOK_TRANSLIT = str.maketrans("АВСЕНКМОРТХУ", "ABCEHKMOPTXY")
 AC_BY_CLASS = {"31": "3", "32": "4", "33": "5", "34": "6"}
 ALLOWED_THICKNESS = {"6", "7", "8", "9", "10", "11", "12", "14"}
 ALLOWED_CLASSES = {"31", "32", "33", "34"}
-ALLOWED_WATER_HOURS = {"24", "48", "72", "96", "100", "120"}
+ALLOWED_WATER_HOURS = {"24", "25", "48", "72", "96", "100", "120"}
 
 SKIP_DOMAINS = {
     "youtube.com",
@@ -486,7 +486,8 @@ def parse_query(query: str, factory_hint: str = "", collection_hint: str = "", a
             bevel_type = "V4"
 
     # Technologies in name
-    has_aqua_out = bool(re.search(r"aqua\s*(?:out|lock)", low))
+    # Plain "Lock" counts too: 59967 Caspian is named "... Lock" in 1C (owner, 18.12.2026). Applied to Swiss Krono only.
+    has_aqua_out = bool(re.search(r"aqua\s*(?:out|lock)|\block\b", low))
     has_aqua_plus = bool(re.search(r"(?:aqua\s*\+|аква\s*\+|про\s*48|pro\s*48)", low))
     # Only the "ПРО 48" marking names the hours itself. Plain Aqua+ is 24 h in Egger Classic Aqua
     # (t.me/egger_ru/1428, /1585) and 48 h in PRO 48, so Aqua+ alone gives no hours.
@@ -1152,22 +1153,14 @@ def lookup_product(
     if parsed["bevelType"]:
         set_if_empty("bevelType", parsed["bevelType"], "nomenclature_rule", ["Наименование товара (фаска V4)"])
 
-    if parsed["hasAquaOut"]:
-        set_if_empty(
-            "lock",
-            "AquaOut",
-            "nomenclature_rule",
-            ["Технология Aqua Out / Aqua Lock в наименовании"],
-            "Замковая система с защитой от влаги Aqua Out",
-        )
-        set_if_empty(
-            "waterHours",
-            "24",
-            "nomenclature_rule",
-            ["Технология Aqua Out / Aqua Lock = влагостойкость 24 часа"],
-            "Заявленная устойчивость замка Aqua Out к влаге — 24 часа",
-        )
-        set_if_empty("waterNote", "замок AquaOut, 24 часа", "nomenclature_rule", ["Технология Aqua Out / Aqua Lock"])
+    if parsed["hasAquaOut"] and eff_factory == "Свисс Кроно":
+        # Owner's decision 18.12.2026: Swiss Krono only. Hours from swisskrono.ru/polezno.html:
+        # "AquaOut — ... устойчивость к воздействию влаги в месте стыка панелей до 25 часов".
+        src = ["Свисс Кроно: Aqua Lock в наименовании = замок AquaOut (решение владельца 18.12.2026)",
+               "https://swisskrono.ru/polezno.html"]
+        set_if_empty("lock", "AquaOut", "nomenclature_rule", src, "Замковая система с защитой от влаги AquaOut")
+        set_if_empty("waterHours", "25", "nomenclature_rule", src, "Устойчивость к влаге в месте стыка панелей — до 25 часов")
+        set_if_empty("waterNote", "замок AquaOut, 25 часов", "nomenclature_rule", src)
 
     if parsed.get("hasPro48"):
         # Hours only; what is protected must come from a source (waterNote), the card does not draw bare hours.

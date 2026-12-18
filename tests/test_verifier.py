@@ -127,8 +127,17 @@ class TestVerifier(unittest.TestCase):
         self.assertEqual(r2["sevenReady"], 7)
         self.assertEqual(r2["fields"]["lock"]["value"], "AquaOut")
         self.assertEqual(r2["fields"]["lock"]["status"], "nomenclature_rule")
-        self.assertEqual(r2["fields"]["waterHours"]["value"], "24")
+        self.assertEqual(r2["fields"]["waterHours"]["value"], "25")
         self.assertEqual(r2["fields"]["country"]["value"], "Россия")
+
+    def test_aqua_lock_rule_swiss_krono_only(self):
+        r = verifier.lookup_product("ЛП 8мм 32кл 59967 Caspian Дуб Литакия Lock", factory="Свисс Кроно", online=False)
+        self.assertEqual(r["fields"]["lock"]["value"], "AquaOut")
+        self.assertEqual(r["fields"]["waterHours"]["value"], "25")
+        other = verifier.lookup_product("EPL139 Дуб Муром Aqua Lock", factory="Эггер Гагарин", online=False)
+        f = other["fields"]
+        self.assertNotEqual(f.get("lock", {}).get("value"), "AquaOut")
+        self.assertNotEqual(f.get("waterHours", {}).get("value"), "25")
 
     def test_save_and_delete_verified_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
