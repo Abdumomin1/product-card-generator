@@ -3,6 +3,18 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в описании проекта (ссылка в начале AGENTS.md).
 
+## 2026-12-18 · Antigravity · пополнение и проверка SOURCES.md
+- Сделано: обновлена единая база источников [SOURCES.md](../SOURCES.md) по итогам проверки всех ссылок:
+  - Эггер Гагарин: закрыта обрезанная ссылка `ep.egger-russia.ru` (презентация «ЭГГЕР ПРО 26+», PDF 41,3 МБ); `ever-home.ru` подтверждён как уровень 1 (ссылки из `@egger_ru`), `eversense.moscow` перенесён в уровень 4 (дистрибьютор ООО «НикА», фото не брать); добавлены `egger-russia.ru/about-us/environment-sustainability/downloads/` и `egger.com/en/flooring/`.
+  - Свисс Кроно: добавлены работающие разделы `cert.html` (PDF на ламинат `Flooring_certification_lp.pdf`), `zagruzki.html` и `montage.html` (инструкции по замкам AquaOut и DoubleClick) и `garantiya.html`.
+  - AGT: дополнена строка `agtwood.com`, добавлены официальные сертификаты и PDF-каталоги (`agtwood.com/corporate/downloads/certificates`, `agtwood.com/about-us/certificates`, `agtwood.ru/corporate/downloads/catalogs`, `agtwood.ru/about-us/certificates/laminate-flooring`).
+  - Joss Beaumont: добавлены `certificates/` и `marking/`, дополнена строка `@JossBeaumont_zavod` (по всем 4 коллекциям Maff).
+  - Ultrafloor / Кроношпан, Кронопол, Кронотекс: добавлены `kronospan.com/ru_RU/products/kronoflooring/`, `express-services/downloads/`, `krono-original.com` (техдокументы и брошюры), `swisskrono.com/pl-ru/.../kronopol-platinium/` (HTTP 403); дилерские магазины `kronopol-russia.ru` и `kronotex-floors.ru` отмечены как уровень 4 (фото не брать).
+  - Двери: добавлены колонка «Что там», `gapsys.uz` (ур. 1), сертификаты `shop.za-door.ru/company/sertifikaty/`, отметка о перенаправлении `elporta.ru` → `portika.ru` и проблеме SSL у `xn--80avjdgm0eg.com`; магазины `zadoor-shop.ru` и `portika-spb.ru` отмечены как уровень 4.
+  - Новый раздел «5. Паркет» (`coswick.ru`, `xn--80aeg0cij.xn--p1ai` — `тарвуд.рф`) и пополнение раздела «6. Профили, плинтусы, подложка» (`rusprof.ru`, `instagram.com/probka.uz/`, `gapsys.uz`, уточнение таймаута `solidgroup.ru/eng/...`).
+- Проверено: все добавленные URL открыты и проверены 18.12.2026; прогнаны автотесты `node --test tests/sources.test.js tests/match.test.js tests/caption.test.js tests/cardgen.test.js`.
+- Дальше: после ревью и влития ветки в `main` — выполнить `python -m promo.export_specs ../product-card-generator/data` в `maff-dealer-promo` для синхронизации `docs/SOURCES.md` и решить по добавлению медиабанка Эггера, `ever-home.ru` и `agtwood.com` в `data/sites.json`.
+
 ## 2026-12-18 · Claude · ручное фото в Студии — без метки
 - Сделано: записал решение владельца в [decisions.md](decisions.md) и [ai-discussion.md](ai-discussion.md).
 - Как теперь работает: на картинке метки нет; источник фото виден в Студии; перед рассылкой карточку проверяет владелец (CLAUDE.md, «Фото», п. 2).
