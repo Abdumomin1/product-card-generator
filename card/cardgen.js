@@ -95,8 +95,8 @@
   }
   /** Рамка-«капля»: круг со слегка срезанным правым верхним углом, как в шаблоне. */
   function dropFrame(g, cx, cy) {
-    var w = 94, h = 92, x = cx - w / 2, y = cy - h / 2;
-    roundRect(g, x, y, w, h, 46, 17, 46, 46);
+    var w = 100, h = 98, x = cx - w / 2, y = cy - h / 2;
+    roundRect(g, x, y, w, h, 49, 12, 49, 49);
     g.lineWidth = 6; g.strokeStyle = NAVY; g.stroke();
   }
   /**
@@ -136,9 +136,34 @@
     return [w.slice(0, half).join(' '), w.slice(half).join(' ')];
   }
 
+  /** Выбирает 4-й значок карточки из характеристик коллекции (или запасной из brand при наличии extraSource). */
+  function resolveExtra(coll, brand) {
+    var pref = coll && coll.extraPreference;
+    var candidates = {
+      emission: coll && coll.emission ? { top: 'Класс Эко', bottom: 'Безопасности', value: String(coll.emission), green: true } : null,
+      fireClass: coll && coll.fireClass ? { top: 'Пожарная', bottom: 'Безопасность', value: String(coll.fireClass), green: false } : null,
+      tech: coll && coll.techBadge ? { top: 'Технология', bottom: String(coll.techBadge), value: String(coll.techBadge), green: false } : null,
+      warranty: coll && coll.warrantyYears ? { top: 'Гарантия', bottom: 'завода', value: String(coll.warrantyYears) + ' лет', green: false } : null,
+    };
+    if (pref && candidates[pref]) return candidates[pref];
+    var order = ['emission', 'fireClass', 'tech', 'warranty'];
+    for (var i = 0; i < order.length; i++) {
+      if (candidates[order[i]]) return candidates[order[i]];
+    }
+    if (brand && brand.extraValue && brand.extraSource) {
+      return {
+        top: brand.extraTop || '',
+        bottom: brand.extraBottom || '',
+        value: String(brand.extraValue),
+        green: !!brand.extraGreen,
+      };
+    }
+    return null;
+  }
+
   /**
    * Что нарисовать для товара. Возвращает { data, miss } — miss: каких значков нет и почему.
-   * brand — оформление завода; coll — строка коллекции из data/collections.json (или null).
+   * brand — оформление завода; coll — строка коллекции из data/collections.json / verified_products.json (или null).
    * Чего нет в источнике — того значка нет на карточке. Ничего не придумываем и не выводим из класса.
    */
   function cardData(p, brand, coll) {
@@ -156,7 +181,7 @@
     if (!th) miss.push('толщина');
     if (!cl) miss.push('класс');
     if (ch !== true && ch !== false) miss.push('фаска');
-    if (!coll) miss.push('нет строки коллекции в data/collections.json — AC, замок, влагостойкость, страна');
+    if (!coll) miss.push('нет строки коллекции в справочнике — AC, эко/доп., замок, влагостойкость, страна');
 
     var ac = '';
     if (coll && coll.ac) {
@@ -165,32 +190,63 @@
     } else if (coll) miss.push('AC');
     var lock = coll && coll.lock || '';
     if (coll && !lock) miss.push('замок');
-    // Часы без указания, что защищено (замок или вся доска), не рисуем — как в promo/card_text.py.
-    var hrs = coll && coll.waterNote ? coll.waterHours : '';
-    if (coll && coll.waterHours && !hrs) miss.push('влагостойкость ' + coll.waterHours + ' ч: не сказано, что защищено');
-    var water = !coll ? [] : hrs ? ['Влагостойкость', hrs + ' ч'] : twoLines(coll.waterNote);
-    if (coll && !water.length) miss.push('влагостойкость');
-    var extra = brand.extraValue && brand.extraSource ? brand : null;   // 4-й значок — только с источником
+    var water = [];
+    if (coll) {
+      if (coll.waterHours) {
+        var hrs = String(coll.waterHours).trim();
+        water = [coll.waterLabel || 'Влагостойкость', hrs === '24' ? '24 часа' : hrs + ' ч'];
+      } else if (coll.waterNote) {
+        water = twoLines(coll.waterNote);
+      } else {
+        miss.push('влагостойкость');
+      }
+    }
+    var extra = resolveExtra(coll, brand);
+    if (coll && !extra) miss.push('эко/доп. значок');
+    var country = (coll && coll.country) || '';
+    var bevelType = (coll && coll.bevelType) ? String(coll.bevelType) : '';
+    var headerColl = (coll && (coll.name || coll.collection)) || '';
+    var collectionBadge = (coll && coll.showCollectionInHeader && headerColl) ? String(headerColl).toUpperCase() : '';
 
     return { miss: miss, data: {
       title: titleOf(brand.title, p),
       th: th ? String(th) : '', cl: cl ? String(cl) : '', ac: ac,
       bevel: ch === true ? true : ch === false ? false : null,
-      lock: lock, water: water, madeInRussia: !!(coll && coll.country === 'Россия'),
+      bevelType: bevelType,
+      lock: lock, water: water,
+      country: country,
+      madeInRussia: country === 'Россия',
+      collectionBadge: collectionBadge,
       extra: extra, brand: brand,
     } };
+  }
+
+  function wrapLockLabel(lock) {
+    var s = String(lock || '').trim();
+    if (!s) return [];
+    if (s.length <= 11) return [s];
+    var parts = s.split(/\s+/);
+    if (parts.length <= 1) return [s];
+    if (parts.length === 2) return parts;
+    var mid = Math.ceil(parts.length / 2);
+    return [parts.slice(0, mid).join(' '), parts.slice(mid).join(' ')];
   }
 
   // ───────── значки нижней панели ─────────
   function iconsFor(d) {
     var b = d.brand, list = [];
-    if (d.th) list.push({ kind: 'th', below: ['Толщина', d.th + 'мм'] });
+    if (d.th) list.push({ kind: 'th', below: ['Толщина', d.th + ' мм'] });
     if (d.cl) list.push({ kind: 'cl', above: ['Класс Нагрузки', d.cl + ' Класс'] });
     if (d.ac) list.push({ kind: 'ac', below: ['Износостойкость', d.ac + ' Класс'] });
-    if (d.extra) list.push({ kind: 'extra', above: [b.extraTop, b.extraBottom] });
+    if (d.extra) list.push({ kind: 'extra', above: [d.extra.top, d.extra.bottom] });
     if (d.water.length) list.push({ kind: 'water', below: d.water });
-    if (d.bevel !== null) list.push({ kind: 'bevel', above: String(d.bevel ? b.bevelYes || 'С фаской' : b.bevelNo || 'Без Фаски').split('|') });
-    if (d.lock) list.push({ kind: 'lock', below: [d.lock] });
+    if (d.bevel !== null) {
+      var bevelLines = (d.bevel && d.bevelType)
+        ? ['Фаска ' + d.bevelType, 'с 4-х сторон']
+        : String(d.bevel ? b.bevelYes || 'С фаской' : b.bevelNo || 'Без Фаски').split('|');
+      list.push({ kind: 'bevel', above: bevelLines });
+    }
+    if (d.lock) list.push({ kind: 'lock', below: wrapLockLabel(d.lock) });
     // подписи чередуются: над значком / под значком — как в шаблоне
     list.forEach(function (it, i) {
       var txt = it.above || it.below;
@@ -200,8 +256,7 @@
   }
 
   function drawIcon(g, it, cx, d, maxLabel) {
-    var cy = it.high ? 978 : 1023;
-    var b = d.brand;
+    var cy = it.high ? 975 : 1020;
     if (it.kind === 'water' || it.kind === 'bevel' || it.kind === 'lock') {
       var name = it.kind === 'water' ? 'icon-water.png' : it.kind === 'lock' ? 'icon-lock.png' : d.bevel ? 'icon-bevel.png' : 'icon-nobevel.png';
       var im = images[name];
@@ -209,33 +264,117 @@
     } else {
       dropFrame(g, cx, cy);
       if (it.kind === 'th') {
-        fitText(g, d.th + ' мм', cx, cy - 14, 76, 'italic', '900', 25, 13, NAVY);
-        g.strokeStyle = NAVY; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
-        var ay = cy + 15, ax0 = cx - 25, ax1 = cx + 25;
+        fitText(g, d.th + ' мм', cx, cy - 15, 80, 'italic', '900', 28, 13, NAVY);
+        g.strokeStyle = NAVY; g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+        var ay = cy + 15, ax0 = cx - 26, ax1 = cx + 26;
         g.beginPath(); g.moveTo(ax0, ay); g.lineTo(ax1, ay);
         g.moveTo(ax0 + 9, ay - 9); g.lineTo(ax0, ay); g.lineTo(ax0 + 9, ay + 9);
         g.moveTo(ax1 - 9, ay - 9); g.lineTo(ax1, ay); g.lineTo(ax1 - 9, ay + 9);
         g.stroke();
       } else if (it.kind === 'cl') {
-        fitText(g, d.cl, cx, cy - 12, 70, 'normal', '700', 36, 18, NAVY);
-        fitText(g, 'КЛАСС', cx, cy + 17, 66, 'normal', '400', 17, 10, NAVY);
+        fitText(g, d.cl, cx, cy - 12, 74, 'normal', '700', 40, 18, NAVY);
+        fitText(g, 'КЛАСС', cx, cy + 18, 70, 'normal', '700', 17, 10, NAVY);
       } else if (it.kind === 'ac') {
-        fitText(g, d.ac, cx, cy + 1, 80, 'normal', '700', 39, 16, NAVY);
-      } else if (it.kind === 'extra') {
-        var parts = String(b.extraValue).split(/\s+/).filter(Boolean);
-        var color = b.extraGreen ? GREEN : NAVY;
+        fitText(g, d.ac, cx, cy + 1, 84, 'normal', '700', 43, 16, NAVY);
+      } else if (it.kind === 'extra' && d.extra) {
+        var parts = String(d.extra.value).split(/\s+/).filter(Boolean);
+        var color = d.extra.green ? GREEN : NAVY;
         if (parts.length > 1) {
-          fitText(g, parts[0], cx, cy - 13, 74, 'normal', '700', 25, 12, color);
-          fitText(g, parts.slice(1).join(' '), cx, cy + 14, 74, 'normal', '700', 25, 12, color);
+          fitText(g, parts[0], cx, cy - 13, 74, 'normal', '700', 26, 12, color);
+          fitText(g, parts.slice(1).join(' '), cx, cy + 15, 74, 'normal', '700', 26, 12, color);
         } else {
-          fitText(g, parts[0] || '', cx, cy + 2, 80, 'normal', '700', 54, 16, color);
+          fitText(g, parts[0] || '', cx, cy + 2, 84, 'normal', '700', 58, 16, color);
         }
       }
     }
     // подпись: над значком (для нижнего ряда) или под значком (для верхнего)
     var two = it.label.filter(Boolean).length > 1;
-    if (it.high) fitLines(g, it.label, cx, two ? 1050 : 1049, maxLabel, 20, 21);
-    else fitLines(g, it.label, cx, two ? 948 : 952, maxLabel, 20, 21);
+    if (it.high) fitLines(g, it.label, cx, two ? 1049 : 1048, maxLabel, 20, 21);
+    else fitLines(g, it.label, cx, two ? 944 : 948, maxLabel, 20, 21);
+  }
+
+  function drawStar(g, cx, cy, rOuter, rInner, points, color) {
+    g.save();
+    g.fillStyle = color;
+    g.beginPath();
+    for (var i = 0; i < points * 2; i++) {
+      var r = i % 2 === 0 ? rOuter : rInner;
+      var a = (i * Math.PI / points) - Math.PI / 2;
+      if (i === 0) g.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+      else g.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+    }
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+
+  var COUNTRY_META = {
+    'Турция': { top: 'MADE IN', bottom: 'Türkiye', kind: 'tr' },
+    'Германия': { top: 'MADE IN', bottom: 'Germany', kind: 'de' },
+    'Беларусь': { top: 'Сделано', bottom: 'в Беларуси', kind: 'by' },
+    'Польша': { top: 'MADE IN', bottom: 'Poland', kind: 'pl' },
+    'Бельгия': { top: 'MADE IN', bottom: 'Belgium', kind: 'be' },
+    'Китай': { top: 'MADE IN', bottom: 'China', kind: 'cn' },
+    'Россия': { top: 'Сделано', bottom: 'в России', kind: 'ru' },
+  };
+
+  function drawCountryBadge(g, country) {
+    if (!country) return;
+    if (country === 'Россия' && images['made-in-russia.png']) {
+      g.drawImage(images['made-in-russia.png'], 812, 690);
+      return;
+    }
+    var meta = COUNTRY_META[country];
+    if (!meta) return;
+
+    var x = 730, y = 690, w = 356, h = 110;
+    roundRect(g, x, y, w, h, 55, 0, 0, 55);
+    g.fillStyle = CREAM; g.fill();
+    g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+
+    // Круглый флаг
+    var fx = 785, fy = 745, fr = 36;
+    g.save();
+    g.beginPath(); g.arc(fx, fy, fr, 0, Math.PI * 2); g.clip();
+    if (meta.kind === 'tr') {
+      g.fillStyle = '#E30A17'; g.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(fx - 5, fy, 17, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#E30A17'; g.beginPath(); g.arc(fx - 1, fy, 13.5, 0, Math.PI * 2); g.fill();
+      drawStar(g, fx + 14, fy, 8, 3.2, 5, '#fff');
+    } else if (meta.kind === 'de') {
+      g.fillStyle = '#111'; g.fillRect(fx - fr, fy - fr, fr * 2, fr * 2 / 3);
+      g.fillStyle = '#DD0000'; g.fillRect(fx - fr, fy - fr / 3, fr * 2, fr * 2 / 3);
+      g.fillStyle = '#FFCE00'; g.fillRect(fx - fr, fy + fr / 3, fr * 2, fr * 2 / 3);
+    } else if (meta.kind === 'by') {
+      g.fillStyle = '#D22730'; g.fillRect(fx - fr, fy - fr, fr * 2, fr * 4 / 3);
+      g.fillStyle = '#009739'; g.fillRect(fx - fr, fy + fr / 3, fr * 2, fr * 2 / 3);
+    } else if (meta.kind === 'pl') {
+      g.fillStyle = '#fff'; g.fillRect(fx - fr, fy - fr, fr * 2, fr);
+      g.fillStyle = '#DC143C'; g.fillRect(fx - fr, fy, fr * 2, fr);
+    } else if (meta.kind === 'be') {
+      g.fillStyle = '#111'; g.fillRect(fx - fr, fy - fr, fr * 2 / 3, fr * 2);
+      g.fillStyle = '#FDDA24'; g.fillRect(fx - fr / 3, fy - fr, fr * 2 / 3, fr * 2);
+      g.fillStyle = '#EF3340'; g.fillRect(fx + fr / 3, fy - fr, fr * 2 / 3, fr * 2);
+    } else if (meta.kind === 'cn') {
+      g.fillStyle = '#DE2910'; g.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
+      drawStar(g, fx - 13, fy - 9, 10, 4, 5, '#FFDE00');
+      drawStar(g, fx + 4, fy - 18, 3.5, 1.5, 5, '#FFDE00');
+      drawStar(g, fx + 9, fy - 9, 3.5, 1.5, 5, '#FFDE00');
+      drawStar(g, fx + 9, fy + 1, 3.5, 1.5, 5, '#FFDE00');
+      drawStar(g, fx + 4, fy + 9, 3.5, 1.5, 5, '#FFDE00');
+    } else {
+      g.fillStyle = '#fff'; g.fillRect(fx - fr, fy - fr, fr * 2, fr * 2 / 3);
+      g.fillStyle = '#0039A6'; g.fillRect(fx - fr, fy - fr / 3, fr * 2, fr * 2 / 3);
+      g.fillStyle = '#D52B1E'; g.fillRect(fx - fr, fy + fr / 3, fr * 2, fr * 2 / 3);
+    }
+    g.restore();
+    g.beginPath(); g.arc(fx, fy, fr, 0, Math.PI * 2);
+    g.lineWidth = 2; g.strokeStyle = 'rgba(17,44,71,0.18)'; g.stroke();
+
+    // Подпись справа от флага
+    var tx = 950;
+    fitText(g, meta.top, tx, 725, 220, 'normal', '700', 22, 14, '#222');
+    fitText(g, meta.bottom, tx, 761, 225, 'italic', '900', 40, 20, '#111');
   }
 
   // ───────── сборка ─────────
@@ -256,27 +395,38 @@
     // Логотипа без источника, текста вместо логотипа и логотипа, загруженного на странице, нет.
     var logo = b.logo && b.logoSource ? images[b.logo] : null;
     if (logo) {
+      var hasColl = !!d.collectionBadge;
       var pw = Math.max(200, Math.min(logo.width, 420) + 66), ph = 100;
-      roundRect(g, 4 - 40, -40, pw + 40, ph + 40, 0, 0, 54, 54);
-      g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
       var lk = Math.min(1, (pw - 50) / logo.width, (ph - 24) / logo.height);
       var lw = logo.width * lk, lh = logo.height * lk;
-      g.drawImage(logo, 4 + (pw - lw) / 2, (ph - lh) / 2, lw, lh);
+      if (hasColl) pw = Math.min(580, Math.max(pw + 150, lw + 210));
+      roundRect(g, 4 - 40, -40, pw + 40, ph + 40, 0, 0, 54, 54);
+      g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+      var lx = hasColl ? 28 : 4 + (pw - lw) / 2;
+      g.drawImage(logo, lx, (ph - lh) / 2, lw, lh);
+      if (hasColl) {
+        var cx = lx + lw + (pw - (lx + lw) - 18) / 2;
+        var cw = Math.max(90, pw - (lx + lw) - 32);
+        fitText(g, d.collectionBadge, cx, ph / 2 + 2, cw, 'normal', '900', 28, 15, NAVY);
+      }
     }
 
-    // «Сделано в России» — справа над панелью
-    if (d.madeInRussia && images['made-in-russia.png']) g.drawImage(images['made-in-russia.png'], 812, 690);
+    // Страна производства — справа над панелью
+    drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));
 
     // нижняя панель
     roundRect(g, 3, 862, W - 6, H, 74, 74, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 7; g.strokeStyle = GOLD; g.stroke();
 
-    fitText(g, d.title, W / 2, 892, 900, 'italic', '900', 39, 22, TITLE);
+    fitText(g, d.title, W / 2, 894, 920, 'italic', '900', 42, 22, TITLE);
 
     var icons = iconsFor(d), n = icons.length;
-    var x0 = 118, x1 = 987, step = n > 1 ? (x1 - x0) / (n - 1) : 0;
+    var baseX0 = 114, baseX1 = 986;
+    var step = n > 1 ? Math.min(152, (baseX1 - baseX0) / (n - 1)) : 0;
+    var span = n > 1 ? step * (n - 1) : 0;
+    var x0 = n === 7 ? baseX0 : (W - span) / 2;
     // подпись может занять место до соседнего значка, но не дальше края карточки
-    var maxLabel = Math.min(170, n > 1 ? step * 2 - 112 : 400);
+    var maxLabel = Math.min(176, n > 1 ? step * 2 - 110 : 400);
     icons.forEach(function (it, i) {
       var cx = n > 1 ? x0 + step * i : W / 2;
       var room = Math.min(maxLabel, 2 * Math.min(cx - 14, W - 14 - cx));
@@ -310,9 +460,11 @@
     return url;
   }
 
-  root.CardGen = {
-    W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS,
+  var api = {
+    W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, iconsFor: iconsFor,
-    render: render, scaled: scaled, encode: encode, drawCover: drawCover,
+    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra,
   };
-})(window);
+  root.CardGen = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);

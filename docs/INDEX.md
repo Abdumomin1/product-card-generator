@@ -14,9 +14,11 @@
 | Фото декоров | [photos.md](photos.md) | `photos/manifest.json`, `tools/add_photo.py`, `tools/collect_*.py` |
 | Логотипы | [logos.md](logos.md) | `brands.js`, `card/logo-*.png` |
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
+| Аудит 85 коллекций | [collections-audit.md](collections-audit.md) | Сводка 85 коллекций, 1С, каналы заводов, вопросы владельцу |
 | Сайты заводов | [SOURCES.md](../SOURCES.md) | `data/sites.json` |
 | Текст для рассылки | [telegram.md](telegram.md) | `card/caption.js` |
 | Ссылки владельца | [links.md](links.md) | — |
+| Платформа создания карточек | [platform.md](platform.md) | `platform/server.py`, `platform/verifier.py`, `data/verified_products.json` |
 | Как пользоваться | [README.md](../README.md) | — |
 
 ## Связанный репозиторий

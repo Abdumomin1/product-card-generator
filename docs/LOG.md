@@ -3,6 +3,13 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в описании проекта (ссылка в начале AGENTS.md).
 
+## 2026-12-18 · Antigravity · калибровка 7 значков в cardgen.js и аудит правил по 85 коллекциям
+- Сделано: откалибрована отрисовка 7 значков в `card/cardgen.js` под эталон Maff (единый контур `100×98`, крупнее подписи внутри значков, компактнее шаг и центрирование при `<7` значках); локальные изменения от 17.12 (платформа `platform/`, вкладка «Студия карточки» в `index.html`) объединены со свежим `origin/main` с сохранением кнопки «По одной (JPG)» от Claude; собран сводный аудит правил по всем 85 активным коллекциям (554 декора) из Google Таблицы «Каталог», 1С (только чтение, сопоставлено 82/85 папок), заводского Excel `ЭГГЕР ХОУМ 2026`, официальных каналов `@JossBeaumont_zavod` и `@egger_ru` и сайта `ever-home.ru`.
+- Как теперь работает: платформа и Студия — [docs/platform.md](platform.md); сводная таблица по 85 коллекциям, ссылки на посты заводов и вопросы владельцу — [docs/collections-audit.md](collections-audit.md).
+- Проверено: `node --test tests/match.test.js tests/caption.test.js tests/cardgen.test.js` (20/20 pass), `python -m unittest discover -s tests -p "test_verifier.py" -v` (5/5 OK); визуальная проверка рендера `EPL139 Дуб Муром` (`1080×1080`). `pytest tests/` для `tools/add_photo.py` не запускался (в окружении не установлен `pytest`).
+- Дальше: проверка ветки `antigravity/cardgen-studio-and-rules` со стороны Claude; после ответов владельца по [docs/collections-audit.md](collections-audit.md) — перенос подтверждённых правил в `maff-dealer-promo/specs/collections.xlsx` (или лист «Коллекции» в Google Таблице) и выгрузка `data/collections.json`.
+- Вопросы владельцу / замечания к работе другого ИИ: в `platform/verifier.py` (черновик от 17.12) зафиксированы два дефекта — неверное совпадение `EPL139 Дуб Муром` с `PRO26+ Large 8мм 33кл без фаски` вместо `Classic 8мм 33кл фаска` и нерелевантные URL при веб-поиске (`support.microsoft.com`, `softrew.ru`, `jingyan.baidu.com`). В этой ветке `verifier.py` не переписывался, вынесено на ревью.
+
 ## 2026-12-18 · Claude · проверка ветки antigravity-tz, кнопка «По одной (JPG)»
 - Сделано: проверил ветку `antigravity-tz` (2 коммита Antigravity). В `main` её не вливаем: она собрана
   на копии от 27.10.2026 и при слиянии удалила бы 28 коммитов (реестр фото, `add_photo.py`, логотипы,
@@ -17,6 +24,12 @@
 - Дальше: ответ владельца про паркет.
 - Замечания к работе другого ИИ: Antigravity работал в старой папке `scratch` без `git pull` — перед работой
   нужен свежий `git pull` из GitHub (п. 1 «Начало работы»), и пуш только в отдельную ветку.
+
+## 2026-12-17 · Antigravity · платформа создания карточек и 4-слойная проверка характеристик
+- Сделано: создана локальная веб-платформа (`platform/server.py`, `platform/verifier.py`, `start_platform.bat`), база `data/verified_products.json`, обновлены `card/cardgen.js` (4-й значок из коллекции — `E0`/`E1`/`КМ2`, фаска V4, плашка коллекции в шапке, бейджи стран `Турция`/`Германия`/`Беларусь`/`Польша`/`Бельгия`/`Китай`/`Россия`) и `index.html` (вкладка «Студия карточки» + сохранение вкладки пакетной генерации). Добавлены `tests/cardgen.test.js` и `tests/test_verifier.py`.
+- Как теперь работает: подробно — [docs/platform.md](platform.md), [CONTEXT.md](../CONTEXT.md), [docs/decisions.md](decisions.md).
+- Проверено: `node --test tests/match.test.js tests/caption.test.js tests/cardgen.test.js` (20/20 pass), `python -m unittest discover -s tests -p "test_verifier.py" -v` (5/5 pass), живой HTTP-сервер (`GET /api/health`, `GET /index.html`, `POST /api/lookup`).
+- Дальше: протестировать платформу владельцем через `start_platform.bat` на реальных новых декорах и подтвердить коммит/пуш в `main`.
 
 ## 2026-12-17 · Claude · общий порядок работы для всех ИИ
 - Сделано: добавлены `AGENTS.md` (правила для всех ИИ, его читают и Antigravity, и Claude) и этот журнал.

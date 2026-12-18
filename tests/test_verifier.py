@@ -1,0 +1,148 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PLATFORM_DIR = ROOT / "platform"
+if str(PLATFORM_DIR) not in sys.path:
+    sys.path.insert(0, str(PLATFORM_DIR))
+
+import verifier  # noqa: E402
+
+
+class TestVerifier(unittest.TestCase):
+    def test_parse_query_samples(self):
+        q1 = verifier.parse_query("MARCO POLO SAMOA-PRK916")
+        self.assertEqual(q1["factory"], "AGT")
+        self.assertEqual(q1["article"], "PRK916")
+        self.assertEqual(q1["collection"], "Marco Polo")
+
+        q2 = verifier.parse_query("50167 Дуб Янте Eventum Aqua Lock")
+        self.assertEqual(q2["factory"], "Свисс Кроно")
+        self.assertEqual(q2["article"], "50167")
+        self.assertEqual(q2["collection"], "Eventum")
+        self.assertTrue(q2["hasAquaOut"])
+
+        q3 = verifier.parse_query("EPL178 Дуб Сория Светло-серый")
+        self.assertEqual(q3["factory"], "Эггер Гагарин")
+        self.assertEqual(q3["article"], "EPL178")
+
+        q4 = verifier.parse_query("ЛП 8мм 33кл без фаски")
+        self.assertEqual(q4["thickness"], "8")
+        self.assertEqual(q4["loadClass"], "33")
+        self.assertEqual(q4["bevel"], "-")
+
+    def test_extract_specs_from_text(self):
+        text_agt = (
+            "Ламинат AGT Marco Polo Samoa PRK916. Толщина: 8 мм. "
+            "Класс нагрузки: 32 класс (AC4). Класс эмиссии E0. "
+            "Водостойкость 24 часа. Фаска V4 с 4-х сторон. Замок L2C Lock System. "
+            "Страна производства: Турция."
+        )
+        sp = verifier.extract_specs_from_text(text_agt, url="https://example.com/agt")
+        self.assertEqual(sp["thickness"]["value"], "8")
+        self.assertEqual(sp["loadClass"]["value"], "32")
+        self.assertEqual(sp["ac"]["value"], "4")
+        self.assertEqual(sp["emission"]["value"], "E0")
+        self.assertEqual(sp["waterHours"]["value"], "24")
+        self.assertEqual(sp["bevel"]["value"], "+")
+        self.assertEqual(sp["bevelType"]["value"], "V4")
+        self.assertEqual(sp["lock"]["value"], "L2C Lock System")
+        self.assertEqual(sp["country"]["value"], "Турция")
+
+        text_sk = (
+            "Swiss Krono ламинат 8 мм 33 класс AC5. Сертификат пожарной безопасности КМ2. "
+            "Технология Aqua Out защищает стыки 24 часа. Класс эмиссии Е1."
+        )
+        sp2 = verifier.extract_specs_from_text(text_sk, url="https://example.ru/sk")
+        self.assertEqual(sp2["fireClass"]["value"], "КМ2")
+        self.assertEqual(sp2["waterHours"]["value"], "24")
+        self.assertEqual(sp2["lock"]["value"], "AquaOut")
+        self.assertEqual(sp2["emission"]["value"], "E1")
+
+    def test_multisource_consensus_and_conflict(self):
+        pages = [
+            {
+                "ok": True,
+                "url": "https://site-a.ru/p1",
+                "domain": "site-a.ru",
+                "specs": {
+                    "fireClass": {"value": "КМ2", "url": "https://site-a.ru/p1", "snippet": "КМ2"},
+                    "ac": {"value": "4", "url": "https://site-a.ru/p1", "snippet": "AC4"},
+                    "lock": {"value": "5G", "url": "https://site-a.ru/p1", "snippet": "5G"},
+                },
+            },
+            {
+                "ok": True,
+                "url": "https://site-b.by/p2",
+                "domain": "site-b.by",
+                "specs": {
+                    "fireClass": {"value": "КМ2", "url": "https://site-b.by/p2", "snippet": "КМ2"},
+                    "ac": {"value": "4", "url": "https://site-b.by/p2", "snippet": "AC4"},
+                },
+            },
+            {
+                "ok": True,
+                "url": "https://site-c.kz/p3",
+                "domain": "site-c.kz",
+                "specs": {
+                    "ac": {"value": "5", "url": "https://site-c.kz/p3", "snippet": "AC5"},
+                },
+            },
+            {
+                "ok": True,
+                "url": "https://site-d.com/p4",
+                "domain": "site-d.com",
+                "specs": {
+                    "ac": {"value": "5", "url": "https://site-d.com/p4", "snippet": "AC5"},
+                },
+            },
+        ]
+        agreed, warns = verifier.consensus_from_pages(pages, min_domains=2)
+        self.assertEqual(agreed["fireClass"]["value"], "КМ2")
+        self.assertEqual(agreed["fireClass"]["status"], "multi_source")
+        self.assertEqual(len(agreed["fireClass"]["sources"]), 2)
+        self.assertNotIn("lock", agreed)  # only 1 domain
+        self.assertEqual(agreed["ac"]["status"], "conflict")
+        self.assertEqual(agreed["ac"]["value"], "")
+        self.assertTrue(any("ac:" in w for w in warns))
+
+    def test_lookup_offline_seven_specs(self):
+        r1 = verifier.lookup_product("MARCO POLO SAMOA-PRK916", online=False)
+        self.assertEqual(r1["factory"], "AGT")
+        self.assertEqual(r1["sevenReady"], 7)
+        self.assertEqual(r1["fields"]["emission"]["value"], "E0")
+        self.assertEqual(r1["fields"]["country"]["value"], "Турция")
+
+        r2 = verifier.lookup_product("50167 Дуб Янте Eventum Aqua Lock", online=False)
+        self.assertEqual(r2["factory"], "Свисс Кроно")
+        self.assertEqual(r2["sevenReady"], 7)
+        self.assertEqual(r2["fields"]["lock"]["value"], "AquaOut")
+        self.assertEqual(r2["fields"]["lock"]["status"], "nomenclature_rule")
+        self.assertEqual(r2["fields"]["waterHours"]["value"], "24")
+        self.assertEqual(r2["fields"]["country"]["value"], "Россия")
+
+    def test_save_and_delete_verified_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "verified.json"
+            saved = verifier.save_verified_entry(
+                {
+                    "factory": "AGT",
+                    "collection": "TestColl",
+                    "thickClass": "8/32",
+                    "ac": "4",
+                    "emission": "E0",
+                    "source": "https://www.agtwood.com/test",
+                },
+                path=p,
+            )
+            self.assertEqual(saved["key"], "agt::testcoll::8/32")
+            items = verifier.load_verified(path=p)
+            self.assertEqual(len(items), 1)
+            self.assertTrue(verifier.delete_verified_entry(saved["key"], path=p))
+            self.assertEqual(len(verifier.load_verified(path=p)), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
