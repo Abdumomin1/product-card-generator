@@ -1,6 +1,6 @@
 # Фото декоров — что собрано
 
-Правило — [CLAUDE.md](../CLAUDE.md), раздел «Фото». Сайты заводов — [SOURCES.md](../SOURCES.md).
+Правило — [AGENTS.md](../AGENTS.md), раздел «Фото». Сайты заводов — [SOURCES.md](../SOURCES.md).
 
 Список 120 карточек промо-пакета в git нет (`exports/` не в репозитории), поэтому фото собраны по всему листу
 «Ламинат» снимка «Каталога» (`maff-dealer-promo/specs/catalog.xlsx`). Сборщики — `tools/collect_*.py`,
