@@ -190,6 +190,10 @@
       else miss.push('AC' + coll.ac + ' не сходится с ' + (cl || '?') + ' классом');
     } else if (coll) miss.push('AC');
     var lock = coll && coll.lock || '';
+    // «Aqua Lock» в названии 1С у Свисс Кроно = замок AquaOut (решение владельца 18.12.2026). Цифра — с сайта завода:
+    // https://swisskrono.ru/polezno.html «AquaOut — … устойчивость к воздействию влаги в месте стыка панелей до 25 часов».
+    var aquaOut = coll && p.factory === 'Свисс Кроно' && /aqua\s*(?:lock|out)/i.test(p.nom || '');
+    if (aquaOut && !lock) lock = 'AquaOut';
     if (coll && !lock) miss.push('замок');
     // Часы без того, что защищено (waterNote), не рисуем: «24 часа» само по себе ничего не говорит
     // дилеру и путает версии декора (EPL139: AQUA+ и обычная). Решение Claude, 18.12.2026 — см. docs/LOG.md.
@@ -199,6 +203,7 @@
       if (coll.waterHours && !hrs) miss.push('влагостойкость ' + coll.waterHours + ' ч: не сказано, что защищено');
       if (hrs) water = [coll.waterLabel || 'Влагостойкость', hrs === '24' ? '24 часа' : hrs + ' ч'];
       else if (coll.waterNote) water = twoLines(coll.waterNote);
+      else if (aquaOut) water = ['Влагостойкий', 'замок 25 ч'];
       if (!water.length) miss.push('влагостойкость');
     }
     var extra = resolveExtra(coll, brand);

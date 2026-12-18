@@ -123,3 +123,16 @@ test('water hours without what is protected are not drawn', () => {
   const r = CardGen.cardData(egP, egBrand, { waterHours: '24' });
   assert.strictEqual(r.data.water.length, 0);
 });
+
+test('Swiss Krono «Aqua Lock» in the 1C name gives the AquaOut lock and 25 h at the joint (swisskrono.ru/polezno.html)', () => {
+  const coll = COLLS.find((x) => x.factory === 'Свисс Кроно' && x.collection === 'Dovod');
+  const base = { factory: 'Свисс Кроно', coll: 'Dovod', art: '50427', decor: 'Граньяно', specs: { th: 8, cl: 33, ch: true } };
+  const yes = CardGen.cardData(Object.assign({ nom: 'ЛП 8мм 33кл фаска Dovod 50427 Граньяно Aqua Lock' }, base), {}, coll);
+  assert.strictEqual(yes.data.lock, 'AquaOut');
+  assert.deepStrictEqual(yes.data.water, ['Влагостойкий', 'замок 25 ч']);
+  const no = CardGen.cardData(Object.assign({ nom: 'ЛП 8мм 33кл фаска Dovod 50427 Граньяно' }, base), {}, coll);
+  assert.strictEqual(no.data.lock, '');
+  assert.deepStrictEqual(no.data.water, []);
+  const other = CardGen.cardData(Object.assign({}, base, { factory: 'Эггер Гагарин', nom: 'X Aqua Lock' }), {}, coll);
+  assert.strictEqual(other.data.lock, '');
+});
