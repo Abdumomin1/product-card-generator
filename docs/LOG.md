@@ -3,6 +3,10 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в [CONTEXT.md](../CONTEXT.md). Старые записи — [log-archive/2026.md](log-archive/2026.md).
 
+## 2026-12-18 · Claude · SOURCES.md — исключение из лимита
+- Сделано: решение владельца — в [decisions.md](decisions.md), в лимиты общего раздела `AGENTS.md` (во всех проектах) и в проверку «Синхронизировать».
+- Проверено: проверка размеров больше не показывает SOURCES.md.
+
 ## 2026-12-18 · Claude · файлы в пределах лимитов
 - Сделано: Закрытые документы в архив: обсуждение ИИ → [archive/ai-discussion-2026-12.md](archive/ai-discussion-2026-12.md), аудит 85 коллекций → [archive/collections-audit-2026-12-18.md](archive/collections-audit-2026-12-18.md). 10 вопросов аудита и вопрос про второй справочник — в [open-questions.md](open-questions.md).
 - Проверено: ссылки открываются; node 29, test_verifier 8, pytest 14.
