@@ -15,6 +15,7 @@
 | Логотипы | [logos.md](logos.md) | `brands.js`, `card/logo-*.png` |
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
 | Источники: порядок поиска и список по заводам | [SOURCES.md](../SOURCES.md) | `data/sites.json` |
+| Дизайн карточки (вёрстка, баланс значков) | [card-design.md](card-design.md) | `card/cardgen.js`, `tests/cardgen.test.js` |
 | Joss Beaumont | [joss-beaumont.md](joss-beaumont.md) | — |
 | Текст для рассылки | [telegram.md](telegram.md) | `card/caption.js` |
 | Обсуждение Claude ↔ Antigravity | [ai-discussion.md](ai-discussion.md) | — |

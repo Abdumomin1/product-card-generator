@@ -94,9 +94,10 @@
     g.closePath();
   }
   /** Рамка-«капля»: круг со слегка срезанным правым верхним углом, как в шаблоне. */
+  var ICON_W = 100;    // рамки и PNG-значки — один размер 100×98 (калибровка Antigravity, 18.12.2026)
   function dropFrame(g, cx, cy) {
-    var w = 94, h = 92, x = cx - w / 2, y = cy - h / 2;
-    roundRect(g, x, y, w, h, 46, 17, 46, 46);
+    var w = ICON_W, h = 98, x = cx - w / 2, y = cy - h / 2;
+    roundRect(g, x, y, w, h, 49, 12, 49, 49);
     g.lineWidth = 6; g.strokeStyle = NAVY; g.stroke();
   }
   /**
@@ -170,7 +171,11 @@
     if (coll && coll.waterHours && !hrs) miss.push('влагостойкость ' + coll.waterHours + ' ч: не сказано, что защищено');
     var water = !coll ? [] : hrs ? ['Влагостойкость', hrs + ' ч'] : twoLines(coll.waterNote);
     if (coll && !water.length) miss.push('влагостойкость');
-    var extra = brand.extraValue && brand.extraSource ? brand : null;   // 4-й значок — только с источником
+    // 4-й значок: класс эмиссии из data/collections.json (там источник), иначе значок завода — только с extraSource.
+    var extra = coll && coll.emission
+      ? { extraTop: 'Класс Эко', extraBottom: 'Безопасности', extraValue: coll.emission, extraGreen: true }
+      : brand.extraValue && brand.extraSource ? brand : null;
+    if (coll && !extra) miss.push('класс эмиссии');
 
     return { miss: miss, data: {
       title: titleOf(brand.title, p),
@@ -181,16 +186,24 @@
     } };
   }
 
+  /** Длинное имя замка («L2C Lock System») — в две строки, короткое — в одну. */
+  function lockLines(lock) {
+    var s = String(lock).trim(), w = s.split(/\s+/);
+    if (s.length <= 11 || w.length < 2) return [s];
+    var mid = Math.ceil(w.length / 2);
+    return [w.slice(0, mid).join(' '), w.slice(mid).join(' ')];
+  }
+
   // ───────── значки нижней панели ─────────
   function iconsFor(d) {
     var b = d.brand, list = [];
-    if (d.th) list.push({ kind: 'th', below: ['Толщина', d.th + 'мм'] });
+    if (d.th) list.push({ kind: 'th', below: ['Толщина', d.th + ' мм'] });
     if (d.cl) list.push({ kind: 'cl', above: ['Класс Нагрузки', d.cl + ' Класс'] });
     if (d.ac) list.push({ kind: 'ac', below: ['Износостойкость', d.ac + ' Класс'] });
-    if (d.extra) list.push({ kind: 'extra', above: [b.extraTop, b.extraBottom] });
+    if (d.extra) list.push({ kind: 'extra', above: [d.extra.extraTop, d.extra.extraBottom] });
     if (d.water.length) list.push({ kind: 'water', below: d.water });
     if (d.bevel !== null) list.push({ kind: 'bevel', above: String(d.bevel ? b.bevelYes || 'С фаской' : b.bevelNo || 'Без Фаски').split('|') });
-    if (d.lock) list.push({ kind: 'lock', below: [d.lock] });
+    if (d.lock) list.push({ kind: 'lock', below: lockLines(d.lock) });
     // подписи чередуются: над значком / под значком — как в шаблоне
     list.forEach(function (it, i) {
       var txt = it.above || it.below;
@@ -200,8 +213,7 @@
   }
 
   function drawIcon(g, it, cx, d, maxLabel) {
-    var cy = it.high ? 978 : 1023;
-    var b = d.brand;
+    var cy = it.high ? 975 : 1020;
     if (it.kind === 'water' || it.kind === 'bevel' || it.kind === 'lock') {
       var name = it.kind === 'water' ? 'icon-water.png' : it.kind === 'lock' ? 'icon-lock.png' : d.bevel ? 'icon-bevel.png' : 'icon-nobevel.png';
       var im = images[name];
@@ -209,33 +221,46 @@
     } else {
       dropFrame(g, cx, cy);
       if (it.kind === 'th') {
-        fitText(g, d.th + ' мм', cx, cy - 14, 76, 'italic', '900', 25, 13, NAVY);
-        g.strokeStyle = NAVY; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
-        var ay = cy + 15, ax0 = cx - 25, ax1 = cx + 25;
+        fitText(g, d.th + ' мм', cx, cy - 15, 80, 'italic', '900', 28, 13, NAVY);
+        g.strokeStyle = NAVY; g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
+        var ay = cy + 15, ax0 = cx - 26, ax1 = cx + 26;
         g.beginPath(); g.moveTo(ax0, ay); g.lineTo(ax1, ay);
         g.moveTo(ax0 + 9, ay - 9); g.lineTo(ax0, ay); g.lineTo(ax0 + 9, ay + 9);
         g.moveTo(ax1 - 9, ay - 9); g.lineTo(ax1, ay); g.lineTo(ax1 - 9, ay + 9);
         g.stroke();
       } else if (it.kind === 'cl') {
-        fitText(g, d.cl, cx, cy - 12, 70, 'normal', '700', 36, 18, NAVY);
-        fitText(g, 'КЛАСС', cx, cy + 17, 66, 'normal', '400', 17, 10, NAVY);
+        fitText(g, d.cl, cx, cy - 12, 74, 'normal', '700', 40, 18, NAVY);
+        fitText(g, 'КЛАСС', cx, cy + 18, 70, 'normal', '700', 17, 10, NAVY);
       } else if (it.kind === 'ac') {
-        fitText(g, d.ac, cx, cy + 1, 80, 'normal', '700', 39, 16, NAVY);
+        fitText(g, d.ac, cx, cy + 1, 84, 'normal', '700', 43, 16, NAVY);
       } else if (it.kind === 'extra') {
-        var parts = String(b.extraValue).split(/\s+/).filter(Boolean);
-        var color = b.extraGreen ? GREEN : NAVY;
+        var parts = String(d.extra.extraValue).split(/\s+/).filter(Boolean);
+        var color = d.extra.extraGreen ? GREEN : NAVY;
         if (parts.length > 1) {
-          fitText(g, parts[0], cx, cy - 13, 74, 'normal', '700', 25, 12, color);
-          fitText(g, parts.slice(1).join(' '), cx, cy + 14, 74, 'normal', '700', 25, 12, color);
+          fitText(g, parts[0], cx, cy - 13, 74, 'normal', '700', 26, 12, color);
+          fitText(g, parts.slice(1).join(' '), cx, cy + 15, 74, 'normal', '700', 26, 12, color);
         } else {
-          fitText(g, parts[0] || '', cx, cy + 2, 80, 'normal', '700', 54, 16, color);
+          fitText(g, parts[0] || '', cx, cy + 2, 84, 'normal', '700', 58, 16, color);
         }
       }
     }
     // подпись: над значком (для нижнего ряда) или под значком (для верхнего)
     var two = it.label.filter(Boolean).length > 1;
-    if (it.high) fitLines(g, it.label, cx, two ? 1050 : 1049, maxLabel, 20, 21);
-    else fitLines(g, it.label, cx, two ? 948 : 952, maxLabel, 20, 21);
+    if (it.high) fitLines(g, it.label, cx, two ? 1049 : 1048, maxLabel, 20, 21);
+    else fitLines(g, it.label, cx, two ? 944 : 948, maxLabel, 20, 21);
+  }
+
+  /**
+   * Центры значков нижней панели: равные просветы между значками и такой же просвет у краёв
+   * (как у владельца на эталонах: от края до первого значка — как между значками).
+   * 7 значков: центры 108…972, шаг 144. Меньше значков — просветы шире, но поровну, без пустых краёв.
+   */
+  var PANEL_L = 14, PANEL_R = W - 14;
+  function iconCenters(n) {
+    if (n < 1) return [];
+    var gap = (PANEL_R - PANEL_L - n * ICON_W) / (n + 1), xs = [];
+    for (var i = 0; i < n; i++) xs.push(PANEL_L + gap * (i + 1) + ICON_W * i + ICON_W / 2);
+    return xs;
   }
 
   // ───────── сборка ─────────
@@ -271,14 +296,15 @@
     roundRect(g, 3, 862, W - 6, H, 74, 74, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 7; g.strokeStyle = GOLD; g.stroke();
 
-    fitText(g, d.title, W / 2, 892, 900, 'italic', '900', 39, 22, TITLE);
+    fitText(g, d.title, W / 2, 894, 920, 'italic', '900', 42, 22, TITLE);
 
     var icons = iconsFor(d), n = icons.length;
-    var x0 = 118, x1 = 987, step = n > 1 ? (x1 - x0) / (n - 1) : 0;
+    var xs = iconCenters(n);
+    var step = n > 1 ? xs[1] - xs[0] : 0;
     // подпись может занять место до соседнего значка, но не дальше края карточки
-    var maxLabel = Math.min(170, n > 1 ? step * 2 - 112 : 400);
+    var maxLabel = Math.min(176, n > 1 ? step * 2 - 110 : 400);
     icons.forEach(function (it, i) {
-      var cx = n > 1 ? x0 + step * i : W / 2;
+      var cx = xs[i];
       var room = Math.min(maxLabel, 2 * Math.min(cx - 14, W - 14 - cx));
       drawIcon(g, it, cx, d, room);
     });
@@ -311,7 +337,7 @@
   }
 
   root.CardGen = {
-    W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS,
+    W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, iconCenters: iconCenters,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, iconsFor: iconsFor,
     render: render, scaled: scaled, encode: encode, drawCover: drawCover,
   };

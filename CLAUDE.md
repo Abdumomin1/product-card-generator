@@ -60,5 +60,6 @@
 ## Проверка
 - `node --test tests/match.test.js` — разбор таблицы и поиск товара.
 - `node --test tests/caption.test.js` — текст для рассылки (эталон EPL265).
+- `node --test tests/cardgen.test.js` — равные просветы между значками, E1 из коллекции, часы без «что защищено» не рисуются.
 - `node --test tests/sources.test.js` — каждый сайт из `data/sites.json` есть в `SOURCES.md`.
 - `python -m pytest tests/` — проверки `tools/add_photo.py` (нужен Pillow).
