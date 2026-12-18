@@ -89,6 +89,7 @@ Kronospan = Ultrafloor (решение 12.12.2026).
 |---|---|---|---|
 | 1 | https://www.agt.com.tr/ | фото декоров (swatch), коллекции | 12.12.2026, Claude |
 | 1 | https://www.agtwood.ru/ | русский сайт AGT, характеристики | 12.12.2026, Claude |
+| 1 | https://www.agtwood.com/ | международный сайт AGT: ламинат, коллекции, каталоги (добавлен в `data/sites.json` Antigravity) | 18.12.2026, Claude |
 
 ### Joss Beaumont (в «Каталоге» — «Бамонт»)
 | Ур. | Ссылка | Что там | Проверено |

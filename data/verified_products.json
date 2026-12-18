@@ -1,0 +1,29 @@
+{
+ "about": "Подтверждённые платформой характеристики коллекций и товаров (с источниками). Дополняют data/collections.json и не затираются при выгрузке из maff-dealer-promo.",
+ "items": [
+  {
+   "key": "agt::marco polo::8/32",
+   "factory": "AGT",
+   "collection": "Marco Polo",
+   "aliases": [
+    "MARCO POLO",
+    "PRK916",
+    "PRK917",
+    "PRK921"
+   ],
+   "thickClass": "8/32",
+   "ac": "4",
+   "emission": "E0",
+   "waterHours": "24",
+   "waterNote": "поверхность, 24 часа",
+   "bevel": "+",
+   "bevelType": "V4",
+   "lock": "L2C Lock System",
+   "country": "Турция",
+   "showCollectionInHeader": true,
+   "source": "https://www.agtwood.com/ / https://www.agt.com.tr/ (8 мм, 32/AC4, E0, 24 ч, V4, L2C, Турция)",
+   "checked": "2026-12-17",
+   "verifiedBy": "official_site"
+  }
+ ]
+}

@@ -4,26 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Карточки Maff</title>
+<title>Платформа карточек Maff</title>
 <style>
-  :root { --bg:#f7f5f2; --card:#fff; --ink:#1c1a17; --mut:#6f6a62; --line:#e2ddd5; --acc:#b8862b; --ok:#1d7a3a; --crit:#b3261e; --warn:#9a6400; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#151310; --card:#1f1c18; --ink:#f1ede6; --mut:#a39c90; --line:#35302a; --acc:#e0b354; --ok:#58c57c; --crit:#ff8a80; --warn:#f0b75a; } }
+  :root { --bg:#f7f5f2; --card:#fff; --ink:#1c1a17; --mut:#6f6a62; --line:#e2ddd5; --acc:#b8862b; --ok:#1d7a3a; --crit:#b3261e; --warn:#9a6400; --info:#1558b0; --purp:#6b3fa0; --bg2:#efebe4; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151310; --card:#1f1c18; --ink:#f1ede6; --mut:#a39c90; --line:#35302a; --acc:#e0b354; --ok:#58c57c; --crit:#ff8a80; --warn:#f0b75a; --info:#7fb3ff; --purp:#c79eff; --bg2:#2a2520; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  header { display:flex; gap:12px; align-items:center; padding:14px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  header h1 { font-size:18px; margin:0; flex:1; min-width:180px; }
-  main { max-width:1200px; margin:0 auto; padding:16px; }
+  header { display:flex; gap:10px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; background:var(--card); }
+  header h1 { font-size:18px; margin:0; flex:1; min-width:190px; }
+  main { max-width:1280px; margin:0 auto; padding:16px; }
   section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
   h2 { font-size:16px; margin:0 0 10px; }
+  h3 { font-size:14.5px; margin:10px 0 6px; }
   p { margin:6px 0; } .mut { color:var(--mut); font-size:13.5px; }
-  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:9px 14px; cursor:pointer; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:8px 13px; cursor:pointer; }
   button.pri { background:var(--acc); border-color:var(--acc); color:#1c1a17; font-weight:600; }
+  button.ok { background:var(--ok); border-color:var(--ok); color:#fff; font-weight:600; }
   button:disabled { opacity:.5; cursor:default; }
-  input[type=text] { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink); width:100%; }
+  input[type=text], select { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink); width:100%; }
   label { display:block; font-size:13px; color:var(--mut); margin:8px 0 3px; }
   .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .drop { border:2px dashed var(--line); border-radius:14px; padding:30px 16px; text-align:center; cursor:pointer; }
+  .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .tab { padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:var(--card); font-weight:600; cursor:pointer; }
+  .tab.active { background:var(--acc); border-color:var(--acc); color:#1c1a17; }
+  .drop { border:2px dashed var(--line); border-radius:14px; padding:22px 16px; text-align:center; cursor:pointer; transition:border-color .15s, background .15s; }
   .drop.over { border-color:var(--acc); background:rgba(184,134,43,.08); }
+  .studio-grid { display:grid; grid-template-columns:minmax(320px, 1.15fr) minmax(300px, 0.85fr); gap:16px; align-items:start; }
+  @media (max-width: 900px) { .studio-grid { grid-template-columns:1fr; } }
+  .preview-box { position:sticky; top:14px; }
+  #stCanvas { display:block; width:100%; aspect-ratio:1; border-radius:12px; background:#ccc; border:1px solid var(--line); cursor:zoom-in; }
+  .spec-table { display:grid; gap:8px; margin-top:10px; }
+  .spec-row { border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--bg); }
+  .spec-head { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .spec-name { font-size:13px; color:var(--mut); min-width:130px; }
+  .spec-val { font-weight:600; flex:1; }
+  .spec-src { font-size:12px; color:var(--mut); margin-top:4px; overflow-wrap:anywhere; }
+  .spec-src a { color:var(--info); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:14px; }
   .tile { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg); }
   .tile canvas { display:block; width:100%; aspect-ratio:1; object-fit:cover; background:#ccc; cursor:zoom-in; }
@@ -31,17 +47,27 @@
   .tile .t { font-weight:600; overflow-wrap:anywhere; }
   .tile.off { opacity:.45; }
   .tile details.cap { margin-top:6px; } .tile details.cap summary { cursor:pointer; color:var(--mut); }
-  .tile pre.ct { white-space:pre-wrap; font:13px/1.35 inherit; font-family:inherit; margin:6px 0; padding:7px; background:var(--bg2, #f4f4f4); border-radius:8px; }
-  .tag { display:inline-block; font-size:12px; border-radius:6px; padding:1px 7px; margin:4px 4px 0 0; border:1px solid var(--line); color:var(--mut); }
-  .tag.ok { color:var(--ok); border-color:var(--ok); } .tag.bad { color:var(--crit); border-color:var(--crit); } .tag.warn { color:var(--warn); border-color:var(--warn); }
+  pre.ct { white-space:pre-wrap; font:13px/1.35 inherit; margin:6px 0; padding:8px; background:var(--bg2); border-radius:8px; }
+  .tag { display:inline-block; font-size:12px; border-radius:6px; padding:2px 8px; margin:2px 4px 2px 0; border:1px solid var(--line); color:var(--mut); }
+  .tag.ok { color:var(--ok); border-color:var(--ok); }
+  .tag.bad { color:var(--crit); border-color:var(--crit); }
+  .tag.warn { color:var(--warn); border-color:var(--warn); }
+  .tag.info { color:var(--info); border-color:var(--info); }
+  .tag.purp { color:var(--purp); border-color:var(--purp); }
   .chk { display:flex; gap:8px; align-items:center; margin-top:8px; color:var(--ink); font-size:14px; cursor:pointer; }
   .chk input { width:18px; height:18px; flex:none; }
   .file { margin:14px 0 8px; font-size:13.5px; color:var(--mut); overflow-wrap:anywhere; }
   .file b { color:var(--ink); }
   .note { color:var(--warn); font-size:13px; }
-  .form { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:2px 14px; }
+  .form { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:6px 14px; }
   details.brand { border-top:1px solid var(--line); padding:8px 0; }
   details.brand summary { cursor:pointer; font-weight:600; }
+  .meter { display:flex; align-items:center; gap:10px; margin:8px 0; }
+  .meter-bar { flex:1; height:8px; border-radius:99px; background:var(--bg2); overflow:hidden; }
+  .meter-fill { height:100%; background:var(--ok); transition:width .2s; }
+  .reg-pick { max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:10px; margin-top:8px; padding:6px; background:var(--bg); display:none; }
+  .reg-item { display:flex; justify-content:space-between; gap:8px; padding:6px 8px; border-radius:8px; cursor:pointer; font-size:13px; }
+  .reg-item:hover { background:var(--bg2); }
   #zoom { position:fixed; inset:0; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; padding:12px; }
   #zoom canvas { max-width:100%; max-height:100%; border-radius:8px; }
   #toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:10px; display:none; z-index:10; max-width:90vw; }
@@ -49,66 +75,187 @@
 </head>
 <body>
 <header>
-  <h1>Карточки Maff</h1>
+  <h1>Платформа карточек Maff</h1>
+  <span class="tag" id="modeBadge">Проверяю режим…</span>
   <span class="mut" id="dataInfo">Загружаю таблицу «Каталог»…</span>
-  <button id="reload" type="button">Обновить</button>
+  <button id="reload" type="button">Обновить каталог</button>
 </header>
 <main>
-  <section>
-    <h2>1. Фото декора — только с сайта завода</h2>
-    <p><b>Правило:</b> карточку можно сделать только из фото, скачанного с официального сайта завода и записанного
-      в реестр <code>photos/manifest.json</code>. Для каждого фото там записаны завод, артикул, страница завода и дата.
-      Товар определяется по реестру, а не по имени файла, поэтому перепутанное имя файла не даст чужой декор.
-      Фото не из реестра генератор не берёт.</p>
-    <div class="row">
-      <input type="text" id="regFilter" placeholder="артикул или декор, пусто — все" style="max-width:320px">
-      <button class="pri" id="fromReg" type="button">Взять фото из реестра</button>
-      <span class="mut" id="regInfo"></span>
-    </div>
-    <div class="drop" id="drop" style="margin-top:12px">
-      <b>Или перетащите сюда фото из реестра</b> (файлы из папки <code>photos/</code>)<br>
-      <span class="mut">Фото проверяется по отпечатку (SHA-256). Если файл не из реестра или изменён, карточки не будет.</span>
-      <input type="file" id="files" accept="image/*" multiple hidden>
-    </div>
-    <p class="mut">Толщину, класс и фаску беру из таблицы «Каталог» (листы «Ламинат» и «SPC»). AC, замок, влагостойкость
-      и «Сделано в России» — из <code>data/collections.json</code> (с сайта завода, источник по каждой коллекции —
-      <a href="data/COLLECTIONS.md">COLLECTIONS.md</a>). Чего нет в источнике — того значка нет.
-      Готовый файл называется как номенклатура в 1С — его можно сразу класть в папку «Каталог» на Диске, бот подхватит.</p>
-    <div class="row">
-      <label class="chk"><input type="radio" name="mode" value="card" checked> карточка с рамкой и значками</label>
-      <label class="chk"><input type="radio" name="mode" value="clean"> только переименовать фото (без рамки)</label>
-    </div>
-    <p class="mut" id="csvBox" hidden>Таблица не загрузилась. Скачайте лист «Ламинат» (Файл → Скачать → CSV) и выберите файл:
-      <input type="file" id="csv" accept=".csv,text/csv"></p>
-  </section>
+  <div class="tabs">
+    <button class="tab active" id="tabStudioBtn" type="button">Студия карточки (Фото + Название → 7 характеристик)</button>
+    <button class="tab" id="tabBatchBtn" type="button">Пакетная генерация (Реестр / ZIP / Telegram)</button>
+  </div>
 
-  <section id="resBox" hidden>
-    <div class="row" style="margin-bottom:6px">
-      <h2 style="flex:1;margin:0">2. Проверьте <span class="mut" id="count"></span></h2>
-      <button id="clear" type="button">Очистить</button>
-      <button class="pri" id="zip" type="button">Скачать отмеченные (ZIP)</button>
-      <button id="oneByOne" type="button" title="Каждая карточка — отдельный JPG, без архива (удобно с телефона)">По одной (JPG)</button>
-      <button class="pri" id="zipTg" type="button">ZIP для рассылки в Telegram</button>
-    </div>
-    <div class="row" style="margin-bottom:8px">
-      <label>Текст для рассылки: <select id="capFmt"></select></label>
-      <input type="text" id="capUntil" placeholder="до какой даты (утверждено)" hidden style="max-width:220px">
-      <input type="text" id="capLeft" placeholder="остаток из 1С, например «300 м²»" hidden style="max-width:260px">
-      <span class="mut">Текст — в формате Maff (эталон EPL265), только из «Каталога» и справочника коллекций. Цен нет.</span>
-    </div>
-    <div id="res"></div>
-  </section>
+  <!-- ═══════════════ ВКЛАДКА 1: СТУДИЯ ═══════════════ -->
+  <div id="tabStudio">
+    <div class="studio-grid">
+      <div>
+        <section>
+          <h2>1. Фото декора и название</h2>
+          <div class="drop" id="stDrop">
+            <b>Перетащите фото декора, нажмите для выбора или вставьте из буфера (Ctrl+V)</b><br>
+            <span class="mut">Если файл совпадает с реестром завода по SHA-256 — отметим как официальный. Иначе отметим как загруженный вручную.</span>
+            <input type="file" id="stFile" accept="image/*" hidden>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <span class="tag" id="stPhotoBadge">Фото не выбрано</span>
+            <button id="stToggleReg" type="button">Выбрать фото из реестра завода</button>
+          </div>
+          <div class="reg-pick" id="stRegPick">
+            <input type="text" id="stRegSearch" placeholder="Фильтр по артикулу или декору…">
+            <div id="stRegList" style="margin-top:6px"></div>
+          </div>
 
-  <section>
-    <h2>Настройки заводов</h2>
-    <p class="mut">Только оформление: логотип, заголовок, подписи. Характеристик (замок, влагостойкость, страна) здесь нет —
-      они берутся из справочника коллекций с источником. Меняется только у вас в браузере; кнопка ниже копирует настройки, чтобы зашить их в генератор для всех.</p>
-    <div id="brands"></div>
-    <div class="row" style="margin-top:10px">
-      <button id="copyBrands" type="button">Скопировать настройки</button>
-      <button id="resetBrands" type="button">Вернуть как было</button>
+          <label for="stQuery">Название товара / артикул (как в 1С или на образце)</label>
+          <input type="text" id="stQuery" list="stCatalogList" placeholder="Например: MARCO POLO SAMOA-PRK916 или 50167 Дуб Янте Eventum Aqua Lock">
+          <datalist id="stCatalogList"></datalist>
+
+          <div class="form" style="margin-top:6px">
+            <div>
+              <label for="stFactory">Завод (необязательно)</label>
+              <select id="stFactory"><option value="">Автоопределение</option></select>
+            </div>
+            <div>
+              <label for="stTitleOverride">Заголовок на карточке (необязательно)</label>
+              <input type="text" id="stTitleOverride" placeholder="Авто из шаблона завода">
+            </div>
+          </div>
+
+          <label class="chk">
+            <input type="checkbox" id="stOnline" checked>
+            <span>Искать в интернете: сначала сайт завода, затем совпадение ≥2 независимых сайтов</span>
+          </label>
+          <div class="row" style="margin-top:12px">
+            <button class="pri" id="stLookup" type="button">Найти 7 характеристик</button>
+            <span class="mut" id="stLookupStatus"></span>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Проверка 7 характеристик и страны</h2>
+          <div class="meter">
+            <span id="stMeterText"><b>0/7</b> характеристик</span>
+            <div class="meter-bar"><div class="meter-fill" id="stMeterFill" style="width:0%"></div></div>
+          </div>
+          <div id="stWarnings"></div>
+          <div class="row" style="margin-top:6px">
+            <div style="min-width:210px;flex:1">
+              <label for="stExtraPref">4-й значок (если подтверждено несколько)</label>
+              <select id="stExtraPref">
+                <option value="">Авто (Эко → Пожарная → Технология → Гарантия)</option>
+                <option value="emission">Класс Эко Безопасности (E0 / E1)</option>
+                <option value="fireClass">Пожарная безопасность (КМ2)</option>
+                <option value="tech">Технология (O.R.C.A. и др.)</option>
+                <option value="warranty">Гарантия завода</option>
+              </select>
+            </div>
+            <label class="chk" style="margin-top:22px">
+              <input type="checkbox" id="stShowColl">
+              <span>Показать коллекцию в плашке логотипа</span>
+            </label>
+          </div>
+          <div class="spec-table" id="stSpecList"></div>
+
+          <details style="margin-top:12px;border-top:1px solid var(--line);padding-top:8px">
+            <summary style="cursor:pointer;font-weight:600">Ручная правка / дополнение (обязателен источник)</summary>
+            <p class="mut">Чтобы дилеры не получали случайных цифр, ручные изменения применяются только при заполненном поле «Источник» (ссылка на сайт, паспорт или этикетку).</p>
+            <div class="form">
+              <div><label>Коллекция</label><input type="text" id="mColl"></div>
+              <div><label>Толщина (мм)</label><input type="text" id="mTh" placeholder="8"></div>
+              <div><label>Класс (31–34)</label><input type="text" id="mCl" placeholder="32"></div>
+              <div><label>AC (3–6)</label><input type="text" id="mAc" placeholder="4"></div>
+              <div><label>Класс Эко (E0 / E1)</label><input type="text" id="mEm" placeholder="E0"></div>
+              <div><label>Пожарная (КМ2)</label><input type="text" id="mFire" placeholder="КМ2"></div>
+              <div><label>Влагостойкость (часов)</label><input type="text" id="mWater" placeholder="24"></div>
+              <div><label>Фаска (+ / -)</label><input type="text" id="mBevel" placeholder="+"></div>
+              <div><label>Тип фаски (V4)</label><input type="text" id="mBevelType" placeholder="V4"></div>
+              <div><label>Замок</label><input type="text" id="mLock" placeholder="L2C Lock System"></div>
+              <div><label>Страна</label><input type="text" id="mCountry" placeholder="Турция"></div>
+              <div><label>Алиасы (через запятую)</label><input type="text" id="mAliases" placeholder="MARCO POLO, PRK916"></div>
+            </div>
+            <label for="mSource">Источник (ссылка на сайт завода / паспорт / 2+ сайта) *</label>
+            <input type="text" id="mSource" placeholder="https://... или номер паспорта / этикетка">
+            <div class="row" style="margin-top:10px">
+              <button id="mApply" type="button">Применить к карточке</button>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <div class="preview-box">
+        <section>
+          <h2>3. Готовая карточка (1080×1080)</h2>
+          <canvas id="stCanvas" width="1080" height="1080"></canvas>
+          <div class="row" style="margin-top:10px">
+            <button class="pri" id="stDlJpg" type="button">Скачать JPG</button>
+            <button id="stDlPng" type="button">Скачать PNG</button>
+            <button id="stCopyCap" type="button">Копировать текст для Telegram</button>
+            <button class="ok" id="stSaveVerified" type="button">Сохранить в проверенную базу</button>
+          </div>
+          <details style="margin-top:10px">
+            <summary style="cursor:pointer;color:var(--mut)">Текст для рассылки и проверенные страницы</summary>
+            <pre class="ct" id="stCaption"></pre>
+            <div id="stCheckedUrls" class="mut" style="font-size:12.5px"></div>
+          </details>
+        </section>
+      </div>
     </div>
-  </section>
+  </div>
+
+  <!-- ═══════════════ ВКЛАДКА 2: ПАКЕТНАЯ ГЕНЕРАЦИЯ ═══════════════ -->
+  <div id="tabBatch" hidden>
+    <section>
+      <h2>1. Фото декоров — из реестра завода</h2>
+      <p><b>Пакетный режим:</b> массовая генерация карточек и ZIP для Telegram-бота по проверенному реестру <code>photos/manifest.json</code>. Для работы с отдельным новым фото и автопоиском 7 характеристик используйте первую вкладку «Студия карточки».</p>
+      <div class="row">
+        <input type="text" id="regFilter" placeholder="артикул или декор, пусто — все" style="max-width:320px">
+        <button class="pri" id="fromReg" type="button">Взять фото из реестра</button>
+        <span class="mut" id="regInfo"></span>
+      </div>
+      <div class="drop" id="drop" style="margin-top:12px">
+        <b>Или перетащите сюда фото из реестра</b> (файлы из папки <code>photos/</code>)<br>
+        <span class="mut">Фото проверяется по отпечатку (SHA-256).</span>
+        <input type="file" id="files" accept="image/*" multiple hidden>
+      </div>
+      <p class="mut">Толщину, класс и фаску беру из таблицы «Каталог» (листы «Ламинат» и «SPC»). AC, замок, влагостойкость
+        и страну — из <code>data/collections.json</code> и <code>data/verified_products.json</code>. Чего нет в источнике — того значка нет.
+        Готовый файл называется как номенклатура в 1С — его можно сразу класть в папку «Каталог» на Диске, бот подхватит.</p>
+      <div class="row">
+        <label class="chk"><input type="radio" name="mode" value="card" checked> карточка с рамкой и значками</label>
+        <label class="chk"><input type="radio" name="mode" value="clean"> только переименовать фото (без рамки)</label>
+      </div>
+      <p class="mut" id="csvBox" hidden>Таблица не загрузилась. Скачайте лист «Ламинат» (Файл → Скачать → CSV) и выберите файл:
+        <input type="file" id="csv" accept=".csv,text/csv"></p>
+    </section>
+
+    <section id="resBox" hidden>
+      <div class="row" style="margin-bottom:6px">
+        <h2 style="flex:1;margin:0">2. Проверьте <span class="mut" id="count"></span></h2>
+        <button id="clear" type="button">Очистить</button>
+        <button class="pri" id="zip" type="button">Скачать отмеченные (ZIP)</button>
+        <button id="oneByOne" type="button" title="Каждая карточка — отдельный JPG, без архива (удобно с телефона)">По одной (JPG)</button>
+        <button class="pri" id="zipTg" type="button">ZIP для рассылки в Telegram</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <label>Текст для рассылки: <select id="capFmt"></select></label>
+        <input type="text" id="capUntil" placeholder="до какой даты (утверждено)" hidden style="max-width:220px">
+        <input type="text" id="capLeft" placeholder="остаток из 1С, например «300 м²»" hidden style="max-width:260px">
+        <span class="mut">Текст — в формате Maff (эталон EPL265), только из «Каталога» и справочника коллекций. Цен нет.</span>
+      </div>
+      <div id="res"></div>
+    </section>
+
+    <section>
+      <h2>Настройки заводов</h2>
+      <p class="mut">Только оформление: логотип, заголовок, подписи. Характеристик (замок, влагостойкость, страна) здесь нет —
+        они берутся из справочника коллекций с источником. Меняется только у вас в браузере; кнопка ниже копирует настройки, чтобы зашить их в генератор для всех.</p>
+      <div id="brands"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="copyBrands" type="button">Скопировать настройки</button>
+        <button id="resetBrands" type="button">Вернуть как было</button>
+      </div>
+    </section>
+  </div>
 </main>
 <div id="zoom"></div>
 <div id="toast"></div>
@@ -125,8 +272,9 @@
   var SHEETS = ['Ламинат', 'SPC'];
   var EXEC = 'https://script.google.com/macros/s/AKfycbzFkHZcid1-j9DrkHGHhFavFPMJdylnpDAEsXLmdbY2Yde8Egz-no90c3uivVjiP1yiLg/exec';
 
-  var PRODUCTS = [], ITEMS = [];   // ITEMS: {file, img, reg, note, warn, list:[{p, on, canvas}]}
-  var COLLS = [], REG = [], REG_BY_HASH = {};   // справочник коллекций и реестр фото с сайтов заводов
+  var PRODUCTS = [], ITEMS = [];
+  var COLLS = [], VERIFIED = [], REG = [], REG_BY_HASH = {};
+  var PLATFORM_ONLINE = false;
   var $ = function (id) { return document.getElementById(id); };
 
   function toast(msg) {
@@ -137,13 +285,59 @@
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
   }
+  function sha256(buf) {
+    return crypto.subtle.digest('SHA-256', buf).then(function (h) {
+      return [].map.call(new Uint8Array(h), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function loadImg(file) {
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { res(null); };
+      im.src = URL.createObjectURL(file);
+    });
+  }
 
-  // ───────── данные из таблицы ─────────
+  // ───────── вкладки ─────────
+  function setTab(which) {
+    var isStudio = which === 'studio';
+    $('tabStudio').hidden = !isStudio;
+    $('tabBatch').hidden = isStudio;
+    $('tabStudioBtn').classList.toggle('active', isStudio);
+    $('tabBatchBtn').classList.toggle('active', !isStudio);
+  }
+  $('tabStudioBtn').onclick = function () { setTab('studio'); };
+  $('tabBatchBtn').onclick = function () { setTab('batch'); };
+
+  // ───────── проверка локального сервера платформы ─────────
+  function checkPlatform() {
+    return fetch('/api/health?t=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.ok) throw new Error('not platform');
+      PLATFORM_ONLINE = true;
+      $('modeBadge').className = 'tag ok';
+      $('modeBadge').textContent = 'Локальная платформа (автопоиск включён)';
+      $('stOnline').disabled = false;
+      $('stSaveVerified').disabled = false;
+    }).catch(function () {
+      PLATFORM_ONLINE = false;
+      $('modeBadge').className = 'tag';
+      $('modeBadge').textContent = 'Статический режим (локальная база)';
+      $('stOnline').checked = false;
+      $('stOnline').disabled = true;
+      $('stSaveVerified').disabled = true;
+      $('stSaveVerified').title = 'Для сохранения запустите start_platform.bat';
+    });
+  }
+
+  // ───────── данные из таблицы «Каталог» ─────────
   function gviz(sheet) {
     return 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(sheet) + '&t=' + Date.now();
   }
   function fromExec() {
-    // запасной путь — данные каталога бота (там нет полной номенклатуры: имя файла = коллекция + декор)
     return fetch(EXEC + '?data=json&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
       return (j.items || []).filter(function (it) { return it.k !== 'Двери' && it.s && (it.s.th || it.s.cl); }).map(function (it) {
         var art = it.a && it.a !== '—' ? String(it.a).split(/\s+/)[0] : '';
@@ -151,6 +345,14 @@
           decor: it.d, specs: it.s, key: Match.up(art).replace(/[^0-9A-Z]/g, ''), side: '' };
       });
     });
+  }
+  function fillStudioDatalist() {
+    var dl = $('stCatalogList'), seen = {};
+    dl.innerHTML = PRODUCTS.slice(0, 600).map(function (p) {
+      if (seen[p.nom]) return '';
+      seen[p.nom] = 1;
+      return '<option value="' + esc(p.nom) + '">' + esc(p.factory + ' · ' + p.coll) + '</option>';
+    }).join('');
   }
   function loadData() {
     $('dataInfo').textContent = 'Загружаю таблицу «Каталог»…';
@@ -165,6 +367,7 @@
       PRODUCTS = r.list;
       $('dataInfo').textContent = 'Товаров: ' + PRODUCTS.length + ' (' + r.src + ')';
       $('csvBox').hidden = PRODUCTS.length > 0;
+      fillStudioDatalist();
       rematch();
     }).catch(function () {
       $('dataInfo').textContent = 'Таблица не загрузилась';
@@ -177,27 +380,541 @@
     f.text().then(function (t) {
       PRODUCTS = Match.productsFromRows(Match.parseCSV(t), 'Ламинат');
       $('dataInfo').textContent = 'Товаров: ' + PRODUCTS.length + ' (из файла)';
+      fillStudioDatalist();
       rematch();
     });
   };
 
-  // ───────── справочник коллекций и реестр фото (лежат рядом со страницей) ─────────
+  // ───────── справочники и реестр ─────────
   function loadLocal() {
     return Promise.all([
       fetch('data/collections.json?t=' + Date.now()).then(function (r) { return r.json(); })
-        .then(function (j) { COLLS = j.collections || []; }, function () { toast('Не загрузился data/collections.json — значков AC, замка, воды не будет'); }),
+        .then(function (j) { COLLS = j.collections || []; }, function () { toast('Не загрузился data/collections.json'); }),
+      fetch('data/verified_products.json?t=' + Date.now()).then(function (r) { return r.json(); })
+        .then(function (j) { VERIFIED = j.items || []; }, function () { VERIFIED = []; }),
       fetch('photos/manifest.json?t=' + Date.now()).then(function (r) { return r.json(); })
         .then(function (j) {
           REG = j.photos || []; REG_BY_HASH = {};
           REG.forEach(function (e) { REG_BY_HASH[e.sha256] = e; });
         }, function () { REG = []; }),
-    ]).then(function () { $('regInfo').textContent = 'В реестре фото: ' + REG.length; });
-  }
-  function sha256(buf) {
-    return crypto.subtle.digest('SHA-256', buf).then(function (h) {
-      return [].map.call(new Uint8Array(h), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    ]).then(function () {
+      $('regInfo').textContent = 'В реестре фото: ' + REG.length;
+      renderStudioRegList();
     });
   }
+
+  // ───────── настройки заводов ─────────
+  var FIELDS = [
+    ['name', 'Название на плашке (если нет логотипа)'], ['title', 'Заголовок: {art} {decor} {th} {coll}'],
+    ['extraTop', '4-й значок: подпись сверху'], ['extraBottom', '4-й значок: подпись снизу'], ['extraValue', '4-й значок: текст внутри'],
+    ['extraSource', '4-й значок: источник (ссылка на сайт завода) — без него значка нет'],
+    ['bevelYes', 'Подпись «с фаской»'], ['bevelNo', 'Подпись «без фаски»'],
+  ];
+  var BR = JSON.parse(JSON.stringify(window.BRANDS));
+  var EDITABLE = FIELDS.map(function (x) { return x[0]; }).concat(['extraGreen']);
+  function editable(b) {
+    var o = {};
+    EDITABLE.forEach(function (k) { if (b && b[k] !== undefined) o[k] = b[k]; });
+    return o;
+  }
+  try { var saved = JSON.parse(store('maff_brands') || 'null'); if (saved) Object.keys(saved).forEach(function (k) { BR[k] = Object.assign({}, BR[k] || {}, editable(saved[k])); }); } catch (e) {}
+
+  function brandFor(f) {
+    return Object.assign({}, BR[f] || { name: f || '', title: '{art} {decor}' });
+  }
+  function saveBrands() {
+    var out = {};
+    Object.keys(BR).forEach(function (k) { out[k] = editable(BR[k]); });
+    store('maff_brands', JSON.stringify(out));
+  }
+  function fillFactorySelect() {
+    var sel = $('stFactory'), cur = sel.value, used = {};
+    Object.keys(BR).forEach(function (k) { used[k] = 1; });
+    PRODUCTS.forEach(function (p) { if (p.factory) used[p.factory] = 1; });
+    sel.innerHTML = '<option value="">Автоопределение</option>' + Object.keys(used).filter(Boolean).sort().map(function (f) {
+      return '<option value="' + esc(f) + '">' + esc(f) + '</option>';
+    }).join('');
+    sel.value = cur;
+  }
+  function renderBrands() {
+    var used = {};
+    PRODUCTS.forEach(function (p) { used[p.factory] = 1; });
+    Object.keys(BR).forEach(function (k) { used[k] = 1; });
+    fillFactorySelect();
+    $('brands').innerHTML = Object.keys(used).filter(Boolean).sort().map(function (f) {
+      var b = BR[f] || {};
+      return '<details class="brand" data-f="' + esc(f) + '"><summary>' + esc(f) + '</summary>' +
+        '<div class="form">' + FIELDS.map(function (x) {
+          return '<div><label>' + esc(x[1]) + '</label><input type="text" data-k="' + x[0] + '" value="' + esc(b[x[0]] || '') + '"></div>';
+        }).join('') +
+        '</div>' +
+        '<label class="chk"><input type="checkbox" data-k="extraGreen"' + (b.extraGreen ? ' checked' : '') + '> 4-й значок зелёным</label>' +
+        '</details>';
+    }).join('');
+  }
+  $('brands').addEventListener('input', function (e) {
+    var d = e.target.closest('details'); if (!d) return;
+    var f = d.dataset.f, k = e.target.dataset.k;
+    BR[f] = BR[f] || {};
+    if (!k) return;
+    BR[f][k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    saveBrands(); clearTimeout(renderBrands.h); renderBrands.h = setTimeout(function () { redrawAll(); redrawStudio(); }, 250);
+  });
+  $('copyBrands').onclick = function () {
+    var txt = JSON.stringify(BR, null, 2);
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Настройки скопированы — пришлите их в чат'); },
+      function () { prompt('Скопируйте настройки:', txt); });
+  };
+  $('resetBrands').onclick = function () {
+    if (!confirm('Вернуть настройки заводов как в генераторе?')) return;
+    try { localStorage.removeItem('maff_brands'); } catch (e) {}
+    BR = JSON.parse(JSON.stringify(window.BRANDS)); renderBrands(); redrawAll(); redrawStudio();
+  };
+
+  // ══════════════════ СТУДИЯ КАРТОЧКИ ══════════════════
+  var STUDIO = { img: null, fileName: '', photoSource: '', regEntry: null, lookup: null };
+
+  function setStudioPhoto(im, name, reg) {
+    STUDIO.img = im;
+    STUDIO.fileName = name || 'photo.jpg';
+    STUDIO.regEntry = reg || null;
+    if (reg) {
+      STUDIO.photoSource = 'official_registry';
+      $('stPhotoBadge').className = 'tag ok';
+      $('stPhotoBadge').textContent = 'Фото с сайта завода (реестр SHA-256)';
+      if (!$('stQuery').value.trim()) {
+        $('stQuery').value = [reg.factory, reg.coll, reg.art, reg.decor].filter(Boolean).join(' ');
+      }
+    } else {
+      STUDIO.photoSource = 'manual';
+      $('stPhotoBadge').className = 'tag warn';
+      $('stPhotoBadge').textContent = 'Фото загружено вручную: ' + STUDIO.fileName;
+      if (!$('stQuery').value.trim() && name) {
+        var base = name.replace(/\.[a-z0-9]+$/i, '');
+        if (!/^image\.(png|jpg)$/i.test(name)) $('stQuery').value = base;
+      }
+    }
+    redrawStudio();
+  }
+
+  function handleStudioFile(file) {
+    if (!file || (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|avif)$/i.test(file.name || ''))) return;
+    CardGen.init().then(function () {
+      return file.arrayBuffer().then(sha256).then(function (h) {
+        var reg = REG_BY_HASH[h] || null;
+        return loadImg(file).then(function (im) {
+          if (!im) { toast('Не удалось открыть изображение'); return; }
+          setStudioPhoto(im, file.name || 'pasted.png', reg);
+        });
+      });
+    });
+  }
+
+  var stDrop = $('stDrop'), stFile = $('stFile');
+  stDrop.onclick = function () { stFile.click(); };
+  stDrop.ondragover = function (e) { e.preventDefault(); stDrop.classList.add('over'); };
+  stDrop.ondragleave = function () { stDrop.classList.remove('over'); };
+  stDrop.ondrop = function (e) { e.preventDefault(); stDrop.classList.remove('over'); if (e.dataTransfer.files[0]) handleStudioFile(e.dataTransfer.files[0]); };
+  stFile.onchange = function () { if (stFile.files[0]) handleStudioFile(stFile.files[0]); stFile.value = ''; };
+  document.addEventListener('paste', function (e) {
+    if ($('tabStudio').hidden) return;
+    var items = (e.clipboardData || {}).items || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image/') === 0) {
+        var f = items[i].getAsFile();
+        if (f) { handleStudioFile(f); break; }
+      }
+    }
+  });
+
+  $('stToggleReg').onclick = function () {
+    var box = $('stRegPick');
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  };
+  function renderStudioRegList() {
+    var q = Match.decorKey($('stRegSearch').value);
+    var list = REG.filter(function (e) {
+      return !q || Match.decorKey(e.factory + ' ' + e.art + ' ' + e.decor + ' ' + (e.coll || '')).indexOf(q) >= 0;
+    }).slice(0, 40);
+    $('stRegList').innerHTML = list.length ? list.map(function (e, idx) {
+      return '<div class="reg-item" data-idx="' + idx + '"><span><b>' + esc(e.art || e.decor) + '</b> · ' + esc(e.decor) + '</span><span class="mut">' + esc(e.factory) + '</span></div>';
+    }).join('') : '<div class="mut">Ничего не найдено в реестре</div>';
+    $('stRegList')._items = list;
+  }
+  $('stRegSearch').oninput = renderStudioRegList;
+  $('stRegList').onclick = function (e) {
+    var row = e.target.closest('.reg-item'); if (!row) return;
+    var entry = ($('stRegList')._items || [])[+row.dataset.idx]; if (!entry) return;
+    CardGen.init().then(function () {
+      return fetch(entry.file).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+        return loadImg(new Blob([buf])).then(function (im) {
+          if (!im) return;
+          setStudioPhoto(im, entry.file.split('/').pop(), entry);
+          $('stRegPick').style.display = 'none';
+          runStudioLookup();
+        });
+      });
+    });
+  };
+
+  // Запасной оффлайн-поиск для статического GitHub Pages (повторяет основные правила verifier.py)
+  function staticLookup(query, factoryHint) {
+    var q = String(query || '').trim();
+    var low = q.toLowerCase().replace(/ё/g, 'е');
+    var up = Match.up(q);
+    var artM = up.match(/\b(E(?:PL|HL|BL|C|L)\s*\d{3,4}(?:F2C[LR]?)?|PRK\s*\d{3,4}|[KD]\s*\d{3,4}|\d{4,5})\b/);
+    var art = artM ? artM[1].replace(/\s+/g, '') : '';
+    var hints = Match.hintedFactories(q);
+    var factory = factoryHint || hints[0] || '';
+    var mRes = PRODUCTS.length ? Match.match(q, PRODUCTS) : { list: [] };
+    var cat = (mRes.list[0] && mRes.list[0].p) || null;
+    if (!factory && cat) factory = cat.factory;
+
+    var rec = null;
+    var checkList = VERIFIED.concat(COLLS);
+    for (var i = 0; i < checkList.length; i++) {
+      var it = checkList[i];
+      if (factory && it.factory !== factory) continue;
+      if (cat && it.collection === cat.coll) { rec = it; break; }
+      var al = it.aliases || [];
+      var hit = (it.collection && low.indexOf(String(it.collection).toLowerCase()) >= 0) ||
+        al.some(function (a) { return up.indexOf(Match.up(a)) >= 0; });
+      if (hit) { rec = it; break; }
+    }
+
+    var fields = {};
+    function put(k, v, st, src) { if (v && !fields[k]) fields[k] = { value: String(v), status: st, sources: src || [] }; }
+    if (rec) {
+      var src = rec.source ? [rec.source] : [];
+      if (rec.thickClass && rec.thickClass.indexOf('/') > 0) {
+        var tc = rec.thickClass.split('/');
+        put('thickness', tc[0], 'official_site', src);
+        put('loadClass', tc[1], 'official_site', src);
+      }
+      put('ac', rec.ac, 'official_site', src);
+      put('emission', rec.emission, 'official_site', src);
+      put('fireClass', rec.fireClass, 'official_site', src);
+      put('techBadge', rec.techBadge, 'official_site', src);
+      put('warrantyYears', rec.warrantyYears, 'official_site', src);
+      put('waterHours', rec.waterHours, 'official_site', src);
+      put('waterNote', rec.waterNote, 'official_site', src);
+      put('bevel', rec.bevel, 'official_site', src);
+      put('bevelType', rec.bevelType, 'official_site', src);
+      put('lock', rec.lock, 'official_site', src);
+      put('country', rec.country, 'official_site', src);
+    }
+    if (cat && cat.specs) {
+      put('thickness', cat.specs.th, 'official_site', ['Google Sheets «Каталог»']);
+      put('loadClass', cat.specs.cl, 'official_site', ['Google Sheets «Каталог»']);
+      if (cat.specs.ch === true || cat.specs.ch === false) put('bevel', cat.specs.ch ? '+' : '-', 'official_site', ['Google Sheets «Каталог»']);
+    }
+    var mTh = low.match(/(\d{1,2})\s*мм/); if (mTh) put('thickness', mTh[1], 'nomenclature_rule', ['Наименование товара']);
+    var mCl = low.match(/(\d{2})\s*кл/); if (mCl) put('loadClass', mCl[1], 'nomenclature_rule', ['Наименование товара']);
+    if (/без\s*фаск/.test(low)) put('bevel', '-', 'nomenclature_rule', ['Наименование товара']);
+    else if (/(4v|v4|фаск)/.test(low)) { put('bevel', '+', 'nomenclature_rule', ['Наименование товара']); if (/(4v|v4)/.test(low)) put('bevelType', 'V4', 'nomenclature_rule', ['Наименование товара']); }
+    if (/aqua\s*(out|lock)/.test(low)) {
+      put('lock', 'AquaOut', 'nomenclature_rule', ['Технология Aqua Out / Aqua Lock']);
+      put('waterHours', '24', 'nomenclature_rule', ['Технология Aqua Out = влагостойкость 24 часа']);
+      put('waterNote', 'замок AquaOut, 24 часа', 'nomenclature_rule', ['Технология Aqua Out']);
+    }
+    var collObj = {
+      factory: factory, collection: (rec && rec.collection) || (cat && cat.coll) || q,
+      name: (rec && (rec.name || rec.collection)) || '',
+      thickClass: (fields.thickness && fields.loadClass) ? fields.thickness.value + '/' + fields.loadClass.value : '',
+      bevel: fields.bevel ? fields.bevel.value : '',
+      bevelType: fields.bevelType ? fields.bevelType.value : '',
+      ac: fields.ac ? fields.ac.value : '',
+      emission: fields.emission ? fields.emission.value : '',
+      fireClass: fields.fireClass ? fields.fireClass.value : '',
+      techBadge: fields.techBadge ? fields.techBadge.value : '',
+      warrantyYears: fields.warrantyYears ? fields.warrantyYears.value : '',
+      lock: fields.lock ? fields.lock.value : '',
+      waterHours: fields.waterHours ? fields.waterHours.value : '',
+      waterNote: fields.waterNote ? fields.waterNote.value : '',
+      country: fields.country ? fields.country.value : '',
+      showCollectionInHeader: !!(rec && rec.showCollectionInHeader),
+    };
+    return {
+      ok: true, query: q, factory: factory, collection: collObj.collection,
+      article: art || (cat && cat.art) || '', decor: (cat && cat.decor) || q, nom: (cat && cat.nom) || q,
+      fields: fields, collObject: collObj, warnings: [], checkedUrls: [],
+    };
+  }
+
+  function runStudioLookup() {
+    var query = $('stQuery').value.trim();
+    if (!query) { toast('Введите название или артикул товара'); return; }
+    var factory = $('stFactory').value;
+    $('stLookup').disabled = true;
+    $('stLookupStatus').textContent = $('stOnline').checked && PLATFORM_ONLINE ? 'Ищу на сайте завода и ≥2 источниках…' : 'Проверяю локальную базу…';
+    var req = (PLATFORM_ONLINE)
+      ? fetch('/api/lookup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: query, factory: factory, online: $('stOnline').checked }),
+        }).then(function (r) { return r.json(); })
+      : Promise.resolve(staticLookup(query, factory));
+
+    req.then(function (res) {
+      if (!res || !res.ok) { toast((res && res.error) || 'Ошибка поиска'); return; }
+      STUDIO.lookup = res;
+      if (res.factory && $('stFactory').querySelector('option[value="' + res.factory.replace(/"/g, '\\"') + '"]')) {
+        $('stFactory').value = res.factory;
+      }
+      $('stShowColl').checked = !!(res.collObject && res.collObject.showCollectionInHeader);
+      fillManualInputsFromLookup(res);
+      renderStudioSpecs();
+      redrawStudio();
+      $('stLookupStatus').textContent = 'Готово';
+    }).catch(function () {
+      toast('Не удалось выполнить поиск');
+      $('stLookupStatus').textContent = '';
+    }).then(function () {
+      $('stLookup').disabled = false;
+    });
+  }
+  $('stLookup').onclick = runStudioLookup;
+  $('stQuery').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runStudioLookup(); } });
+
+  function fillManualInputsFromLookup(res) {
+    var f = res.fields || {};
+    $('mColl').value = res.collection || '';
+    $('mTh').value = (f.thickness && f.thickness.value) || '';
+    $('mCl').value = (f.loadClass && f.loadClass.value) || '';
+    $('mAc').value = (f.ac && f.ac.value) || '';
+    $('mEm').value = (f.emission && f.emission.value) || '';
+    $('mFire').value = (f.fireClass && f.fireClass.value) || '';
+    $('mWater').value = (f.waterHours && f.waterHours.value) || '';
+    $('mBevel').value = (f.bevel && f.bevel.value) || '';
+    $('mBevelType').value = (f.bevelType && f.bevelType.value) || '';
+    $('mLock').value = (f.lock && f.lock.value) || '';
+    $('mCountry').value = (f.country && f.country.value) || '';
+    $('mAliases').value = [res.collection, res.article].filter(Boolean).join(', ');
+    var firstSrc = '';
+    Object.keys(f).some(function (k) {
+      if (f[k] && f[k].sources && f[k].sources[0]) { firstSrc = f[k].sources[0]; return true; }
+    });
+    $('mSource').value = firstSrc;
+  }
+
+  function statusTag(st) {
+    if (st === 'official_site') return '<span class="tag ok">Официально</span>';
+    if (st === 'multi_source') return '<span class="tag info">≥2 источника</span>';
+    if (st === 'nomenclature_rule') return '<span class="tag warn">По маркировке</span>';
+    if (st === 'manual_with_source') return '<span class="tag purp">Вручную (с источником)</span>';
+    if (st === 'conflict') return '<span class="tag bad">Конфликт источников</span>';
+    return '<span class="tag">Нет в источнике</span>';
+  }
+  function formatSources(arr) {
+    if (!arr || !arr.length) return '';
+    return arr.map(function (s) {
+      if (/^https?:\/\//i.test(s)) return '<a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s.replace(/^https?:\/\//, '').slice(0, 60)) + '</a>';
+      return esc(s);
+    }).join(' · ');
+  }
+
+  function activeExtraKey(fields) {
+    var pref = $('stExtraPref').value;
+    if (pref === 'tech' && fields.techBadge && fields.techBadge.value) return 'techBadge';
+    if (pref === 'warranty' && fields.warrantyYears && fields.warrantyYears.value) return 'warrantyYears';
+    if (pref && fields[pref] && fields[pref].value) return pref;
+    var order = ['emission', 'fireClass', 'techBadge', 'warrantyYears'];
+    for (var i = 0; i < order.length; i++) {
+      if (fields[order[i]] && fields[order[i]].value) return order[i];
+    }
+    return 'emission';
+  }
+
+  function renderStudioSpecs() {
+    var res = STUDIO.lookup;
+    if (!res) { $('stSpecList').innerHTML = '<p class="mut">Введите название товара и нажмите «Найти 7 характеристик».</p>'; return; }
+    var f = res.fields || {};
+    var extraKey = activeExtraKey(f);
+    var rows = [
+      ['1. Толщина', f.thickness, function (v) { return v + ' мм'; }],
+      ['2. Класс нагрузки', f.loadClass, function (v) { return v + ' класс'; }],
+      ['3. Износостойкость (AC)', f.ac, function (v) { return 'AC' + v; }],
+      ['4. Эко / Пожарн. / Доп.', f[extraKey], function (v) { return extraKey === 'warrantyYears' ? v + ' лет' : v; }],
+      ['5. Влагостойкость', f.waterHours || f.waterNote, function (v) { return /^\d+$/.test(v) ? v + ' ч' : v; }],
+      ['6. Фаска', f.bevel, function (v) { return v === '+' ? ('С фаской' + (f.bevelType && f.bevelType.value ? ' ' + f.bevelType.value : '')) : 'Без фаски'; }],
+      ['7. Замковая система', f.lock, function (v) { return v; }],
+      ['Страна производства', f.country, function (v) { return v; }],
+    ];
+    var ready = 0;
+    for (var i = 0; i < 7; i++) if (rows[i][1] && rows[i][1].value) ready++;
+    $('stMeterText').innerHTML = '<b>' + ready + '/7</b> характеристик';
+    $('stMeterFill').style.width = Math.round(ready / 7 * 100) + '%';
+
+    $('stWarnings').innerHTML = (res.warnings || []).map(function (w) {
+      return '<div class="tag bad" style="display:block;margin:4px 0">' + esc(w) + '</div>';
+    }).join('');
+
+    $('stSpecList').innerHTML = rows.map(function (r) {
+      var info = r[1] || {};
+      var val = info.value ? r[2](info.value) : (info.status === 'conflict' ? 'Не рисуем (конфликт)' : '—');
+      var src = formatSources(info.sources);
+      var reason = info.reason || info.note || '';
+      return '<div class="spec-row"><div class="spec-head"><span class="spec-name">' + esc(r[0]) + '</span>' +
+        '<span class="spec-val">' + esc(val) + '</span>' + statusTag(info.status) + '</div>' +
+        (src || reason ? '<div class="spec-src">' + (reason ? esc(reason) + ' ' : '') + src + '</div>' : '') +
+        '</div>';
+    }).join('');
+
+    $('stCheckedUrls').innerHTML = (res.checkedUrls || []).length
+      ? 'Проверенные страницы: ' + res.checkedUrls.map(function (u) {
+          return '<a href="' + esc(u.url) + '" target="_blank" rel="noopener">' + esc(u.url.replace(/^https?:\/\//, '').slice(0, 45)) + '</a> (' + (u.found && u.found.length ? u.found.join(', ') : 'пусто') + ')';
+        }).join(' · ')
+      : '';
+  }
+
+  function studioProductAndColl() {
+    var res = STUDIO.lookup;
+    var query = $('stQuery').value.trim();
+    var fac = $('stFactory').value || (res && res.factory) || '';
+    var coll = res ? Object.assign({}, res.collObject) : null;
+    if (coll) {
+      coll.extraPreference = $('stExtraPref').value || undefined;
+      coll.showCollectionInHeader = $('stShowColl').checked;
+    }
+    var th = coll && coll.thickClass ? +coll.thickClass.split('/')[0] : 0;
+    var cl = coll && coll.thickClass ? +coll.thickClass.split('/')[1] : 0;
+    var ch = coll && coll.bevel ? (coll.bevel === '+') : undefined;
+    var p = {
+      factory: fac,
+      coll: (coll && coll.collection) || '',
+      art: (res && res.article) || '',
+      decor: (res && res.decor) || query || 'Новый декор',
+      nom: (res && res.nom) || query || 'Новый декор',
+      specs: { th: th || undefined, cl: cl || undefined, ch: ch },
+    };
+    var b = brandFor(fac);
+    var ov = $('stTitleOverride').value.trim();
+    if (ov) b.title = ov;
+    else if (!fac && query) b.title = query;
+    return { p: p, b: b, coll: coll };
+  }
+
+  function redrawStudio() {
+    CardGen.init().then(function () {
+      var st = studioProductAndColl();
+      var cd = CardGen.cardData(st.p, st.b, st.coll);
+      CardGen.render($('stCanvas'), STUDIO.img, cd.data);
+      if (STUDIO.lookup) {
+        var cap = Caption.build(st.p, st.coll, 'in_stock', {});
+        $('stCaption').textContent = cap.text;
+      } else {
+        $('stCaption').textContent = '';
+      }
+    });
+  }
+  $('stExtraPref').onchange = function () { renderStudioSpecs(); redrawStudio(); };
+  $('stShowColl').onchange = redrawStudio;
+  $('stTitleOverride').oninput = redrawStudio;
+  $('stFactory').onchange = function () {
+    if (STUDIO.lookup) {
+      STUDIO.lookup.factory = $('stFactory').value;
+      if (STUDIO.lookup.collObject) STUDIO.lookup.collObject.factory = $('stFactory').value;
+    }
+    redrawStudio();
+  };
+
+  $('mApply').onclick = function () {
+    var src = $('mSource').value.trim();
+    if (!src) { toast('Укажите источник (ссылку или паспорт) перед ручной правкой'); return; }
+    if (!STUDIO.lookup) STUDIO.lookup = staticLookup($('stQuery').value.trim(), $('stFactory').value);
+    var res = STUDIO.lookup, f = res.fields;
+    function setM(k, val) {
+      val = String(val || '').trim();
+      if (!val) return;
+      f[k] = { value: val, status: 'manual_with_source', sources: [src] };
+    }
+    var collName = $('mColl').value.trim();
+    if (collName) res.collection = collName;
+    setM('thickness', $('mTh').value);
+    setM('loadClass', $('mCl').value);
+    setM('ac', $('mAc').value.replace(/^AC/i, ''));
+    setM('emission', $('mEm').value);
+    setM('fireClass', $('mFire').value);
+    setM('waterHours', $('mWater').value);
+    setM('bevel', $('mBevel').value);
+    setM('bevelType', $('mBevelType').value);
+    setM('lock', $('mLock').value);
+    setM('country', $('mCountry').value);
+    res.collObject = {
+      factory: $('stFactory').value || res.factory,
+      collection: res.collection || $('stQuery').value.trim(),
+      name: res.collection || '',
+      thickClass: (f.thickness && f.loadClass) ? f.thickness.value + '/' + f.loadClass.value : '',
+      bevel: f.bevel ? f.bevel.value : '',
+      bevelType: f.bevelType ? f.bevelType.value : '',
+      ac: f.ac ? f.ac.value : '',
+      emission: f.emission ? f.emission.value : '',
+      fireClass: f.fireClass ? f.fireClass.value : '',
+      techBadge: f.techBadge ? f.techBadge.value : '',
+      warrantyYears: f.warrantyYears ? f.warrantyYears.value : '',
+      lock: f.lock ? f.lock.value : '',
+      waterHours: f.waterHours ? f.waterHours.value : '',
+      waterNote: (f.waterNote && f.waterNote.value) || (f.waterHours && f.waterHours.value ? f.waterHours.value + ' ч' : ''),
+      country: f.country ? f.country.value : '',
+      showCollectionInHeader: $('stShowColl').checked,
+    };
+    renderStudioSpecs();
+    redrawStudio();
+    toast('Характеристики применены к карточке');
+  };
+
+  function downloadStudio(mime, ext) {
+    if (!STUDIO.img) { toast('Сначала загрузите фото декора'); return; }
+    var st = studioProductAndColl();
+    var name = Match.fileNameFor(st.p, ext);
+    $('stCanvas').toBlob(function (b) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }, mime, 0.92);
+  }
+  $('stDlJpg').onclick = function () { downloadStudio('image/jpeg', 'jpg'); };
+  $('stDlPng').onclick = function () { downloadStudio('image/png', 'png'); };
+  $('stCopyCap').onclick = function () {
+    var txt = $('stCaption').textContent;
+    if (!txt) { toast('Сначала найдите характеристики'); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Текст скопирован'); },
+      function () { prompt('Скопируйте текст:', txt); });
+  };
+  $('stCanvas').onclick = function () {
+    var z = $('zoom'), c = document.createElement('canvas');
+    c.width = this.width; c.height = this.height; c.getContext('2d').drawImage(this, 0, 0);
+    z.innerHTML = ''; z.appendChild(c); z.style.display = 'flex';
+  };
+  $('stSaveVerified').onclick = function () {
+    if (!PLATFORM_ONLINE) { toast('Сохранение доступно при запуске через start_platform.bat'); return; }
+    if (!STUDIO.lookup) { toast('Сначала найдите характеристики товара'); return; }
+    var st = studioProductAndColl(), c = st.coll || {};
+    var src = $('mSource').value.trim();
+    if (!src) {
+      var f = STUDIO.lookup.fields || {};
+      var srcs = [];
+      Object.keys(f).forEach(function (k) { (f[k].sources || []).forEach(function (u) { if (srcs.indexOf(u) < 0) srcs.push(u); }); });
+      src = srcs.slice(0, 3).join('; ');
+    }
+    if (!c.factory || !c.collection || !src) { toast('Нужны завод, коллекция и источник'); return; }
+    var payload = Object.assign({}, c, {
+      aliases: $('mAliases').value.trim() || [c.collection, STUDIO.lookup.article].filter(Boolean).join(', '),
+      source: src,
+      verifiedBy: 'platform_saved',
+    });
+    fetch('/api/verified', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) { toast((j && j.error) || 'Не удалось сохранить'); return; }
+      VERIFIED = j.items || VERIFIED;
+      toast('Сохранено в проверенную базу (data/verified_products.json)');
+    }).catch(function () { toast('Ошибка сохранения в базу'); });
+  };
+
+  // ══════════════════ ПАКЕТНЫЙ РЕЖИМ (СУЩЕСТВУЮЩИЙ) ══════════════════
   $('fromReg').onclick = function () {
     var q = Match.decorKey($('regFilter').value), have = {};
     ITEMS.forEach(function (it) { if (it.reg) have[it.reg.sha256] = 1; });
@@ -217,68 +934,6 @@
     }).then(rematch);
   };
 
-  // ───────── настройки заводов ─────────
-  var FIELDS = [
-    ['name', 'Название на плашке (если нет логотипа)'], ['title', 'Заголовок: {art} {decor} {th} {coll}'],
-    ['extraTop', '4-й значок: подпись сверху'], ['extraBottom', '4-й значок: подпись снизу'], ['extraValue', '4-й значок: текст внутри'],
-    ['extraSource', '4-й значок: источник (ссылка на сайт завода) — без него значка нет'],
-    ['bevelYes', 'Подпись «с фаской»'], ['bevelNo', 'Подпись «без фаски»'],
-  ];
-  var BR = JSON.parse(JSON.stringify(window.BRANDS));
-  // Из браузера берутся только поля формы. Логотип и его источник — всегда из brands.js:
-  // старая сохранённая копия не должна прятать официальный логотип.
-  var EDITABLE = FIELDS.map(function (x) { return x[0]; }).concat(['extraGreen']);
-  function editable(b) {
-    var o = {};
-    EDITABLE.forEach(function (k) { if (b && b[k] !== undefined) o[k] = b[k]; });
-    return o;
-  }
-  try { var saved = JSON.parse(store('maff_brands') || 'null'); if (saved) Object.keys(saved).forEach(function (k) { BR[k] = Object.assign({}, BR[k] || {}, editable(saved[k])); }); } catch (e) {}
-
-  function brandFor(f) {
-    var b = Object.assign({}, BR[f] || { name: f, title: '{art} {decor}' });
-    return b;
-  }
-  function saveBrands() {
-    var out = {};
-    Object.keys(BR).forEach(function (k) { out[k] = editable(BR[k]); });
-    store('maff_brands', JSON.stringify(out));
-  }
-  function renderBrands() {
-    var used = {};
-    PRODUCTS.forEach(function (p) { used[p.factory] = 1; });
-    Object.keys(BR).forEach(function (k) { used[k] = 1; });
-    $('brands').innerHTML = Object.keys(used).filter(Boolean).sort().map(function (f) {
-      var b = BR[f] || {};
-      return '<details class="brand" data-f="' + esc(f) + '"><summary>' + esc(f) + '</summary>' +
-        '<div class="form">' + FIELDS.map(function (x) {
-          return '<div><label>' + esc(x[1]) + '</label><input type="text" data-k="' + x[0] + '" value="' + esc(b[x[0]] || '') + '"></div>';
-        }).join('') +
-        '</div>' +
-        '<label class="chk"><input type="checkbox" data-k="extraGreen"' + (b.extraGreen ? ' checked' : '') + '> 4-й значок зелёным</label>' +
-        '</details>';
-    }).join('');
-  }
-  $('brands').addEventListener('input', function (e) {
-    var d = e.target.closest('details'); if (!d) return;
-    var f = d.dataset.f, k = e.target.dataset.k;
-    BR[f] = BR[f] || {};
-    if (!k) return;
-    BR[f][k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    saveBrands(); clearTimeout(renderBrands.h); renderBrands.h = setTimeout(redrawAll, 250);
-  });
-  $('copyBrands').onclick = function () {
-    var txt = JSON.stringify(BR, null, 2);
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Настройки скопированы — пришлите их в чат'); },
-      function () { prompt('Скопируйте настройки:', txt); });
-  };
-  $('resetBrands').onclick = function () {
-    if (!confirm('Вернуть настройки заводов как в генераторе?')) return;
-    try { localStorage.removeItem('maff_brands'); } catch (e) {}
-    BR = JSON.parse(JSON.stringify(window.BRANDS)); renderBrands(); redrawAll();
-  };
-
-  // ───────── фото ─────────
   var drop = $('drop'), input = $('files');
   drop.onclick = function () { input.click(); };
   drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); };
@@ -286,14 +941,6 @@
   drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
   input.onchange = function () { addFiles(input.files); input.value = ''; };
 
-  function loadImg(file) {
-    return new Promise(function (res) {
-      var im = new Image();
-      im.onload = function () { res(im); };
-      im.onerror = function () { res(null); };
-      im.src = URL.createObjectURL(file);
-    });
-  }
   function addFiles(list) {
     var files = [].filter.call(list, function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|avif)$/i.test(f.name); });
     if (!files.length) return;
@@ -314,13 +961,12 @@
     ITEMS.forEach(function (it) {
       if (!it.reg) {
         it.list = []; it.warn = '';
-        it.note = 'фото нет в реестре фото с сайтов заводов — карточку не делаю. Скачайте фото с сайта завода через tools/add_photo.py';
+        it.note = 'фото нет в реестре фото с сайтов заводов — в пакетном режиме пропускаю. Используйте первую вкладку «Студия карточки» для ручного фото.';
         return;
       }
       var keep = {};
       (it.list || []).forEach(function (x) { keep[x.p.nom] = x.on; });
       var r = Match.matchRegistered(it.reg, PRODUCTS);
-      // имя файла спорит с реестром — сказать: так ловится перепутанный файл
       var byName = Match.match(it.file, PRODUCTS).list.map(function (x) { return x.p.key; });
       var clash = byName.length && byName.indexOf(Match.up(it.reg.art).replace(/[^0-9A-Z]/g, '')) < 0;
       it.note = (clash ? 'имя файла указывает на другой артикул, а по реестру это ' + it.reg.art + ' — карточка по реестру. ' : '') + (r.note || '');
@@ -334,6 +980,10 @@
   function mode() { return document.querySelector('input[name=mode]:checked').value; }
   [].forEach.call(document.querySelectorAll('input[name=mode]'), function (r) { r.onchange = redrawAll; });
 
+  function batchCollectionFor(p) {
+    return Match.collectionFor(p, COLLS) || Match.collectionFor(p, VERIFIED);
+  }
+
   function draw(x, img) {
     var c = x.canvas || (x.canvas = document.createElement('canvas'));
     if (mode() === 'clean') {
@@ -343,7 +993,7 @@
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       return { miss: [] };
     }
-    var cd = CardGen.cardData(x.p, brandFor(x.p.factory), Match.collectionFor(x.p, COLLS));
+    var cd = CardGen.cardData(x.p, brandFor(x.p.factory), batchCollectionFor(x.p));
     CardGen.render(c, img, cd.data);
     return cd;
   }
@@ -383,13 +1033,12 @@
       t.querySelector('.ctodo').innerHTML = cap.todo.map(function (s) { return '<span class="tag warn">' + esc(s) + '</span>'; }).join('');
     });
   }
-  // ───────── текст для рассылки ─────────
   Object.keys(Caption.FORMATS).forEach(function (k) {
     var o = document.createElement('option'); o.value = k; o.textContent = Caption.FORMATS[k].label; $('capFmt').appendChild(o);
   });
   function capOpts() { return { until: $('capUntil').value, left: $('capLeft').value }; }
   function captionOf(x) {
-    return Caption.build(x.p, Match.collectionFor(x.p, COLLS), $('capFmt').value, capOpts());
+    return Caption.build(x.p, batchCollectionFor(x.p), $('capFmt').value, capOpts());
   }
   function recaption() {
     var need = Caption.FORMATS[$('capFmt').value].need;
@@ -407,7 +1056,6 @@
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Текст скопирован'); },
       function () { prompt('Скопируйте текст:', txt); });
   });
-
   $('res').addEventListener('change', function (e) {
     if (!e.target.dataset.on) return;
     var t = e.target.closest('.tile'), x = ITEMS[+t.dataset.i].list[+t.dataset.j];
@@ -426,14 +1074,13 @@
 
   $('zip').onclick = function () {
     var picked = [];
-    // в архив попадают только карточки из фото реестра
     ITEMS.forEach(function (it) { if (it.reg) it.list.forEach(function (x) { if (x.on && x.canvas) picked.push(x); }); });
     if (!picked.length) { toast('Ничего не отмечено'); return; }
     var btn = this; btn.disabled = true; btn.textContent = 'Собираю…';
     var zip = new JSZip(), names = {};
     Promise.all(picked.map(function (x) {
       var name = Match.fileNameFor(x.p, 'jpg');
-      if (names[name]) return null;       // одна номенклатура — один файл
+      if (names[name]) return null;
       names[name] = 1;
       return new Promise(function (res) { x.canvas.toBlob(function (b) { zip.file(name, b); res(); }, 'image/jpeg', 0.9); });
     })).then(function () { return zip.generateAsync({ type: 'blob' }); }).then(function (blob) {
@@ -481,7 +1128,7 @@
     ITEMS.forEach(function (it) {
       if (it.reg) it.list.forEach(function (x) {
         if (!x.on || !x.canvas) return;
-        var k = Caption.decorKey(x.p);            // Left/Right и пары А/Б — одна карточка
+        var k = Caption.decorKey(x.p);
         if (seen[k]) return; seen[k] = 1;
         var cap = captionOf(x);
         if (!cap.ok) bad.push(x.p.nom + ': ' + cap.todo.join('; ')); else picked.push({ x: x, text: cap.text });
@@ -510,9 +1157,13 @@
       .then(function () { btn.disabled = false; btn.textContent = 'ZIP для рассылки в Telegram'; });
   };
 
-  // логотипы заводов загружаем заранее, иначе на карточке вместо логотипа будет текст
   var logos = Object.keys(BR).map(function (k) { return CardGen.asset(BR[k].logo); });
-  Promise.all([CardGen.init(), loadLocal()].concat(logos)).then(loadData);
+  renderBrands();
+  renderStudioSpecs();
+  Promise.all([CardGen.init(), loadLocal(), checkPlatform()].concat(logos)).then(function () {
+    redrawStudio();
+    return loadData();
+  });
 })();
 </script>
 </body>
