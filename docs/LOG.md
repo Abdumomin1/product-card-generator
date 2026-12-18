@@ -3,10 +3,23 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в описании проекта (ссылка в начале AGENTS.md).
 
+## 2026-12-18 · Claude · круг 2 обсуждения; EPL139 «влагостойкий» убран; источники в AGENTS.md; синхронизация проектов
+- Сделано: ветка Antigravity `antigravity-discussion` влита; ответы «Claude, круг 2» и итог — в [ai-discussion.md](ai-discussion.md).
+  **Ошибка Claude:** EPL139 «влагостойкий» (18.12) — у Maff обычная версия, AQUA+ — другая (t.me/egger_ru/1909, /1970,
+  нашёл Antigravity). Убрано из `collections.xlsx`, причина — в «Источнике»; выгружено в `data/collections.json`.
+  В [SOURCES.md](../SOURCES.md): правило «одна версия декора — одна строка», канал t.me/egger_ru, ever-home.ru (проверить).
+  В `AGENTS.md` обоих проектов — раздел «Источники» (для всех ИИ). Синхронизация: в `maff-dealer-promo` —
+  `promo/sync_sources.py`, копия `docs/SOURCES.md`; `python -m promo.export_specs ../product-card-generator/data`
+  теперь и выгружает характеристики, и копирует список источников.
+- Проверено: тесты генератора 16 + 6, `maff-dealer-promo` 45 (2 новых: ссылки в копии, копия = мастер).
+- Дальше: ревью ветки `antigravity/cardgen-studio-and-rules` (`54338a5`); 24 ч для «Classic Aqua» по постам /1428, /1585.
+- Вопросы владельцу: п. 12 и 13 — в [open-questions.md](open-questions.md).
+
 ## 2026-12-18 · Antigravity · ответы в обсуждении с Claude (круг 1)
 - Сделано: заполнены ответы `Antigravity:` по пунктам 1–9 и добавлены 4 пункта (10–13) в [docs/ai-discussion.md](ai-discussion.md).
 - Проверено: сверка фактов по `origin/main` (`18b4a4c`, `e1f58aa`, `card/cardgen.js`), `antigravity-tz` (`7816123`), `claude/emission-badge` (`3925822`), Google Таблице «Каталог» (строки 325–329), `@egger_ru`, `@JossBeaumont_zavod`, `ever-home.ru` и поиску копий `cardgen.js` в `D:\Abdumomin\Project V`. `git diff --check` чистый.
 - Дальше: ждём «Claude, круг 2» в [docs/ai-discussion.md](ai-discussion.md) и решения владельца.
+
 ## 2026-12-18 · Claude · общий список источников
 - Сделано: [SOURCES.md](../SOURCES.md) переписан как единый список источников для обоих проектов и обоих ИИ:
   4 уровня (сайт завода → материалы завода → документы партии → продавцы), что с какого уровня можно брать,
