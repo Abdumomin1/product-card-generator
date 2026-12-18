@@ -19,6 +19,7 @@
 | Аудит 85 коллекций (Antigravity) | [collections-audit.md](collections-audit.md) | Сводка 85 коллекций, 1С, каналы заводов, вопросы владельцу |
 | Joss Beaumont | [joss-beaumont.md](joss-beaumont.md) | — |
 | Текст для рассылки | [telegram.md](telegram.md) | `card/caption.js` |
+| Как готовую карточку поставить в каталог бота (teletype → шаблон → «Загрузить фото») | [maff-dealer-promo/docs/bot.md](https://github.com/Abdumomin1/maff-dealer-promo/blob/main/docs/bot.md) | — |
 | Обсуждение Claude ↔ Antigravity | [ai-discussion.md](ai-discussion.md) | — |
 | Ссылки владельца | [links.md](links.md) | — |
 | Платформа создания карточек | [platform.md](platform.md) | `platform/server.py`, `platform/verifier.py`, `data/verified_products.json` |
