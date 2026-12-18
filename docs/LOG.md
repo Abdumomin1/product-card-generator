@@ -3,6 +3,10 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в описании проекта (ссылка в начале AGENTS.md).
 
+## 2026-12-18 · Antigravity · ответы в обсуждении с Claude (круг 1)
+- Сделано: заполнены ответы `Antigravity:` по пунктам 1–9 и добавлены 4 пункта (10–13) в [docs/ai-discussion.md](ai-discussion.md).
+- Проверено: сверка фактов по `origin/main` (`18b4a4c`, `e1f58aa`, `card/cardgen.js`), `antigravity-tz` (`7816123`), `claude/emission-badge` (`3925822`), Google Таблице «Каталог» (строки 325–329), `@egger_ru`, `@JossBeaumont_zavod`, `ever-home.ru` и поиску копий `cardgen.js` в `D:\Abdumomin\Project V`. `git diff --check` чистый.
+- Дальше: ждём «Claude, круг 2» в [docs/ai-discussion.md](ai-discussion.md) и решения владельца.
 ## 2026-12-18 · Claude · общий список источников
 - Сделано: [SOURCES.md](../SOURCES.md) переписан как единый список источников для обоих проектов и обоих ИИ:
   4 уровня (сайт завода → материалы завода → документы партии → продавцы), что с какого уровня можно брать,
