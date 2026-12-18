@@ -87,6 +87,7 @@
       <h2 style="flex:1;margin:0">2. Проверьте <span class="mut" id="count"></span></h2>
       <button id="clear" type="button">Очистить</button>
       <button class="pri" id="zip" type="button">Скачать отмеченные (ZIP)</button>
+      <button id="oneByOne" type="button" title="Каждая карточка — отдельный JPG, без архива (удобно с телефона)">По одной (JPG)</button>
       <button class="pri" id="zipTg" type="button">ZIP для рассылки в Telegram</button>
     </div>
     <div class="row" style="margin-bottom:8px">
@@ -442,6 +443,35 @@
       toast('Готово: ' + Object.keys(names).length + ' файлов');
     }).catch(function () { toast('Не получилось собрать архив'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Скачать отмеченные (ZIP)'; });
+  };
+
+  // То же, что ZIP, но каждая карточка — отдельный файл. Пауза между файлами:
+  // без неё браузер может пропустить часть загрузок. Первый раз браузер спросит разрешение.
+  $('oneByOne').onclick = function () {
+    var picked = [], names = {};
+    ITEMS.forEach(function (it) { if (it.reg) it.list.forEach(function (x) {
+      if (!x.on || !x.canvas) return;
+      var name = Match.fileNameFor(x.p, 'jpg');
+      if (names[name]) return;            // одна номенклатура — один файл
+      names[name] = 1; picked.push({ x: x, name: name });
+    }); });
+    if (!picked.length) { toast('Ничего не отмечено'); return; }
+    var btn = this; btn.disabled = true;
+    picked.reduce(function (chain, o, i) {
+      return chain.then(function () {
+        btn.textContent = (i + 1) + ' из ' + picked.length + '…';
+        return new Promise(function (res) {
+          o.x.canvas.toBlob(function (b) {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(b); a.download = o.name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); res(); }, 400);
+          }, 'image/jpeg', 0.9);
+        });
+      });
+    }, Promise.resolve()).then(function () { toast('Готово: ' + picked.length + ' файлов'); })
+      .catch(function () { toast('Не получилось скачать'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'По одной (JPG)'; });
   };
 
   // Архив для бота: папка раздела, в ней пары «NNN декор.jpg + .txt» — так, как читает
