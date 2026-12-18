@@ -3,6 +3,10 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в [CONTEXT.md](../CONTEXT.md). Старые записи — [log-archive/2026.md](log-archive/2026.md).
 
+## 2026-12-18 · Claude · файлы в пределах лимитов
+- Сделано: Закрытые документы в архив: обсуждение ИИ → [archive/ai-discussion-2026-12.md](archive/ai-discussion-2026-12.md), аудит 85 коллекций → [archive/collections-audit-2026-12-18.md](archive/collections-audit-2026-12-18.md). 10 вопросов аудита и вопрос про второй справочник — в [open-questions.md](open-questions.md).
+- Проверено: ссылки открываются; node 29, test_verifier 8, pytest 14.
+
 ## 2026-12-18 · Claude · правила ИИ сжаты, лимиты размера
 - Сделано: по решению владельца общий раздел «Совместная работа ИИ» сжат (5,4 → 3,5 КБ), добавлены лимиты размера и п. 5 «папка на main». Итог обсуждения — Obsidian «Обсуждение ИИ — экономия токенов». Правила из `CLAUDE.md` → `AGENTS.md` (`CLAUDE.md` = `@AGENTS.md`), тесты → [CONTEXT.md](../CONTEXT.md#проверка), ссылки на `CLAUDE.md` поправлены. Журнал: старые записи → [log-archive/2026.md](log-archive/2026.md).
 - Проверено: node 29, test_verifier 8, pytest 14.
