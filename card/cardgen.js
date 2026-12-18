@@ -214,7 +214,8 @@
     var collectionBadge = (coll && coll.showCollectionInHeader && headerColl) ? String(headerColl).toUpperCase() : '';
 
     return { miss: miss, data: {
-      title: titleOf(brand.title, p),
+      // «Aqua Lock» из названия 1С — в конец заголовка, как на карточках владельца (18.12.2026)
+      title: titleOf(brand.title, p) + (aquaOut && !/aqua\s*(?:lock|out)/i.test(titleOf(brand.title, p)) ? ' Aqua Lock' : ''),
       th: th ? String(th) : '', cl: cl ? String(cl) : '', ac: ac,
       bevel: ch === true ? true : ch === false ? false : null,
       bevelType: bevelType,

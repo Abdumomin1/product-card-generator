@@ -35,7 +35,8 @@ window.BRANDS = {
   'Свисс Кроно': {
     // Файл прислал владелец 12.12.2026, совпадает с логотипом в шапке swisskrono.ru (сверено по снимку сайта).
     logo: 'logo-swisskrono.png', logoSource: 'https://swisskrono.ru/',
-    name: 'SWISS KRONO', title: '{art} {decor}', bevelYes: 'Фаска V4|с 4-х сторон',
+    // Коллекция в заголовке — чтобы менеджер не перепутал версии одного декора (4766 Regista и De Facto). Владелец, 18.12.2026.
+    name: 'SWISS KRONO', title: '{art} {decor} {coll}', bevelYes: 'Фаска V4|с 4-х сторон',
   },
   'Кроношпан Егорьевск': { name: 'KRONOSPAN', title: '{art} {decor}' },
   'Кроношпан Сморгонь': { name: 'KRONOSPAN', title: '{art} {decor}' },

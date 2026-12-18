@@ -136,3 +136,12 @@ test('Swiss Krono «Aqua Lock» in the 1C name gives the AquaOut lock and 25 h a
   const other = CardGen.cardData(Object.assign({}, base, { factory: 'Эггер Гагарин', nom: 'X Aqua Lock' }), {}, coll);
   assert.strictEqual(other.data.lock, '');
 });
+
+test('Swiss Krono title: article, decor, collection and «Aqua Lock» from the 1C name', () => {
+  const coll = COLLS.find((x) => x.factory === 'Свисс Кроно' && x.collection === 'Mediator');
+  const brand = { title: '{art} {decor} {coll}' };
+  const p = { factory: 'Свисс Кроно', coll: 'Mediator', art: '1876', decor: 'Дуб Маллинс', nom: 'ЛП 8мм 32кл фаска Mediator 1876 Дуб Маллинс Aqua Lock', specs: { th: 8, cl: 32, ch: true } };
+  assert.strictEqual(CardGen.cardData(p, brand, coll).data.title, '1876 Дуб Маллинс Mediator Aqua Lock');
+  const plain = Object.assign({}, p, { nom: 'ЛП 8мм 32кл 59967 Caspian Дуб Литакия Lock', coll: 'Caspian', art: '59967', decor: 'Дуб Литакия' });
+  assert.strictEqual(CardGen.cardData(plain, brand, coll).data.title, '59967 Дуб Литакия Caspian');
+});
