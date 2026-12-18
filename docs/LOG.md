@@ -3,6 +3,11 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в [CONTEXT.md](../CONTEXT.md). Старые записи — [log-archive/2026.md](log-archive/2026.md).
 
+## 2026-12-18 · Antigravity · обновлена ссылка на specs-sources.md в SOURCES.md
+- Сделано: в [SOURCES.md](../SOURCES.md) ссылка `maff-dealer-promo/docs/sources.md` заменена на `maff-dealer-promo/docs/specs-sources.md` (устранён конфликт регистров на Windows).
+- Проверено: `node --test tests/sources.test.js tests/match.test.js tests/caption.test.js tests/cardgen.test.js` (29/29) и `test_verifier.py` (8/8).
+- Дальше: без изменений.
+
 ## 2026-12-18 · Claude · SOURCES.md — исключение из лимита
 - Сделано: решение владельца — в [decisions.md](decisions.md), в лимиты общего раздела `AGENTS.md` (во всех проектах) и в проверку «Синхронизировать».
 - Проверено: проверка размеров больше не показывает SOURCES.md.
