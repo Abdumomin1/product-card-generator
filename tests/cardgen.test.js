@@ -147,3 +147,28 @@ test('Swiss Krono title: article, decor, collection and «Aqua Lock» from the 1
   assert.strictEqual(cdPlain.data.title, '59967 Дуб Литакия Caspian Aqua Lock');
   assert.strictEqual(cdPlain.data.lock, 'AquaOut');
 });
+
+test('Kronopol: Aqua Block 24h and Aqua Zero 72h from the 1C name, only for Kronopol', () => {
+  const base = { factory: 'Кронопол', art: 'D80194', decor: 'Дуб Хуберто', specs: { th: 8, cl: 33, ch: true } };
+  const block = CardGen.cardData(Object.assign({ nom: 'Paloma Aqua block 8мм 80194 1,380*0,242 Дуб Хуберто' }, base), {}, null).data;
+  assert.deepStrictEqual(block.water, ['Влагостойкий', 'Aqua Block 24 ч']);
+  assert.strictEqual(block.lock, '');
+  const zero = CardGen.cardData(Object.assign({ nom: 'Aurum Fiori Aqua Zero 10/33 фаска' }, base), {}, null).data;
+  assert.deepStrictEqual(zero.water, ['Влагостойкий', 'Aqua Zero 72 ч']);
+  assert.strictEqual(zero.lock, 'Aqua Pearl');
+  // Infinity is not in the factory's list of Aqua Zero 72h collections: lock yes, hours no
+  const inf = CardGen.cardData(Object.assign({ nom: 'Aurum Infinity Aqua Zero 10/33 фаска' }, base), {}, null).data;
+  assert.deepStrictEqual(inf.water, []);
+  assert.strictEqual(inf.lock, 'Aqua Pearl');
+  const other = CardGen.cardData(Object.assign({}, base, { factory: 'Эггер Гагарин', nom: 'Something Aqua Block' }), {}, null).data;
+  assert.deepStrictEqual(other.water, []);
+});
+
+test('Egger Home: water drops come only from the collection row', () => {
+  const p = { factory: 'Эггер Гагарин', art: 'EHL120', decor: 'Дуб Патока', specs: { th: 8, cl: 33, ch: true } };
+  const two = CardGen.cardData(p, {}, { waterNote: 'влагостойкая поверхность', waterDrops: '2', lock: 'CLIC it!' }).data;
+  assert.strictEqual(two.waterDrops, 2);
+  assert.deepStrictEqual(two.water, ['Влагостойкая', 'поверхность']);
+  const none = CardGen.cardData(p, {}, { waterNote: 'влагостойкая поверхность', lock: 'CLIC it!' }).data;
+  assert.strictEqual(none.waterDrops, null);
+});

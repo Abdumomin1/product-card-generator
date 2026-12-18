@@ -55,6 +55,8 @@
 | 2 | https://egger.picvar.io/links/Qm9VTFi9X8DGf5hbE4dtYS | этикетки образцов ПРО 26+ | 12.12.2026, владелец |
 | 2 | https://egger.picvar.io/links/4gXp3Fu95M6KByFdmoDrLd | этикетки образцов ХОУМ 2026 | 12.12.2026, владелец |
 | 2 | https://t.me/egger_ru | официальный канал ЭГГЕР в России: декоры, версии (AQUA+ / обычная), замок, гарантия. Пример: /1909, /1970 — EPL139 в двух версиях | 18.12.2026, Antigravity; /1909 и /1970 — Claude |
+| 1 | https://www.egger-russia.ru/products/flooring/home-2026/ | Хоум: уровни защиты от влаги каплями, как на упаковке — Стандарт (0), Стандарт+ (1), Влагостойкая поверхность (2), Аква+ (3, до 24 ч) | 18.12.2026, Claude |
+| 2 | https://t.me/egger_ru/1428 | Classic Aqua (AQUA+ из Laminate PRO): «выдерживает воздействие 24 часа», плита-основа AQUA+ и замок CLICit! | 18.12.2026, Claude |
 | 1 | https://www.eversense.moscow/ | Eversense | 12.12.2026, список владельца |
 | 1 | https://ever-home.ru/ | Eversense: класс, толщина, V4, CLIC it!, 72 ч, 30 лет, Гагарин — **проверить, чей сайт** (завод или продавец) | 18.12.2026, Antigravity |
 | ? | `https://ep.egger-…` | ссылка обрезана на скриншоте владельца 18.12.2026 — **нужен полный адрес** | — |
@@ -108,6 +110,8 @@ Kronospan = Ultrafloor (решение 12.12.2026).
 | Ур. | Ссылка | Что там | Проверено |
 |---|---|---|---|
 | 1 | https://www.swisskrono.com/pl-en/products/flooring/ | Кронопол входит в группу Swiss Krono (польский завод). Сайт закрыт защитой от роботов | 12.12.2026, Claude |
+| 1 | https://www.swisskrono.com/pl-ru/produkcija/napolnye-pokrytija/kronopol-platinium/ | Platinium: список коллекций с форматом и AC (ENIGMA, PALOMA, AKABA, TESTA … AQUA BLOCK 24h); «Aqua Block 24h … withstand 24 hours of spilled liquid on the floor surface» | 18.12.2026, Claude (открывается через Firecrawl) |
+| 1 | https://www.swisskrono.com/pl-ru/produkcija/napolnye-pokrytija/kronopol-aurum/ | Aurum: SEFORA, SYMFONIA, FIORI, MOVIE, VOLO, DOLCE — AQUA ZERO 72h; Aqua Zero = плита HDF + замок Aqua Pearl. Infinity в списке нет | 18.12.2026, Claude |
 
 Не источник: kronopol-russia.ru — магазин (убран 12.12.2026).
 
@@ -116,6 +120,7 @@ Kronospan = Ultrafloor (решение 12.12.2026).
 |---|---|---|---|
 | 1 | https://www.kronotex.ru/ | официальный сайт KRONOTEX в России; гарантии — /Preimushchestva-laminata-0614293750.html | 12.12.2026, Claude |
 | 1 | https://www.swisskrono.com/de-ru/produkcija/napolnye-pokrytija/kronotex-kollekcija/ | коллекции Кронотекс на сайте группы; крупный план декора — только баннер 1170×400 | 15.12.2026, Claude |
+| 1 | https://www.kronotex.ru/pokrytiya-zashchitoi-ot-vlazhnosti-2833383942.html | с 2026 у ROBUSTO замок 5G, до 120 ч (NALFA, внутренний тест); AQUA-PEARL — до 24 ч (ISO 4760) только у AQUA AMAZONE. Коллекции AQUA ROBUSTO на сайте больше нет | 18.12.2026, Claude |
 
 ### Без официального источника
 - **MELODIA** — СТМ Maff: данные и логотип даёт владелец (уровень 3).

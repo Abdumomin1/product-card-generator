@@ -194,7 +194,12 @@
     // https://swisskrono.ru/polezno.html «AquaOut — … устойчивость к воздействию влаги в месте стыка панелей до 25 часов».
     var aquaOut = coll && p.factory === 'Свисс Кроно' && /aqua\s*(?:lock|out)|\block\b/i.test(p.nom || '');
     if (aquaOut && !lock) lock = 'AquaOut';
-    if (coll && !lock) miss.push('замок');
+    // Кронопол: технология в названии 1С = официальное название коллекции на сайте завода (www.swisskrono.com/pl-ru, 18.12.2026).
+    // «Aqua Block 24h» — «withstand 24 hours of spilled liquid on the floor surface» (страница KRONOPOL PLATINIUM).
+    // «Aqua Zero 72h» — плита HDF + замок Aqua Pearl (страница KRONOPOL AURUM); 72 ч — только у коллекций из списка завода.
+    var kp = p.factory === 'Кронопол' ? kronopolAqua(p.nom || '') : null;
+    if (kp && kp.lock && !lock) lock = kp.lock;
+    if ((coll || kp) && !lock) miss.push('замок');
     // Часы без того, что защищено (waterNote), не рисуем: «24 часа» само по себе ничего не говорит
     // дилеру и путает версии декора (EPL139: AQUA+ и обычная). Решение Claude, 18.12.2026 — см. docs/LOG.md.
     var water = [];
@@ -204,8 +209,12 @@
       if (hrs) water = [coll.waterLabel || 'Влагостойкость', hrs === '24' ? '24 часа' : hrs + ' ч'];
       else if (coll.waterNote) water = twoLines(coll.waterNote);
       else if (aquaOut) water = ['Влагостойкий', 'замок 25 ч'];
-      if (!water.length) miss.push('влагостойкость');
     }
+    if (!water.length && kp && kp.water) water = kp.water;
+    if ((coll || kp) && !water.length) miss.push('влагостойкость');
+    // Эггер Хоум: уровень защиты от влаги каплями, как на упаковке (egger-russia.ru/products/flooring/home-2026/):
+    // 0 — Стандарт, 1 — Стандарт+, 2 — Влагостойкая поверхность, 3 — Аква+ (24 ч). Число капель — только из справочника.
+    var drops = coll && /^[0-3]$/.test(String(coll.waterDrops || '').trim()) ? +coll.waterDrops : null;
     var extra = resolveExtra(coll, brand);
     if (coll && !extra) miss.push('эко/доп. значок');
     var country = (coll && coll.country) || '';
@@ -219,12 +228,21 @@
       th: th ? String(th) : '', cl: cl ? String(cl) : '', ac: ac,
       bevel: ch === true ? true : ch === false ? false : null,
       bevelType: bevelType,
-      lock: lock, water: water,
+      lock: lock, water: water, waterDrops: water.length ? drops : null,
       country: country,
       madeInRussia: country === 'Россия',
       collectionBadge: collectionBadge,
       extra: extra, brand: brand,
     } };
+  }
+
+  var KRONOPOL_ZERO_72 = /\b(sefora|symfonia|fiori|movie|volo|dolce)\b/i;
+  function kronopolAqua(nom) {
+    if (/aqua\s*block/i.test(nom)) return { water: ['Влагостойкий', 'Aqua Block 24 ч'] };
+    if (/aqua\s*zero/i.test(nom)) {
+      return { lock: 'Aqua Pearl', water: KRONOPOL_ZERO_72.test(nom) ? ['Влагостойкий', 'Aqua Zero 72 ч'] : null };
+    }
+    return null;
   }
 
   function wrapLockLabel(lock) {
@@ -271,7 +289,10 @@
 
   function drawIcon(g, it, cx, d, maxLabel) {
     var cy = it.high ? 975 : 1020;
-    if (it.kind === 'water' || it.kind === 'bevel' || it.kind === 'lock') {
+    if (it.kind === 'water' && d.waterDrops !== null && d.waterDrops !== undefined) {
+      dropFrame(g, cx, cy);
+      waterDrops(g, cx, cy, d.waterDrops);
+    } else if (it.kind === 'water' || it.kind === 'bevel' || it.kind === 'lock') {
       var name = it.kind === 'water' ? 'icon-water.png' : it.kind === 'lock' ? 'icon-lock.png' : d.bevel ? 'icon-bevel.png' : 'icon-nobevel.png';
       var im = images[name];
       if (im) g.drawImage(im, cx - 50, cy - 49, 100, 98); else dropFrame(g, cx, cy);
@@ -305,6 +326,22 @@
     var two = it.label.filter(Boolean).length > 1;
     if (it.high) fitLines(g, it.label, cx, two ? 1049 : 1048, maxLabel, 20, 21);
     else fitLines(g, it.label, cx, two ? 944 : 948, maxLabel, 20, 21);
+  }
+
+  /** Три капли, закрашено n — как уровень защиты на упаковке Эггер Хоум. */
+  var DROP_BLUE = '#2E9BD6';
+  function waterDrops(g, cx, cy, n) {
+    for (var i = 0; i < 3; i++) {
+      var x = cx + (i - 1) * 25, y = cy + 4, h = 34, w = 22;
+      g.beginPath();
+      g.moveTo(x, y - h / 2);
+      g.bezierCurveTo(x + w * 0.15, y - h * 0.2, x + w / 2, y - h * 0.02, x + w / 2, y + h * 0.18);
+      g.arc(x, y + h * 0.18, w / 2, 0, Math.PI, false);
+      g.bezierCurveTo(x - w / 2, y - h * 0.02, x - w * 0.15, y - h * 0.2, x, y - h / 2);
+      g.closePath();
+      if (i < n) { g.fillStyle = DROP_BLUE; g.fill(); }
+      g.lineWidth = 3; g.strokeStyle = i < n ? DROP_BLUE : NAVY; g.stroke();
+    }
   }
 
   function drawStar(g, cx, cy, rOuter, rInner, points, color) {

@@ -130,6 +130,15 @@ class TestVerifier(unittest.TestCase):
         self.assertEqual(r2["fields"]["waterHours"]["value"], "25")
         self.assertEqual(r2["fields"]["country"]["value"], "Россия")
 
+    def test_kronopol_aqua_block_and_zero(self):
+        b = verifier.lookup_product("Paloma Aqua block 8мм 80194 Дуб Хуберто", factory="Кронопол", online=False)["fields"]
+        self.assertEqual(b["waterHours"]["value"], "24")
+        z = verifier.lookup_product("Aurum Fiori Aqua Zero 10/33 фаска", factory="Кронопол", online=False)["fields"]
+        self.assertEqual(z["waterHours"]["value"], "72")
+        self.assertEqual(z["lock"]["value"], "Aqua Pearl")
+        i = verifier.lookup_product("Aurum Infinity Aqua Zero 10/33 фаска", factory="Кронопол", online=False)["fields"]
+        self.assertNotEqual(i.get("waterHours", {}).get("value"), "72")
+
     def test_aqua_lock_rule_swiss_krono_only(self):
         r = verifier.lookup_product("ЛП 8мм 32кл 59967 Caspian Дуб Литакия Lock", factory="Свисс Кроно", online=False)
         self.assertEqual(r["fields"]["lock"]["value"], "AquaOut")

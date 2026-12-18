@@ -1162,6 +1162,22 @@ def lookup_product(
         set_if_empty("waterHours", "25", "nomenclature_rule", src, "Устойчивость к влаге в месте стыка панелей — до 25 часов")
         set_if_empty("waterNote", "замок AquaOut, 25 часов", "nomenclature_rule", src)
 
+    if eff_factory == "Кронопол":
+        # Official collection names on www.swisskrono.com/pl-ru (18.12.2026), same rule as card/cardgen.js.
+        qlow = query.lower()
+        if re.search(r"aqua\s*block", qlow):
+            src = ["Кронопол: «Aqua Block 24h» в наименовании",
+                   "https://www.swisskrono.com/pl-ru/produkcija/napolnye-pokrytija/kronopol-platinium/"]
+            set_if_empty("waterHours", "24", "nomenclature_rule", src, "Пролитая жидкость на поверхности пола — 24 часа")
+            set_if_empty("waterNote", "Aqua Block, пролив на поверхности", "nomenclature_rule", src)
+        elif re.search(r"aqua\s*zero", qlow):
+            src = ["Кронопол: «Aqua Zero» = плита HDF + замок Aqua Pearl",
+                   "https://www.swisskrono.com/pl-ru/produkcija/napolnye-pokrytija/kronopol-aurum/"]
+            set_if_empty("lock", "Aqua Pearl", "nomenclature_rule", src)
+            if re.search(r"\b(sefora|symfonia|fiori|movie|volo|dolce)\b", qlow):
+                set_if_empty("waterHours", "72", "nomenclature_rule", src, "Aqua Zero 72h — по названию коллекции на сайте завода")
+                set_if_empty("waterNote", "Aqua Zero, плита и замок", "nomenclature_rule", src)
+
     if parsed.get("hasPro48"):
         # Hours only; what is protected must come from a source (waterNote), the card does not draw bare hours.
         set_if_empty("waterHours", "48", "nomenclature_rule", ["Маркировка ПРО 48 (48 часов) в наименовании"])
