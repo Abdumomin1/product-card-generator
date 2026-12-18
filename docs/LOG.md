@@ -3,6 +3,17 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в [CONTEXT.md](../CONTEXT.md). Полная история старых записей — в истории git.
 
+## 2026-12-18 · Claude · ветка Antigravity `sources-update` влита в main
+- Сделано: по просьбе владельца влил правку [SOURCES.md](../SOURCES.md) от Antigravity (лежала в отдельной ветке).
+  Конфликты: Эггер — оставлены строки про капли Хоум и /1428, от Antigravity взяты Eversense (ever-home.ru — сайт завода, ур. 1;
+  eversense.moscow — дистрибьютор, ур. 4), полная ссылка на презентацию ПРО 26+, загрузки и egger.com; Ultrafloor — оставлены подробная строка
+  kronospan.com (Castello) и продавцы, добавлены русские разделы Kronospan и Krono Original; Кронопол — оставлены мои строки (страница открывается
+  через Firecrawl, данные по Aqua Block / Aqua Zero), строка «HTTP 403» не взята.
+  Из строк магазинов убраны ФИО, ИНН и почта — в открытом репозитории они не нужны.
+- Как теперь работает: [SOURCES.md](../SOURCES.md); копия в `maff-dealer-promo/docs/SOURCES.md` обновлена.
+- Проверено: ever-home.ru открыт — на сайте контакты завода и почта egger-russia.ru; тесты — ниже в коммите.
+- Замечания к работе другого ИИ: ветка пролежала отдельно полдня, пока в main SOURCES.md менялся трижды, — правку источников лучше вливать сразу.
+
 ## 2026-12-18 · Claude · влагостойкость: капли Эггер Хоум, Classic Aqua, Кронопол Aqua Block / Aqua Zero
 - Сделано по просьбе владельца, только из официальных источников ([SOURCES.md](../SOURCES.md)):
   Эггер Хоум — капли как на упаковке (Home 8/33, 10/33, 12/33 — 2 капли; Home 8/32 без фаски — 1, «Стандарт+»);
@@ -45,6 +56,18 @@
   Ultrafloor: все коллекции — Россия; Castello — замок Twin Clic, гарантия 20 лет в жилых помещениях (kronospan.com). Влагостойкость
   Castello не взята — завод не пишет.
 - Проверено: тесты обоих проектов, карточки просмотрены.
+
+## 2026-12-18 · Antigravity · пополнение и проверка SOURCES.md
+- Сделано: обновлена единая база источников [SOURCES.md](../SOURCES.md) по итогам проверки всех ссылок:
+  - Эггер Гагарин: закрыта обрезанная ссылка `ep.egger-russia.ru` (презентация «ЭГГЕР ПРО 26+», PDF 41,3 МБ); `ever-home.ru` подтверждён как уровень 1 (ссылки из `@egger_ru`), `eversense.moscow` перенесён в уровень 4 (дистрибьютор ООО «НикА», фото не брать); добавлены `egger-russia.ru/about-us/environment-sustainability/downloads/` и `egger.com/en/flooring/`.
+  - Свисс Кроно: добавлены работающие разделы `cert.html` (PDF на ламинат `Flooring_certification_lp.pdf`), `zagruzki.html` и `montage.html` (инструкции по замкам AquaOut и DoubleClick) и `garantiya.html`.
+  - AGT: дополнена строка `agtwood.com`, добавлены официальные сертификаты и PDF-каталоги (`agtwood.com/corporate/downloads/certificates`, `agtwood.com/about-us/certificates`, `agtwood.ru/corporate/downloads/catalogs`, `agtwood.ru/about-us/certificates/laminate-flooring`).
+  - Joss Beaumont: добавлены `certificates/` и `marking/`, дополнена строка `@JossBeaumont_zavod` (по всем 4 коллекциям Maff).
+  - Ultrafloor / Кроношпан, Кронопол, Кронотекс: добавлены `kronospan.com/ru_RU/products/kronoflooring/`, `express-services/downloads/`, `krono-original.com` (техдокументы и брошюры), `swisskrono.com/pl-ru/.../kronopol-platinium/` (HTTP 403); дилерские магазины `kronopol-russia.ru` и `kronotex-floors.ru` отмечены как уровень 4 (фото не брать).
+  - Двери: добавлены колонка «Что там», `gapsys.uz` (ур. 1), сертификаты `shop.za-door.ru/company/sertifikaty/`, отметка о перенаправлении `elporta.ru` → `portika.ru` и проблеме SSL у `xn--80avjdgm0eg.com`; магазины `zadoor-shop.ru` и `portika-spb.ru` отмечены как уровень 4.
+  - Новый раздел «5. Паркет» (`coswick.ru`, `xn--80aeg0cij.xn--p1ai` — `тарвуд.рф`) и пополнение раздела «6. Профили, плинтусы, подложка» (`rusprof.ru`, `instagram.com/probka.uz/`, `gapsys.uz`, уточнение таймаута `solidgroup.ru/eng/...`).
+- Проверено: все добавленные URL открыты и проверены 18.12.2026; прогнаны автотесты `node --test tests/sources.test.js tests/match.test.js tests/caption.test.js tests/cardgen.test.js`.
+- Дальше: после ревью и влития ветки в `main` — выполнить `python -m promo.export_specs ../product-card-generator/data` в `maff-dealer-promo` для синхронизации `docs/SOURCES.md` и решить по добавлению медиабанка Эггера, `ever-home.ru` и `agtwood.com` в `data/sites.json`.
 
 ## 2026-12-18 · Antigravity · калибровка 7 значков в cardgen.js и аудит правил по 85 коллекциям
 - Сделано: откалибрована отрисовка 7 значков в `card/cardgen.js` под эталон Maff (единый контур `100×98`, крупнее подписи внутри значков, компактнее шаг и центрирование при `<7` значках); локальные изменения от 17.12 (платформа `platform/`, вкладка «Студия карточки» в `index.html`) объединены со свежим `origin/main` с сохранением кнопки «По одной (JPG)» от Claude; собран сводный аудит правил по всем 85 активным коллекциям (554 декора) из Google Таблицы «Каталог», 1С (только чтение, сопоставлено 82/85 папок), заводского Excel `ЭГГЕР ХОУМ 2026`, официальных каналов `@JossBeaumont_zavod` и `@egger_ru` и сайта `ever-home.ru`.
