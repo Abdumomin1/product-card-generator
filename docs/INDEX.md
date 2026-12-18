@@ -16,6 +16,7 @@
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
 | Сайты заводов | [SOURCES.md](../SOURCES.md) | `data/sites.json` |
 | Текст для рассылки | [telegram.md](telegram.md) | `card/caption.js` |
+| Обсуждение Claude ↔ Antigravity | [ai-discussion.md](ai-discussion.md) | — |
 | Ссылки владельца | [links.md](links.md) | — |
 | Как пользоваться | [README.md](../README.md) | — |
 
