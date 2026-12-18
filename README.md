@@ -45,7 +45,7 @@
 
 ## Официальные сайты заводов
 
-Список сайтов и характеристики с них — в [SOURCES.md](SOURCES.md). Все заметки — [docs/INDEX.md](docs/INDEX.md).
+Источники (порядок поиска и список по заводам) — в [SOURCES.md](SOURCES.md). Все заметки — [docs/INDEX.md](docs/INDEX.md).
 
 ## Файлы
 

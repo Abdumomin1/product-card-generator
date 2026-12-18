@@ -14,7 +14,8 @@
 | Фото декоров | [photos.md](photos.md) | `photos/manifest.json`, `tools/add_photo.py`, `tools/collect_*.py` |
 | Логотипы | [logos.md](logos.md) | `brands.js`, `card/logo-*.png` |
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
-| Сайты заводов | [SOURCES.md](../SOURCES.md) | `data/sites.json` |
+| Источники: порядок поиска и список по заводам | [SOURCES.md](../SOURCES.md) | `data/sites.json` |
+| Joss Beaumont | [joss-beaumont.md](joss-beaumont.md) | — |
 | Текст для рассылки | [telegram.md](telegram.md) | `card/caption.js` |
 | Обсуждение Claude ↔ Antigravity | [ai-discussion.md](ai-discussion.md) | — |
 | Ссылки владельца | [links.md](links.md) | — |
