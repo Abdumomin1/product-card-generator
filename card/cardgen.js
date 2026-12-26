@@ -359,9 +359,9 @@
   }
   function iconsFor(d) {
     var b = d.brand, list = [];
-    if (d.th) list.push({ kind: 'th', below: ['Толщина', d.th + ' мм'] });
-    if (d.cl) list.push({ kind: 'cl', above: ['Класс Нагрузки', d.cl + ' Класс'] });
-    if (d.ac) list.push({ kind: 'ac', below: ['Износостойкость', d.ac + ' Класс'] });
+    if (d.th) list.push({ kind: 'th', below: ['Толщина'] });
+    if (d.cl) list.push({ kind: 'cl', above: ['Класс Нагрузки'] });
+    if (d.ac) list.push({ kind: 'ac', below: ['Износостойкость'] });
     if (d.extra) list.push({ kind: 'extra', above: [d.extra.top, d.extra.bottom] });
     if (d.water.length) list.push({ kind: 'water', below: d.water });
     if (d.bevel !== null) {
@@ -419,7 +419,9 @@
     }
     // подпись: над значком (для нижнего ряда) или под значком (для верхнего)
     g.letterSpacing = '1px';      // разрядка — как на карточках владельца (Ultrablack Азул Оникс)
-    fitLines(g, it.label, cx, it.high ? 1051 : 949, maxLabel, 19, 21);
+    // одна строка стоит вплотную к значку, как ближняя строка двухстрочной подписи
+    var one = it.label.filter(Boolean).length === 1 ? 10.5 : 0;
+    fitLines(g, it.label, cx, it.high ? 1051 - one : 949 + one, maxLabel, 19, 21);
     g.letterSpacing = '0px';
   }
 
