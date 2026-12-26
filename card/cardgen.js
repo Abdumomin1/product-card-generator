@@ -53,7 +53,7 @@
       // шрифты плашки «Made in Uzbekistan» (лицензия OFL — card/*.OFL.txt)
       return new FontFace(f[0], 'url(' + DIR + f[1] + ')').load().then(function (x) { document.fonts.add(x); }, function () {});
     }));
-    var pics = ['icon-water.png', 'icon-bevel.png', 'icon-nobevel.png', 'icon-lock.png', 'made-in-russia.png'].map(asset);
+    var pics = ['icon-water.png', 'icon-bevel.png', 'icon-nobevel.png', 'icon-lock.png', 'made-in-russia.png', 'made-in-turkiye.png'].map(asset);
     ready = Promise.all(fonts.concat(pics));
     return ready;
   }
@@ -453,6 +453,20 @@
     g.restore();
   }
 
+  /** «Made in Türkiye» — размеры сняты с карточки владельца (AGT Marco Polo Samoa), надпись — его файл. */
+  function drawTurkiyeBadge(g, lettering) {
+    var x = 728, y = 663, h = 115, fx = 802, fy = 721, r = 46;
+    g.save();
+    roundRect(g, x, y, W - x + 20, h, h / 2, 0, 0, h / 2);
+    g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+    function disc(cx, cy, rad, color) { g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fillStyle = color; g.fill(); }
+    disc(fx, fy, r + 5, '#1a1a1a'); disc(fx, fy, r + 2.5, '#fff'); disc(fx, fy, r, '#E30A17');
+    disc(fx, fy, 26, '#fff'); disc(fx + 9.5, fy, 20.8, '#E30A17');
+    drawStar(g, fx + 25, fy - 4, 8, 3.2, 5, '#fff');
+    g.drawImage(lettering, 853, 679, 213, 213 * lettering.height / lettering.width);   // хвост «y» заходит на рамку, как в образце
+    g.restore();
+  }
+
   function drawCountryBadge(g, country) {
     if (!country || COUNTRY_OFF[country]) return;
     if (country === 'Россия' && images['made-in-russia.png']) {
@@ -462,6 +476,7 @@
     var meta = COUNTRY_META[country];
     if (!meta) return;
     if (meta.kind === 'uz') { drawUzbekistanBadge(g, meta); return; }
+    if (meta.kind === 'tr' && images['made-in-turkiye.png']) { drawTurkiyeBadge(g, images['made-in-turkiye.png']); return; }
 
     var x = 730, y = 690, w = 356, h = 110;
     roundRect(g, x, y, w, h, 55, 0, 0, 55);
