@@ -114,13 +114,23 @@
     corner(x + tl, y + tl, tl, -1, -1, true);
     g.closePath();
   }
-  /** Рамка-«капля»: круг со слегка срезанным правым верхним углом, как в шаблоне. */
+  /** Рамка-«капля»: плавные углы-суперэллипсы, правый верхний острее, как в шаблоне. */
   var LOGO_PAD = 34;   // отступ логотипа от краёв плашки (владелец, 26.12.2026: без лишнего воздуха)
   var ICON_W = 100;    // рамки и PNG-значки — один размер 100×98 (калибровка Antigravity, 18.12.2026)
   function dropFrame(g, cx, cy) {
     var w = ICON_W, h = 98, x = cx - w / 2, y = cy - h / 2;
-    roundRect(g, x, y, w, h, 49, 12, 49, 49);
+    smoothRect(g, x, y, w, h, 49, 20, 49, 49);
     g.lineWidth = 6; g.strokeStyle = NAVY; g.stroke();
+  }
+  /** Рисунок из PNG без его круглой рамки (вырезается по внутреннему краю) в общей рамке значков. */
+  function pngIcon(g, im, cx, cy) {
+    g.save();
+    g.translate(cx, cy); g.scale(1.05, 1.05);
+    roundRect(g, -43, -42, 86, 84, 42, 5, 42, 42);
+    g.clip();
+    g.drawImage(im, -50, -49, 100, 98);
+    g.restore();
+    dropFrame(g, cx, cy);
   }
   /**
    * Доски на карточке — вертикально. Горизонтальное фото (шире, чем выше: у Эггера доски лежат
@@ -319,7 +329,7 @@
     } else if (it.kind === 'water' || it.kind === 'bevel' || it.kind === 'lock') {
       var name = it.kind === 'water' ? 'icon-water.png' : it.kind === 'lock' ? 'icon-lock.png' : d.bevel ? 'icon-bevel.png' : 'icon-nobevel.png';
       var im = images[name];
-      if (im) g.drawImage(im, cx - 50, cy - 49, 100, 98); else dropFrame(g, cx, cy);
+      if (im) pngIcon(g, im, cx, cy); else dropFrame(g, cx, cy);
     } else {
       dropFrame(g, cx, cy);
       if (it.kind === 'th') {
@@ -522,7 +532,7 @@
     drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));
 
     // нижняя панель
-    smoothRect(g, 3, 862, W - 6, H, 130, 130, 0, 0);
+    smoothRect(g, 3, 862, W - 6, H, 175, 175, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 7; g.strokeStyle = GOLD; g.stroke();
 
     fitText(g, d.title, W / 2, 894, 920, 'italic', '900', 42, 22, TITLE);

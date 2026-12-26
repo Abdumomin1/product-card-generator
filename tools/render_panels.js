@@ -9,16 +9,16 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
 
-// Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
+// Factory sources only. Thickness, width, length, material, pieces per pack: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
 // sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
 // on the model's page at www.agtwood.com. No Blue Angel: the register at blauer-engel.de lists only AGT laminate.
 // LB-2050 is 144 mm by the drawing and the model's page; the catalog and the factory presentation say 140 mm.
 // LB-2200: the drawing states that the product was revised and is now supplied under the code LB-2200-Y.
 const BASE = { th: 18, length: 2800, material: 'МДФ', emission: 'E0', tse: true };
 const SPECS = {
-  'LB-3771': { ...BASE, width: 121 },
-  'LB-2050': { ...BASE, width: 144 },
-  'LB-2200': { ...BASE, width: 100 },
+  'LB-3771': { ...BASE, width: 121, pack: 4 },
+  'LB-2050': { ...BASE, width: 144, pack: 4 },
+  'LB-2200': { ...BASE, width: 100, pack: 6 },
 };
 const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 
@@ -87,9 +87,9 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         const d = CardGen.cardData(p, brand, { emission: spec.emission }).data;
         d.profile = profile; d.profileWidth = spec.width;
         d.facts = [
-          spec.width && { top: 'Ширина', bottom: 'панели', value: spec.width + ' мм' },
           { top: 'Длина', bottom: 'панели', value: spec.length + ' мм' },
           { top: 'Материал', bottom: 'основы', value: spec.material },
+          { top: 'В упаковке', bottom: '', value: spec.pack + ' шт' },   // width is on the profile badge
           spec.tse && { top: 'Сертификат', bottom: 'качества', value: 'TSE' },
         ].filter(Boolean);
         const out = document.createElement('canvas');
