@@ -172,3 +172,14 @@ test('Egger Home: water drops come only from the collection row', () => {
   const none = CardGen.cardData(p, {}, { waterNote: 'влагостойкая поверхность', lock: 'CLIC it!' }).data;
   assert.strictEqual(none.waterDrops, null);
 });
+
+test('wall panels: own facts become icons after the standard ones', () => {
+  const p = { factory: 'AGT', art: '239', decor: 'Light Walnut', specs: { th: 18 } };
+  const d = CardGen.cardData(p, {}, { emission: 'E0' }).data;
+  assert.strictEqual(CardGen.iconsFor(d).length, 2);
+  d.facts = [{ top: 'Ширина', bottom: 'панели', value: '121 мм' }];
+  const icons = CardGen.iconsFor(d);
+  assert.strictEqual(icons.length, 3);
+  assert.strictEqual(icons[2].extra.value, '121 мм');
+  assert.deepStrictEqual(icons[2].label, ['Ширина', 'панели']);
+});

@@ -9,11 +9,16 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
 
-// Only what the model's own page on www.agtwood.com states; no source, no icon.
+// Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
+// sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
+// on the model's page at www.agtwood.com. No Blue Angel: the register at blauer-engel.de lists only AGT laminate.
+// LB-2050 has no width: drawing and site say 144 mm, the factory presentation and the catalog say 140 mm.
+// LB-2200: the drawing states that the product was revised and is now supplied under the code LB-2200-Y.
+const BASE = { th: 18, length: 2800, material: 'МДФ', emission: 'E0', tse: true };
 const SPECS = {
-  'LB-3771': { th: 18, emission: 'E0' },
-  'LB-2050': { th: 18, emission: 'E0' },
-  'LB-2200': { th: 18, emission: 'E0' },   // page of LB-2200-Y: same product, renamed (owner, 2026-12-26)
+  'LB-3771': { ...BASE, width: 121 },
+  'LB-2050': { ...BASE },
+  'LB-2200': { ...BASE, width: 100 },
 };
 const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 
@@ -78,6 +83,12 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission }).data;
+        d.facts = [
+          spec.width && { top: 'Ширина', bottom: 'панели', value: spec.width + ' мм' },
+          { top: 'Длина', bottom: 'панели', value: spec.length + ' мм' },
+          { top: 'Материал', bottom: 'основы', value: spec.material },
+          spec.tse && { top: 'Сертификат', bottom: 'качества', value: 'TSE' },
+        ].filter(Boolean);
         const out = document.createElement('canvas');
         CardGen.render(out, c, d);
         return out.toDataURL('image/jpeg', 0.92);

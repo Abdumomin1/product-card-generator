@@ -279,6 +279,8 @@
       list.push({ kind: 'bevel', above: bevelLines });
     }
     if (d.lock) list.push({ kind: 'lock', below: wrapLockLabel(d.lock) });
+    // Свои характеристики товара (стеновые панели: ширина, длина, материал, сертификат): { top, bottom, value, green }
+    (d.facts || []).forEach(function (f) { list.push({ kind: 'extra', extra: f, above: [f.top, f.bottom] }); });
     // подписи чередуются: над значком / под значком — как в шаблоне
     list.forEach(function (it, i) {
       var txt = it.above || it.below;
@@ -311,9 +313,10 @@
         fitText(g, 'КЛАСС', cx, cy + 18, 70, 'normal', '700', 17, 10, NAVY);
       } else if (it.kind === 'ac') {
         fitText(g, d.ac, cx, cy + 1, 84, 'normal', '700', 43, 16, NAVY);
-      } else if (it.kind === 'extra' && d.extra) {
-        var parts = String(d.extra.value).split(/\s+/).filter(Boolean);
-        var color = d.extra.green ? GREEN : NAVY;
+      } else if (it.kind === 'extra' && (it.extra || d.extra)) {
+        var ex = it.extra || d.extra;
+        var parts = String(ex.value).split(/\s+/).filter(Boolean);
+        var color = ex.green ? GREEN : NAVY;
         if (parts.length > 1) {
           fitText(g, parts[0], cx, cy - 13, 74, 'normal', '700', 26, 12, color);
           fitText(g, parts.slice(1).join(' '), cx, cy + 15, 74, 'normal', '700', 26, 12, color);
