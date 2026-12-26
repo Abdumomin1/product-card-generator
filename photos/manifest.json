@@ -474,6 +474,39 @@
    "downloaded": "12.12.2026"
   },
   {
+   "file": "photos/AGT/PRK923 Asana YOGA.jpg",
+   "sha256": "d3bd0f6b220d157b5c1ed973bc85bffb3d9327c786c221dfd2d9a4375fef5414",
+   "factory": "AGT",
+   "art": "PRK923",
+   "decor": "Asana",
+   "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga/asana",
+   "image": "https://www.agt.com.tr/medium/Product/Image/f650e223-cb34-41f3-8526-cbdbf3c47670",
+   "downloaded": "26.12.2026",
+   "coll": "YOGA"
+  },
+  {
+   "file": "photos/AGT/PRK924 Namaste YOGA.jpg",
+   "sha256": "9ef594c4a291525bdd2416c20df6e6a66321b518805b85982b231bab5e018439",
+   "factory": "AGT",
+   "art": "PRK924",
+   "decor": "Namaste",
+   "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga/namaste",
+   "image": "https://www.agt.com.tr/medium/Product/Image/07dd9c2d-6676-47cb-b6da-a198f5e9957a",
+   "downloaded": "26.12.2026",
+   "coll": "YOGA"
+  },
+  {
+   "file": "photos/AGT/PRK925 Noda YOGA.jpg",
+   "sha256": "81fc74019336e1e77be953e9fc63552a2a71cfd1fcbfa90c1bddb5156898d36a",
+   "factory": "AGT",
+   "art": "PRK925",
+   "decor": "Noda",
+   "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga/noda",
+   "image": "https://www.agt.com.tr/medium/Product/Image/8df42096-7973-42dd-8f27-d84c8fe3aca4",
+   "downloaded": "26.12.2026",
+   "coll": "YOGA"
+  },
+  {
    "file": "photos/AGT/PRK927 Mantra.jpg",
    "sha256": "16134668b5e915f25591f84d0b89ce71937e5a182be630d28f67001e20cdede5",
    "factory": "AGT",
