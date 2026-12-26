@@ -1,7 +1,7 @@
 /**
  * Draft cards for AGT wall panels: node tools/render_panels.js
- * Reads incoming/agt-panels/list.json, renders only items with "confirmed": true and exactly one
- * nomenclature, writes incoming/agt-panels/cards/*.jpg. Uses the shared template card/cardgen.js.
+ * Reads incoming/agt-panels/list.json, renders only items with "confirmed": true (several
+ * nomenclatures = one product under old and new names, one card), writes incoming/agt-panels/cards/*.jpg. Uses the shared template card/cardgen.js.
  * Photos come from the owner, so the cards go to dealers only after the owner has checked them.
  * Needs Playwright with Chromium.
  */
@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
 const SPECS = {
   'LB-3771': { th: 18, emission: 'E0' },
   'LB-2050': { th: 18, emission: 'E0' },
-  'LB-2200-Y': { th: 18, emission: 'E0' },
+  'LB-2200': { th: 18, emission: 'E0' },   // page of LB-2200-Y: same product, renamed (owner, 2026-12-26)
 };
 const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 
@@ -33,7 +33,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
     const page = await browser.newPage();
     await page.goto('http://127.0.0.1:' + srv.address().port + '/');
     for (const it of list) {
-      if (!it.confirmed || it.nomenclature.length !== 1) { console.log('skip:', it.files[0], '-', it.note); continue; }
+      if (!it.confirmed || !it.nomenclature.length) { console.log('skip:', it.files[0], '-', it.note); continue; }
       const spec = SPECS[it.model];
       if (!spec) throw new Error('no sourced specs for ' + it.model);
       const url = await page.evaluate(async ({ it, spec, src }) => {
@@ -43,8 +43,21 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         const im = new Image(); im.src = src; await im.decode();
         const t = document.createElement('canvas'); t.width = im.width; t.height = im.height;
         const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(im, 0, 0);
+        const id = tg.getImageData(0, 0, t.width, t.height), px = id.data;
+        if (it.whiteBackground) {                   // JPEG without transparency: clear white connected to the border
+          const W = t.width, H = t.height, seen = new Uint8Array(W * H), st = [];
+          const push = (x, y) => {
+            const n = y * W + x;
+            if (x < 0 || y < 0 || x >= W || y >= H || seen[n]) return;
+            if (Math.min(px[n * 4], px[n * 4 + 1], px[n * 4 + 2]) < 200) return;
+            seen[n] = 1; px[n * 4 + 3] = 0; st.push(n);
+          };
+          for (let x = 0; x < W; x++) { push(x, 0); push(x, H - 1); }
+          for (let y = 0; y < H; y++) { push(0, y); push(W - 1, y); }
+          while (st.length) { const n = st.pop(), x = n % W, y = (n - x) / W; push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1); }
+          tg.putImageData(id, 0, 0);
+        }
         // bounding box of the panel (opaque pixels)
-        const px = tg.getImageData(0, 0, t.width, t.height).data;
         let x0 = t.width, y0 = t.height, x1 = 0, y1 = 0, opaque = 0;
         for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) if (px[(y * t.width + x) * 4 + 3] > 128) {
           opaque++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;

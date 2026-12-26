@@ -124,7 +124,7 @@
    "model": "LB-2200",
    "art": "248",
    "decor": "Teak",
-   "confirmed": false,
+   "confirmed": true,
    "nomenclature": [
     "1.Group LB 2200 248 2,8*0,1 Matt Teak",
     "1.Group LB 2200-Y 248 2,8*0,1 Matt Teak"
@@ -133,13 +133,14 @@
     "12_LB-2200_248_Teak.jpg",
     "13_LB-2200_248_Teak.webp"
    ],
-   "note": "декор ясен; LB-2200 или LB-2200-Y?"
+   "note": "LB-2200 и LB-2200-Y — один товар (владелец, 26.12.2026): карточка общая для обеих строк",
+   "whiteBackground": true
   },
   {
    "model": "LB-2200",
    "art": "397",
    "decor": "Natural Touch Oak",
-   "confirmed": false,
+   "confirmed": true,
    "nomenclature": [
     "2.Group LB 2200 397 2,8*0,1 Matt Natural touch oak",
     "2.Group LB 2200-Y 397 2,8*0,1 Matt Natural touch oak"
@@ -148,7 +149,7 @@
     "14_LB-2200_397_Natural-Touch-Oak.webp",
     "16_LB-2200_397_Natural-Touch-Oak.webp"
    ],
-   "note": "декор похож на 397; LB-2200 или LB-2200-Y?"
+   "note": "LB-2200 и LB-2200-Y — один товар (владелец, 26.12.2026): карточка общая для обеих строк; декор 397 определён по виду, проверить"
   },
   {
    "model": "LB-2200",
