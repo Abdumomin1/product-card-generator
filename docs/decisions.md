@@ -50,3 +50,4 @@
 | 26.12.2026 | Плашка «Made in Türkiye» — рукописная, по карточке владельца (AGT Marco Polo Samoa) |
 | 26.12.2026 | «Made in Türkiye» — и на карточках стеновых панелей AGT |
 | 26.12.2026 | AGT Effect, Effect Premium, Effect Elegance, Natura Line, Yoga, Concept Neo: значок «Водостойкий» без часов |
+| 26.12.2026 | AGT Pruva PRK223: фото — из каталога завода 10.2022, стр. 223 (исключение из правила «только с сайта»: на сайте только Pruva XL с другим рисунком) |

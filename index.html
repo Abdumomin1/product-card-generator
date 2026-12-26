@@ -1004,7 +1004,7 @@
     $('resBox').hidden = !ITEMS.length;
     var n = 0;
     $('res').innerHTML = ITEMS.map(function (it, i) {
-      var src = it.reg ? ' · <a href="' + esc(it.reg.page) + '" target="_blank" rel="noopener">страница завода</a>, скачано ' + esc(it.reg.downloaded) : '';
+      var src = it.reg ? ' · ' + (it.reg.page ? '<a href="' + esc(it.reg.page) + '" target="_blank" rel="noopener">страница завода</a>, скачано ' + esc(it.reg.downloaded) : esc(it.reg.source)) : '';
       var head = '<div class="file"><b>' + esc(it.file) + '</b>' + src + (it.note ? ' — <span class="note">' + esc(it.note) + '</span>' : '') +
         (it.warn ? '<br><span class="tag bad">' + esc(it.warn) + '</span>' : '') + '</div>';
       if (!it.reg) return head + '<p class="tag bad">Фото не с сайта завода (нет в реестре)</p>';

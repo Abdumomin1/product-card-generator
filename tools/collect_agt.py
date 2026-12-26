@@ -27,6 +27,7 @@ import add_photo  # noqa: E402
 
 FACTORY = "AGT"
 BASE = "https://www.agt.com.tr"
+FROM_CATALOG = {"PRK223"}   # Pruva 188 mm «Alesta»; the site only has Pruva XLarge «Ales», another print (owner, 2026-12-26)
 COLL = re.compile(r"<loc>https://www\.agt\.com\.tr(/urunler/agt-parke/koleksiyonlar/[^/<]+)(?:/[^/<]+)?</loc>")
 DECOR_LINK = re.compile(r"href=(/urunler/agt-parke/koleksiyonlar/[a-z0-9-]+/[a-z0-9-]+)[ >]")
 H1 = re.compile(r'<h1[^>]*>\s*<span[^>]*>(.*?)</span>\s*(.*?)\s*<span[^>]*>\s*(PRK\s?\d{3,4})\s*</span>', re.S)
@@ -74,6 +75,9 @@ def main(argv=None):
                                og.group(1) if og else None))
     done, skipped = 0, []
     for art, found in sorted(pages.items()):
+        if art in FROM_CATALOG:
+            skipped.append(f"{art}: фото из каталога завода, на сайте — другая версия")
+            continue
         if len({c for _, _, c, _ in found}) > 1:
             shas = {hashlib.sha256(add_photo.get(img)).hexdigest() if img else None for _, _, _, img in found}
             if len(shas) > 1 or None in shas:

@@ -52,14 +52,16 @@
    "coll": "Natura Line"
   },
   {
-   "file": "photos/AGT/PRK223 Ales.jpg",
-   "sha256": "e3c21375418f70a8a097b0324ec58b67b22084dcccdeb223966e379cfaf57257",
+   "file": "photos/AGT/PRK223 Alesta PRUVA.jpg",
+   "sha256": "8bd97ed798fa73db7242e3e5255d54112fbb42f579237c7d159e26c629daba86",
    "factory": "AGT",
    "art": "PRK223",
-   "decor": "Ales",
-   "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/pruva-xl/ales",
-   "image": "https://www.agt.com.tr/medium/Product/Image/0cfd342f-ff34-44d3-9dd1-22d64b209f64",
-   "downloaded": "12.12.2026"
+   "decor": "Alesta",
+   "page": "",
+   "source": "каталог завода «Parke Koleksiyonları» 10.2022, стр. 223 (решение владельца 26.12.2026)",
+   "image": "",
+   "downloaded": "26.12.2026",
+   "coll": "PRUVA"
   },
   {
    "file": "photos/AGT/PRK502 Nil.jpg",
