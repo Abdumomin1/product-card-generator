@@ -55,3 +55,4 @@
 | 26.12.2026 | AGT Pruva Likya, Cenova, Parima, Patalya: фото из каталогов завода, как у Alesta |
 | 26.12.2026 | У товара с фаской швы между досками должны быть видны (AGT Effect, Effect Premium, Effect Elegance, Natura Line, Yoga, Concept Neo) |
 | 26.12.2026 | AGT: Tibet PRK902 (Effect Premium) и Atlas PRK913 (Effect) берут фото из соседней коллекции Effect — тот же артикул и декор. Только эти два |
+| 26.12.2026 | AGT Yoga Asana, Namaste, Noda, Nidra: пол из интерьеров завода вместо «Декора» (исключение, только эти четыре) |
