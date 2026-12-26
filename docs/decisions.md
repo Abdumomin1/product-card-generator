@@ -49,3 +49,4 @@
 | 26.12.2026 | AGT, ламинат: «Made in Türkiye» на карточках всех 10 коллекций |
 | 26.12.2026 | Плашка «Made in Türkiye» — рукописная, по карточке владельца (AGT Marco Polo Samoa) |
 | 26.12.2026 | «Made in Türkiye» — и на карточках стеновых панелей AGT |
+| 26.12.2026 | AGT Effect, Effect Premium, Effect Elegance, Natura Line, Yoga, Concept Neo: значок «Водостойкий» без часов |

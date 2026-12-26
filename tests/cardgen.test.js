@@ -203,6 +203,10 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
     assert.strictEqual(row(c).country, 'Турция', c);   // owner's decision, 2026-12-26
     assert.ok(row(c).ac && row(c).lock && row(c).warrantyYears && row(c).source, c);
   });
+  // the factory does not say what is protected for 24 h, so the owner chose a badge without hours
+  ['Effect', 'Effect Premium', 'Effect Elegance', 'Natura Line', 'YOGA', 'Concept Neo'].forEach((c) => {
+    assert.deepStrictEqual(CardGen.cardData({ factory: 'AGT', coll: c, decor: 'x', specs: {} }, {}, Object.assign({}, row(c), { thickClass: '' })).data.water, ['Водостойкий'], c);
+  });
   const p = { factory: 'AGT', coll: 'Spark', decor: 'x', specs: { th: 12, cl: 32, ch: false } };
   assert.strictEqual(CardGen.cardData(p, {}, row('Spark')).data.bevel, false);
   assert.strictEqual(row('Spark').country, 'Турция');
