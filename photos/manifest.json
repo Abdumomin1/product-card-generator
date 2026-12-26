@@ -514,7 +514,7 @@
   },
   {
    "file": "photos/AGT/PRK913 Atlas Effect Elegance.jpg",
-   "sha256": "0a9548bfea6e23b953dca085af50ae2dc6b009509cdd4a79bdbd9abaa9ae2fe6",
+   "sha256": "a962821f981cee80db71037852f1e32dc0f015e6b25c65f3406ed44d0c290236",
    "factory": "AGT",
    "art": "PRK913",
    "decor": "Atlas",
@@ -523,11 +523,11 @@
    "downloaded": "12.12.2026",
    "coll": "Effect Elegance",
    "printMm": 935,
-   "enlargedFrom": 682
+   "note": "Рисунок — с сайта завода (682 px), цвет — по живым образцам 12 мм (решение владельца 26.12.2026)"
   },
   {
    "file": "photos/AGT/PRK913 Atlas Effect Premium.jpg",
-   "sha256": "0a9548bfea6e23b953dca085af50ae2dc6b009509cdd4a79bdbd9abaa9ae2fe6",
+   "sha256": "a962821f981cee80db71037852f1e32dc0f015e6b25c65f3406ed44d0c290236",
    "factory": "AGT",
    "art": "PRK913",
    "decor": "Atlas",
@@ -536,11 +536,11 @@
    "downloaded": "12.12.2026",
    "coll": "Effect Premium",
    "printMm": 935,
-   "enlargedFrom": 682
+   "note": "Рисунок — с сайта завода (682 px), цвет — по живым образцам 12 мм (решение владельца 26.12.2026)"
   },
   {
    "file": "photos/AGT/PRK913 Atlas Effect.jpg",
-   "sha256": "0a9548bfea6e23b953dca085af50ae2dc6b009509cdd4a79bdbd9abaa9ae2fe6",
+   "sha256": "a962821f981cee80db71037852f1e32dc0f015e6b25c65f3406ed44d0c290236",
    "factory": "AGT",
    "art": "PRK913",
    "decor": "Atlas",
@@ -549,8 +549,7 @@
    "downloaded": "12.12.2026",
    "coll": "Effect",
    "printMm": 935,
-   "enlargedFrom": 682,
-   "note": "Фото из коллекции Effect Premium: тот же артикул и декор (решение владельца 26.12.2026)"
+   "note": "Фото из коллекции Effect Premium: тот же артикул и декор (решение владельца 26.12.2026). Рисунок — с сайта завода (682 px), цвет — по живым образцам 12 мм (решение владельца 26.12.2026)"
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect Elegance.jpg",
