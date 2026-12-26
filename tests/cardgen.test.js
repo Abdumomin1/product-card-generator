@@ -209,13 +209,19 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
   assert.strictEqual(board('Effect', false), 0); assert.strictEqual(board('PRUVA', false), 0);
   assert.strictEqual(board('MARCO POLO', true), 191); assert.strictEqual(board('MOOD', true), 325);
   assert.strictEqual(board('MOOD', false), 0); assert.strictEqual(board('MOOD', undefined), 0);
-  // boards already visible on the photo: the seam goes exactly where they meet
-  const seen = CardGen.boardColumns(191, 890, 143);
-  assert.ok(seen.some((b) => b.x === Math.round(1080 * 143 / 890)) && seen[0].x <= 0 && seen[seen.length - 1].end >= 1080);
-  const cols = CardGen.boardColumns(191, 1200);
-  assert.strictEqual(cols.length, 7);
-  assert.ok(cols.every((b, i) => !i || (b.x === cols[i - 1].end && b.joint !== cols[i - 1].joint)));
-  assert.ok(cols[0].x <= 0 && cols[6].end >= 1080);
+  // floor seen from above: boards of the real size cover the whole 1.9 m, joints of neighbours do not meet
+  [[191, 1200], [189, 697], [154.5, 935], [325, 895], [191, 890, 143]].forEach(([w, print, seam]) => {
+    const all = CardGen.floorBoards(w, print, seam), cols = all.reduce((m, b) => { (m[b.col] = m[b.col] || []).push(b); return m; }, []);
+    assert.ok(cols[0][0].x <= 0 && cols[cols.length - 1][0].x + w >= 1900);
+    cols.forEach((c, i) => {
+      assert.ok(c[0].y <= 0 && c[c.length - 1].y + 1200 >= 1900);
+      c.forEach((b, j) => { if (j) assert.ok(Math.abs(b.y - c[j - 1].y - 1200) < 1e-6); });
+      if (i) assert.ok(Math.abs(c[0].x - cols[i - 1][0].x - w) < 1e-6 && Math.abs(c[0].y - cols[i - 1][0].y) > 100);
+    });
+    all.forEach((b) => assert.ok(b.srcX >= 0 && b.srcX + w <= print + 1e-6 && b.srcY >= 0 && b.srcY < print));
+    // boards already visible on the photo are cut exactly where they meet
+    if (seam) all.forEach((b) => assert.ok(Math.abs(((b.srcX - seam) % w + w) % w) < 1e-6));
+  });
   // the factory does not say what is protected for 24 h, so the owner chose a badge without hours
   ['Effect', 'Effect Premium', 'Effect Elegance', 'Natura Line', 'YOGA', 'Concept Neo'].forEach((c) => {
     assert.deepStrictEqual(CardGen.cardData({ factory: 'AGT', coll: c, decor: 'x', specs: {} }, {}, Object.assign({}, row(c), { thickClass: '' })).data.water, ['Водостойкий'], c);

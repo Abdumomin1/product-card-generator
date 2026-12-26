@@ -175,45 +175,66 @@
   }
 
   /**
-   * Пол со швами. Фото завода «Декор» — сплошной рисунок без стыков (photo.printMm — сколько мм пола на нём),
-   * и товар с фаской выглядит как без неё. Режем рисунок на доски настоящей ширины, каждую сдвигаем вдоль
-   * (стыки вразбежку) и рисуем канавку фаски. Рисунок и цвет самих досок не меняются.
+   * Пол сверху. Фото завода «Декор» — сплошной рисунок без стыков (photo.printMm — сколько мм пола на нём),
+   * и товар с фаской выглядит как без неё. Собираем из него пол, как при взгляде сверху: VIEW_MM пола на карточке,
+   * доски настоящей ширины и длины, каждая — из своего места рисунка, между ними канавка фаски. Цвет и рисунок не меняются.
    */
+  var VIEW_MM = 1900, BOARD_LEN = 1200, FADE_MM = 90;
   var GROOVE_DARK = 0.5;   // насколько фаска темнее доски
   var STAGGER = [0.36, 0.71, 0.17, 0.54, 0.86, 0.28, 0.63, 0.45];
-  // seamMm — если доски уже видны на фото: расстояние от левого края до любой границы, шов ложится точно на неё
-  function boardColumns(boardMm, printMm, seamMm) {
-    var w = W * boardMm / printMm, n = Math.ceil(W / w), x0 = (W - n * w) / 2, out = [];
-    if (seamMm) { x0 = W * seamMm / printMm; x0 -= Math.ceil(x0 / w) * w; n = Math.ceil((W - x0) / w); }
-    for (var i = 0; i < n; i++) out.push({ x: Math.round(x0 + i * w), end: Math.round(x0 + (i + 1) * w), joint: Math.round(H * STAGGER[i % STAGGER.length]) });
+  /** Доски на карточке, мм: x, y — левый верхний угол; srcX, srcY — откуда рисунок; flip — доска развёрнута на 180°.
+   *  seamMm — если доски уже видны на фото: расстояние от левого края до любой границы, доску берём ровно от границы до границы. */
+  function floorBoards(boardMm, printMm, seamMm) {
+    var n = Math.ceil(VIEW_MM / boardMm), x0 = (VIEW_MM - n * boardMm) / 2, free = Math.max(0, printMm - boardMm), out = [], k = 0;
+    var first = seamMm ? seamMm % boardMm : 0, whole = Math.max(1, Math.floor((printMm - first) / boardMm + 0.02));
+    for (var i = 0; i < n; i++) {
+      for (var y = (STAGGER[i % STAGGER.length] - 1) * BOARD_LEN; y < VIEW_MM; y += BOARD_LEN, k++) {
+        out.push({
+          col: i, x: x0 + i * boardMm, y: y, flip: k % 2 === 1,
+          srcX: seamMm ? Math.min(free, first + (k * 2 + i) % whole * boardMm) : free * ((k * 0.618034) % 1),
+          srcY: (printMm - FADE_MM) * ((k * 0.381966 + 0.1) % 1),
+        });
+      }
+    }
     return out;
   }
   function drawBoards(g, photo, boardMm) {
-    var c = document.createElement('canvas'); c.width = W; c.height = H;
-    var s = c.getContext('2d'); s.imageSmoothingQuality = 'high';
-    drawCover(s, photo, 0, 0, W, H);
-    var cols = boardColumns(boardMm, photo.printMm, photo.seamMm);
-    cols.forEach(function (b) {
-      var x = Math.max(0, b.x), w = Math.min(W, b.end) - x;
-      g.drawImage(c, x, 0, w, H - b.joint, x, b.joint, w, H - b.joint);
-      g.drawImage(c, x, H - b.joint, w, b.joint, x, 0, w, b.joint);
+    var P = photo.printMm, k = W / VIEW_MM, size = Math.round(P * k), step = Math.round((P - FADE_MM) * k), len = BOARD_LEN * k;
+    var canvas = function (w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').imageSmoothingQuality = 'high'; return c; };
+    var one = canvas(size, size), s = one.getContext('2d');
+    drawCover(s, photo, 0, 0, size, size);
+    // Рисунок на фото короче доски: продолжаем его вдоль волокон, верх следующей копии плавно проступает поверх предыдущей.
+    var soft = canvas(size, size), f = soft.getContext('2d'), fade = f.createLinearGradient(0, 0, 0, size - step);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, '#000');
+    f.drawImage(one, 0, 0); f.globalCompositeOperation = 'destination-in'; f.fillStyle = fade; f.fillRect(0, 0, size, size);
+    var long = canvas(size, Math.ceil(step + len) + size), l = long.getContext('2d');
+    l.drawImage(one, 0, 0);
+    // Где доски уже видны на фото (Marco Polo), верх темнее низа: там продолжаем зеркально, иначе на доске видно пятно.
+    if (photo.seamMm) for (var m = 1; m * size < long.height; m++) {
+      l.save(); l.translate(0, (m + m % 2) * size); l.scale(1, m % 2 ? -1 : 1); l.drawImage(one, 0, 0); l.restore();
+    } else for (var y = step; y < long.height; y += step) l.drawImage(soft, 0, y);
+
+    var boards = floorBoards(boardMm, P, photo.seamMm);
+    boards.forEach(function (b) {
+      var x = Math.round(b.x * k), w = Math.round((b.x + boardMm) * k) - x, top = Math.round(b.y * k), h = Math.round((b.y + BOARD_LEN) * k) - top;
+      var sx = Math.min(size - w, Math.round(b.srcX * k)), sy = Math.round(b.srcY * k);
+      g.save(); g.translate(x + w / 2, top + h / 2); if (b.flip) g.rotate(Math.PI);
+      g.drawImage(long, Math.max(0, sx), sy, w, h, -w / 2, -h / 2, w, h);
+      g.restore();
     });
     // Фаска — средний цвет самого декора, затемнённый вдвое (замер по съёмкам настоящих досок, docs/card-design.md).
     // Цвет берём ужатием фото до точки, без чтения пикселей: у картинки с диска оно запрещено браузером.
-    var tone = [32, 1].reduce(function (src, n) {
-      var t = document.createElement('canvas'); t.width = t.height = n;
-      var q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(src, 0, 0, n, n);
-      return t;
-    }, c);
+    var tone = [32, 1].reduce(function (src, n) { var t = canvas(n, n); t.getContext('2d').drawImage(src, 0, 0, n, n); return t; }, one);
     var q = tone.getContext('2d'); q.fillStyle = 'rgba(0,0,0,' + GROOVE_DARK + ')'; q.fillRect(0, 0, 1, 1);
     var groove = function (x, y, w, h) {
       var v = h > w;
-      g.globalAlpha = 0.35; g.drawImage(tone, v ? x - 1 : x, v ? y : y - 1, v ? 5 : w, v ? h : 5);
-      g.globalAlpha = 1; g.drawImage(tone, x, y, v ? 3 : w, v ? h : 3);
+      g.globalAlpha = 0.35; g.drawImage(tone, v ? x - 1 : x, v ? y : y - 1, v ? 4 : w, v ? h : 4);
+      g.globalAlpha = 1; g.drawImage(tone, x, y, w, h);
     };
-    cols.forEach(function (b, i) {
-      groove(b.x, b.joint - 1, b.end - b.x, 3);
-      if (i) groove(b.x - 1, 0, 3, H);
+    boards.forEach(function (b) {
+      var x = Math.round(b.x * k), w = Math.round((b.x + boardMm) * k) - x;
+      groove(x, Math.round(b.y * k) - 1, w, 2);
+      if (b.col) groove(x - 1, Math.round(b.y * k), 2, Math.round(len));
     });
   }
 
@@ -706,7 +727,7 @@
   var api = {
     W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META, COUNTRY_OFF: COUNTRY_OFF,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, logosOf: logosOf, iconsFor: iconsFor,
-    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, boardColumns: boardColumns,
+    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, floorBoards: floorBoards,
   };
   root.CardGen = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
