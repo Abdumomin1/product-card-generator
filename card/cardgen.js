@@ -159,6 +159,7 @@
    * и товар с фаской выглядит как без неё. Режем рисунок на доски настоящей ширины, каждую сдвигаем вдоль
    * (стыки вразбежку) и рисуем канавку фаски. Рисунок и цвет самих досок не меняются.
    */
+  var GROOVE_DARK = 0.5;   // насколько фаска темнее доски
   var STAGGER = [0.36, 0.71, 0.17, 0.54, 0.86, 0.28, 0.63, 0.45];
   function boardColumns(boardMm, printMm) {
     var w = W * boardMm / printMm, n = Math.ceil(W / w), x0 = (W - n * w) / 2, out = [];
@@ -175,11 +176,18 @@
       g.drawImage(c, x, 0, w, H - b.joint, x, b.joint, w, H - b.joint);
       g.drawImage(c, x, H - b.joint, w, b.joint, x, 0, w, b.joint);
     });
+    // Фаска — средний цвет самого декора, затемнённый вдвое (замер по съёмкам настоящих досок, docs/card-design.md).
+    // Цвет берём ужатием фото до точки, без чтения пикселей: у картинки с диска оно запрещено браузером.
+    var tone = [32, 1].reduce(function (src, n) {
+      var t = document.createElement('canvas'); t.width = t.height = n;
+      var q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(src, 0, 0, n, n);
+      return t;
+    }, c);
+    var q = tone.getContext('2d'); q.fillStyle = 'rgba(0,0,0,' + GROOVE_DARK + ')'; q.fillRect(0, 0, 1, 1);
     var groove = function (x, y, w, h) {
       var v = h > w;
-      g.fillStyle = 'rgba(0,0,0,.17)'; g.fillRect(v ? x - 1 : x, v ? y : y - 1, v ? 5 : w, v ? h : 5);
-      g.fillStyle = 'rgba(0,0,0,.42)'; g.fillRect(x, y, v ? 3 : w, v ? h : 3);
-      g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(v ? x + 4 : x, v ? y : y + 4, v ? 1.5 : w, v ? h : 1.5);
+      g.globalAlpha = 0.35; g.drawImage(tone, v ? x - 1 : x, v ? y : y - 1, v ? 5 : w, v ? h : 5);
+      g.globalAlpha = 1; g.drawImage(tone, x, y, v ? 3 : w, v ? h : 3);
     };
     cols.forEach(function (b, i) {
       groove(b.x, b.joint - 1, b.end - b.x, 3);
