@@ -30,3 +30,4 @@
 - **Blue Angel на панелях не рисуем:** в реестре [blauer-engel.de](https://www.blauer-engel.de/en/brand/agt-agac-sanayi) (26.12.2026) у AGT только ламинат:
   Natura, Effect, Concept, Bella, Pruva, Armonia, Defne Koz, Bloom, Glow, Pulse, Stream, Mood, Yoga, Marco Polo, Corvina.
   В презентации AGT знак стоит на общей странице сертификатов, без списка товаров.
+- Страна на карточке — Турция: решение владельца 26.12.2026. Вырезанная панель стоит левее центра (485), чтобы не касаться плашки.
