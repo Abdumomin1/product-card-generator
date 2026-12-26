@@ -12,7 +12,7 @@ const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
 // Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
 // sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
 // on the model's page at www.agtwood.com. No Blue Angel: the register at blauer-engel.de lists only AGT laminate.
-// LB-2050 is 144 mm by the drawing and the model's page; the catalog and the factory presentation say 140 mm.
+// LB-2050 is 144 mm by the drawing and the model's page; the 1C names and the factory presentation say 140 mm.
 // LB-2200: the drawing states that the product was revised and is now supplied under the code LB-2200-Y.
 const BASE = { th: 18, length: 2800, material: 'МДФ', emission: 'E0', tse: true, country: 'Турция' };   // country: the owner's decision, 2026-12-26
 const SPECS = {
