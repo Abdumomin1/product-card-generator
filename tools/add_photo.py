@@ -13,7 +13,10 @@ Checks, any failure = nothing is saved:
   1. page and image are on the factory's official site (data/sites.json);
   2. the page names this article (or --expect text, for factories whose pages have no article);
   3. the image is on that page (its file name appears in the page's HTML).
-Needs Pillow (pip install pillow): the photo is saved as JPEG, longest side 1600 px.
+Needs Pillow (pip install pillow): the photo is saved as JPEG, longest side 1600 px. A photo smaller than the card
+(1080 px) is enlarged and sharpened here, otherwise the browser stretches it into a blur; `enlargedFrom` keeps its size.
+
+    python tools/add_photo.py --enlarge AGT      # redo the small photos already in the registry
 """
 import argparse
 import datetime
@@ -32,6 +35,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITES = ROOT / "data" / "sites.json"
 MANIFEST = ROOT / "photos" / "manifest.json"
 MAX_SIDE = 1600
+CARD = 1080
+QUALITY = 92
 LOOK = str.maketrans("АВСЕНКМОРТХУ", "ABCEHKMOPTXY")   # Cyrillic look-alikes in articles: «К405» = «K405»
 UA = {"User-Agent": "Mozilla/5.0 (photo registry)"}
 
@@ -80,6 +85,63 @@ def slug(text):
     return re.sub(r"[\\/:*?\"<>|]+", " ", text).strip()
 
 
+def enlarge(im):
+    """Fit a small photo to the card and sharpen it. Only lightness changes, equally in R, G and B: the decor
+    keeps its colour, and nothing is redrawn (neural upscalers invent wood grain, so they are not used)."""
+    from PIL import Image, ImageChops, ImageFilter
+    k = CARD / min(im.size)
+    if k <= 1:
+        return im
+    big = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    light = big.convert("L")
+    sharp = light.filter(ImageFilter.UnsharpMask(radius=1.4, percent=100, threshold=2))
+    up, down = ImageChops.subtract(sharp, light), ImageChops.subtract(light, sharp)
+    return ImageChops.subtract(ImageChops.add(big, Image.merge("RGB", [up] * 3)), Image.merge("RGB", [down] * 3))
+
+
+def same_picture(a, b):
+    """Is the file on the factory's site still the picture we registered?"""
+    from PIL import Image, ImageChops, ImageStat
+    a, b = (x.convert("RGB").resize((64, 64), Image.BOX) for x in (a, b))
+    return max(ImageStat.Stat(ImageChops.difference(a, b)).mean) < 3
+
+
+def enlarge_registered(factory, fetch=get):
+    """Redo the registered photos of a factory that are smaller than the card, from the factory's own files."""
+    from PIL import Image
+    sites = json.loads(SITES.read_text(encoding="utf-8"))["sites"]
+    reg, done, skipped = json.loads(MANIFEST.read_text(encoding="utf-8")), [], []
+    for e in reg["photos"]:
+        path = ROOT / e["file"]
+        if e["factory"] != factory or not e.get("image", "").startswith("http") or e.get("enlargedFrom"):
+            continue
+        with Image.open(path) as f:
+            old = f.convert("RGB")
+        host = urllib.parse.urlparse(e["image"]).hostname
+        if min(old.size) >= CARD or host not in sites.get(factory, []) or re.search(r"\.pdf", e["image"], re.I):
+            continue
+        try:
+            src = Image.open(io.BytesIO(fetch(e["image"]))).convert("RGB")
+        except OSError as err:
+            skipped.append(f"{e['file']}: {err}")
+            continue
+        if not same_picture(old, src):
+            skipped.append(f"{e['file']}: на сайте завода уже другая картинка")
+            continue
+        data = jpeg(enlarge(src))
+        path.write_bytes(data)
+        e["sha256"], e["enlargedFrom"] = hashlib.sha256(data).hexdigest(), min(src.size)
+        done.append(e["file"])
+    MANIFEST.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return done, skipped
+
+
+def jpeg(im):
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=QUALITY, optimize=True)
+    return buf.getvalue()
+
+
 def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, coll=""):
     sites = json.loads(SITES.read_text(encoding="utf-8"))["sites"]
     check_hosts(factory, page, image, sites)          # before any request: never download from elsewhere
@@ -95,10 +157,11 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
     except OSError as err:
         raise Refused(f"фото не скачалось: {err}")
     im = Image.open(io.BytesIO(raw)).convert("RGB")
+    small = min(im.size)                  # of the factory's own file
+    if small < CARD:
+        im = enlarge(im)
     im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=90, optimize=True)
-    data = buf.getvalue()
+    data = jpeg(im)
 
     rel = Path("photos") / slug(factory) / (" ".join(x for x in (slug(art), slug(decor), slug(coll)) if x) + ".jpg")
     (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +171,8 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
         "factory": factory, "art": art, "decor": decor, "page": page, "image": image,
         "downloaded": (today or datetime.date.today()).strftime("%d.%m.%Y"),
     }
+    if small < CARD:
+        entry["enlargedFrom"] = small
     if coll:   # photo from one collection's page: the generator gives it only to that collection
         entry["coll"] = coll
     reg = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"photos": []}
@@ -122,6 +187,13 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["--enlarge"] and len(argv) == 2:
+        done, skipped = enlarge_registered(argv[1])
+        print(f"Увеличено фото: {len(done)}")
+        for line in skipped:
+            print(f"Пропущено: {line}", file=sys.stderr)
+        return 1 if skipped else 0
     ap = argparse.ArgumentParser(description="Фото декора с официального сайта завода → реестр")
     ap.add_argument("--factory", required=True, help="завод как в таблице «Каталог»")
     ap.add_argument("--art", default="", help="артикул как на сайте завода (у Joss Beaumont артикулов нет)")

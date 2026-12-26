@@ -63,3 +63,21 @@ def test_collection_is_recorded_when_photo_fits_one_collection(repo):
     assert e["coll"] == "Large" and e["file"].endswith("Large.jpg")
     e2 = add_photo.add("Эггер Гагарин", "EPL265", "Дуб Уэно Айвори", PAGE, IMAGE, fetch=fake)
     assert "coll" not in e2
+
+
+def test_small_photo_is_enlarged_without_changing_its_colour():
+    from PIL import Image, ImageStat
+    im = Image.merge("RGB", [Image.radial_gradient("L").resize((682, 682)).point(lambda v, k=k: int(v * k)) for k in (.9, .8, .6)])
+    big = add_photo.enlarge(im)
+    assert big.size == (1080, 1080)
+    assert all(abs(a - b) < 0.6 for a, b in zip(ImageStat.Stat(im).mean, ImageStat.Stat(big).mean))
+    assert add_photo.enlarge(Image.new("RGB", (1600, 1328))).size == (1600, 1328)
+    assert add_photo.same_picture(im, big) and not add_photo.same_picture(im, Image.new("RGB", (682, 682), "tan"))
+
+
+def test_small_photo_keeps_a_note_in_the_registry(repo):
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (682, 682), "tan").save(buf, "JPEG")
+    e = add_photo.add("Эггер Гагарин", "EPL265", "x", PAGE, IMAGE, fetch=lambda u: HTML if u == PAGE else buf.getvalue())
+    assert e["enlargedFrom"] == 682 and Image.open(repo / e["file"]).size == (1080, 1080)
