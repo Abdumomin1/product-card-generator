@@ -240,7 +240,7 @@
   function resolveExtra(coll, brand) {
     var pref = coll && coll.extraPreference;
     var candidates = {
-      emission: coll && coll.emission ? { top: 'Класс', bottom: 'экобезопасности', value: String(coll.emission), green: true } : null,
+      emission: coll && coll.emission ? { top: 'Экокласс', bottom: '', value: String(coll.emission), green: true } : null,
       fireClass: coll && coll.fireClass ? { top: 'Пожарная', bottom: 'безопасность', value: String(coll.fireClass), green: false } : null,
       tech: coll && coll.techBadge ? { top: 'Технология', bottom: String(coll.techBadge), value: String(coll.techBadge), green: false } : null,
       warranty: coll && coll.warrantyYears ? { top: 'Гарантия', bottom: 'завода', value: String(coll.warrantyYears) + ' лет', green: false } : null,
