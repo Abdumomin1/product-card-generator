@@ -20,7 +20,7 @@ window.BRANDS = {
     // Файл прислал владелец 12.12.2026, совпадает с логотипом в шапке egger-russia.ru (сверено по снимку сайта).
     logo: 'logo-egger-official.png', logoSource: 'https://www.egger-russia.ru/', name: 'ЭГГЕР', title: '{art} {decor}',
     // E1 был взят с готовых карточек, не с сайта завода. Вернуть, когда будет источник.
-    extraTop: 'Класс эко', extraBottom: 'безопасности', extraValue: 'E1', extraGreen: true, extraSource: '',
+    extraTop: 'Класс', extraBottom: 'экобезопасности', extraValue: 'E1', extraGreen: true, extraSource: '',
     bevelYes: 'С фаской', bevelNo: 'Без фаски',
   },
   'Ultrablack': {
@@ -75,8 +75,8 @@ window.BRANDS = {
     name: 'JOSS BEAUMONT', title: '{coll} {decor}',
     // E0 есть на jossbeaumont.ru, но сайт описывает новую партию (34 класс). Партии Maff старше (33 класс),
     // поэтому E0 для них не подтверждён. Решение владельца 12.12.2026.
-    extraTop: 'Класс эко', extraBottom: 'безопасности', extraValue: 'E0', extraGreen: true, extraSource: '',
-    bevelYes: 'Фаска 4V|с 4-х сторон',
+    extraTop: 'Класс', extraBottom: 'экобезопасности', extraValue: 'E0', extraGreen: true, extraSource: '',
+    bevelYes: 'Фаска V4|с 4-х сторон',
   },
   'Melodia': {
     // Собственная торговая марка Maff: логотип принадлежит Maff, файл дал владелец 12.12.2026.

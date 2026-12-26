@@ -28,7 +28,7 @@ test('AGT Marco Polo renders all 7 badges, E0 green, V4 bevel, L2C Lock System, 
   assert.deepStrictEqual(icons[0].label, ['Толщина']);
   assert.deepStrictEqual(icons[1].label, ['Класс нагрузки']);
   assert.deepStrictEqual(icons[2].label, ['Износостойкость']);
-  assert.deepStrictEqual(icons[3].label, ['Класс эко', 'безопасности']);
+  assert.deepStrictEqual(icons[3].label, ['Класс', 'экобезопасности']);
   assert.deepStrictEqual(icons[4].label, ['Влагостойкость', '24 часа']);
   assert.deepStrictEqual(icons[5].label, ['Фаска V4', 'с 4-х сторон']);
   assert.deepStrictEqual(icons[6].label, ['L2C Lock', 'System']);
