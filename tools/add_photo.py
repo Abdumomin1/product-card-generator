@@ -190,7 +190,7 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
         entry["coll"] = coll
     reg = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"photos": []}
     old = next((e for e in reg["photos"] if e["file"] == entry["file"]), {})
-    for key in ("printMm", "seamMm"):   # mm of floor on the picture and where its boards meet: needed for board seams
+    for key in ("printMm", "seamMm", "layout", "layoutX"):   # how the boards lie on the picture: needed to build the floor
         if old.get(key):
             entry[key] = old[key]
     reg["photos"] = [e for e in reg["photos"] if e["file"] != entry["file"]] + [entry]

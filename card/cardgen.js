@@ -229,20 +229,84 @@
       g.drawImage(long, Math.max(0, sx), sy, w, h, -w / 2, -h / 2, w, h);
       g.restore();
     });
+    drawGrooves(g, one, 1, boards.map(function (b) { return { col: b.col, x: b.x, y: b.y, w: boardMm, h: BOARD_LEN }; }));
+  }
+  /** Канавки между досками. alpha 1 — фаска; меньше — тонкий стык товара без фаски. boards — мм: col, x, y, w, h. */
+  function drawGrooves(g, one, alpha, boards) {
+    var k = W / VIEW_MM, thick = alpha < 1 ? 1 : 2;
+    var canvas = function (w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
     // Фаска — средний цвет самого декора, затемнённый вдвое (замер по съёмкам настоящих досок, docs/card-design.md).
     // Цвет берём ужатием фото до точки, без чтения пикселей: у картинки с диска оно запрещено браузером.
     var tone = [32, 1].reduce(function (src, n) { var t = canvas(n, n); t.getContext('2d').drawImage(src, 0, 0, n, n); return t; }, one);
     var q = tone.getContext('2d'); q.fillStyle = 'rgba(0,0,0,' + GROOVE_DARK + ')'; q.fillRect(0, 0, 1, 1);
     var groove = function (x, y, w, h) {
       var v = h > w;
-      g.globalAlpha = 0.35; g.drawImage(tone, v ? x - 1 : x, v ? y : y - 1, v ? 4 : w, v ? h : 4);
-      g.globalAlpha = 1; g.drawImage(tone, x, y, w, h);
+      if (alpha === 1) { g.globalAlpha = 0.35; g.drawImage(tone, v ? x - 1 : x, v ? y : y - 1, v ? 4 : w, v ? h : 4); }
+      g.globalAlpha = alpha; g.drawImage(tone, x, y, w, h); g.globalAlpha = 1;
     };
     boards.forEach(function (b) {
-      var x = Math.round(b.x * k), w = Math.round((b.x + boardMm) * k) - x;
-      groove(x, Math.round(b.y * k) - 1, w, 2);
-      if (b.col) groove(x - 1, Math.round(b.y * k), 2, Math.round(len));
+      var x = Math.round(b.x * k), w = Math.round((b.x + b.w) * k) - x;
+      if (b.y > 0) groove(x, Math.round(b.y * k) - 1, w, thick);
+      if (b.col) groove(x - 1, Math.round(b.y * k), thick, Math.round(b.h * k));
     });
+  }
+
+  /**
+   * Фото, где пол уже собран из досок (Эггер, Свисс Кроно): вырезаем доски и укладываем VIEW_MM пола.
+   * step — ширина доски на фото, px; joints — поперечные стыки в каждой колонке, px (замер, вертикальное фото);
+   * range — где на карточке стык: так видимой части доски всегда хватает настоящей доски с фото.
+   */
+  var LAYOUTS = {
+    'egger-a': { step: 195.4, board: [193, 1292], height: 1600, joints: [[560], [230, 1540], [1210]], range: [500, 1150] },
+    'egger-b': { step: 195.4, board: [193, 1292], height: 1600, joints: [[380], [60, 1370], [1040]], range: [500, 1150] },
+    'swiss': { step: 221.33, board: [191, 1380], height: 1600, joints: [[], [800], [], [800], [], [800]], range: [220, 1330] },
+  };
+  var PLAN_STAGGER = [0.36, 0.71, 0.17, 0.54, 0.86, 0.28, 0.63, 0.02];   // стыки соседних досок — не ближе 200 мм
+  var SEEN_MM = 1530;        // ниже — панель характеристик
+  /** План пола, мм (plankMm — ширина доски из «Каталога», если она уже доски на фото: лишнее срезаем с двух сторон): доска (col, x, y, w, h) и откуда она на фото, px (sx, sy, sw, sh), flip — развёрнута на 180°. */
+  function floorPlan(name, x0, plankMm) {
+    var L = LAYOUTS[name], bw = plankMm || L.board[0], cut = (1 - bw / L.board[0]) * L.step / 2, len = L.board[1], pxmm = L.step / L.board[0], pieces = [], out = [];
+    L.joints.forEach(function (j, i) {
+      [0].concat(j).forEach(function (a, n) {
+        var b = n < j.length ? j[n] : L.height;
+        pieces.push({ strip: i, sx: x0 + i * L.step + Math.max(3, cut), sw: L.step - 2 * Math.max(3, cut), sy: a + 4, sh: b - a - 8, used: 0 });
+      });
+    });
+    var n = Math.ceil(VIEW_MM / bw), left = (VIEW_MM - n * bw) / 2, prev = [];
+    for (var c = 0; c < n; c++) {
+      var joint = L.range[0] + (L.range[1] - L.range[0]) * PLAN_STAGGER[c % PLAN_STAGGER.length], now = [];
+      for (var y = joint - len; y < VIEW_MM; y += len) {
+        var top = Math.max(0, y), h = Math.min(VIEW_MM, y + len) - top, need = Math.max(0, Math.min(SEEN_MM, y + len) - top) * pxmm;
+        var best = null, score = Infinity;
+        pieces.forEach(function (p) {
+          var s = (p.sh + 12 < need ? 1000 + need - p.sh : 0) + p.used * 10 + (prev.indexOf(p) >= 0 ? 15 : 0) + (now.indexOf(p) >= 0 ? 15 : 0) + p.sh / 400;
+          if (s < score) { score = s; best = p; }
+        });
+        out.push({ col: c, x: left + c * bw, y: top, w: bw, h: h, need: need, piece: best,
+          sx: best.sx, sy: best.sy, sw: best.sw, sh: best.sh, flip: best.used % 2 === 1, fromEnd: best.used % 4 > 1 });
+        best.used++; now.push(best);
+      }
+      prev = now;
+    }
+    return out;
+  }
+  function drawFloor(g, photo, bevel, plankMm) {
+    var img = upright(photo), k = W / VIEW_MM, plan = floorPlan(photo.layout, photo.layoutX || 0, plankMm);
+    var L = LAYOUTS[photo.layout], pxmm = L.step / L.board[0];
+    plan.forEach(function (b) {
+      var x = Math.round(b.x * k), w = Math.round((b.x + b.w) * k) - x, y = Math.round(b.y * k), h = Math.round((b.y + b.h) * k) - y;
+      var ph = Math.round(b.sh / pxmm * k), c = document.createElement('canvas'); c.width = w; c.height = ph;
+      var q = c.getContext('2d'); q.imageSmoothingQuality = 'high';
+      if (b.flip) { q.translate(w, ph); q.rotate(Math.PI); }
+      q.drawImage(img, b.sx, b.sy, b.sw, b.sh, 0, 0, w, ph);
+      var off = b.fromEnd ? Math.max(0, ph - h) : 0, part = Math.min(h, ph - off);
+      // Доска длиннее куска на фото — только под панелью: там продолжаем зеркально.
+      for (var done = part, m = 1; done < h; done += ph, m++) {
+        g.save(); g.beginPath(); g.rect(x, y + done, w, h - done); g.clip(); g.translate(x, y + done + (m % 2 ? ph : 0)); g.scale(1, m % 2 ? -1 : 1); g.drawImage(c, 0, 0); g.restore();
+      }
+      g.drawImage(c, 0, off, w, part, x, y, w, part);
+    });
+    drawGrooves(g, img, bevel ? 1 : 0.35, plan);
   }
 
   // ───────── данные карточки ─────────
@@ -354,6 +418,7 @@
       th: th ? String(th) : '', cl: cl ? String(cl) : '', ac: ac,
       bevel: ch === true ? true : ch === false ? false : null,
       bevelType: bevelType,
+      plankMm: parseFloat(p.width) || 0,
       boardMm: ch === true && coll ? parseFloat(coll.boardWidth) || 0 : 0,
       lock: lock, water: water, waterDrops: water.length ? drops : null,
       country: country,
@@ -660,7 +725,10 @@
     g.imageSmoothingQuality = 'high';
     g.fillStyle = '#ddd'; g.fillRect(0, 0, W, H);
     if (photo && photo.printMm && d.boardMm) drawBoards(g, photo, d.boardMm);
+    // доска товара шире, чем на фото, — такой пол из него не собрать: показываем фото завода как есть
+    else if (photo && LAYOUTS[photo.layout] && !(d.plankMm > LAYOUTS[photo.layout].board[0] + 4)) drawFloor(g, photo, d.bevel === true, d.plankMm);
     else if (photo) drawCover(g, upright(photo), 0, 0, W, H);
+    if (d.props) g.drawImage(d.props, 0, 0, W, H);       // предметы интерьера: под логотипом, страной и панелью
 
     var b = d.brand;
 
@@ -734,7 +802,7 @@
   var api = {
     W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META, COUNTRY_OFF: COUNTRY_OFF,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, logosOf: logosOf, iconsFor: iconsFor,
-    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, floorBoards: floorBoards,
+    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, floorBoards: floorBoards, floorPlan: floorPlan,
   };
   root.CardGen = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

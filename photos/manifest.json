@@ -1019,7 +1019,9 @@
    "page": "https://swisskrono.ru/regista.html",
    "image": "https://swisskrono.ru/regista_files/1871_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Regista"
+   "coll": "Regista",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/1873 Дуб Терра Regista.jpg",
@@ -1030,7 +1032,9 @@
    "page": "https://swisskrono.ru/regista.html",
    "image": "https://swisskrono.ru/regista_files/1873_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Regista"
+   "coll": "Regista",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/1875 Кристо Caspian.jpg",
@@ -1052,7 +1056,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/1876_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/2304 Дуб Ахад Fanat.jpg",
@@ -1129,7 +1135,9 @@
    "page": "https://swisskrono.ru/dovod.html",
    "image": "https://swisskrono.ru/dovod_files/3896_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Dovod"
+   "coll": "Dovod",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/40067 Дуб Арена Synchropolis.jpg",
@@ -1140,7 +1148,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/40067_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/40077 Дуб Юнити Synchropolis.jpg",
@@ -1151,7 +1161,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/40077_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/40087 Дуб Клифф Synchropolis.jpg",
@@ -1162,7 +1174,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/40087_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/40097 Дуб Сентимент Synchropolis.jpg",
@@ -1173,7 +1187,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/40097_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/40447 Дуб Мальва Synchropolis.jpg",
@@ -1184,7 +1200,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/40447_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/41187 Дуб Орхон Synchropolis.jpg",
@@ -1195,7 +1213,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/41187_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/4717 Дуб Линария Fanat.jpg",
@@ -1217,7 +1237,9 @@
    "page": "https://swisskrono.ru/regista.html",
    "image": "https://swisskrono.ru/regista_files/4763_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Regista"
+   "coll": "Regista",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/4766 Дуб Эвидент Regista.jpg",
@@ -1239,7 +1261,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/4925_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/49937 Дуб Хейз Synchropolis.jpg",
@@ -1250,7 +1274,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/49937_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50167 Дуб Янте Eventum.jpg",
@@ -1272,7 +1298,9 @@
    "page": "https://swisskrono.ru/dovod.html",
    "image": "https://swisskrono.ru/dovod_files/50227_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Dovod"
+   "coll": "Dovod",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50247 Дуб Флэминг Caspian.jpg",
@@ -1338,7 +1366,9 @@
    "page": "https://swisskrono.ru/dovod.html",
    "image": "https://swisskrono.ru/dovod_files/50427_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Dovod"
+   "coll": "Dovod",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50487 Кремия BIOM.jpg",
@@ -1349,7 +1379,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/50487_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50507 Ясень Бермео Magister.jpg",
@@ -1371,7 +1403,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/50517_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50527 Дуб Элиан Magister.jpg",
@@ -1382,7 +1416,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/50527_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50537 Дуб Трайон BIOM.jpg",
@@ -1393,7 +1429,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/50537_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50547 Дуб Ронта Dovod.jpg",
@@ -1404,7 +1442,9 @@
    "page": "https://swisskrono.ru/dovod.html",
    "image": "https://swisskrono.ru/dovod_files/50547_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Dovod"
+   "coll": "Dovod",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50567 Лейнстоун Compliment.jpg",
@@ -1415,7 +1455,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/50567_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50577 Дуб Леммингтон Compliment.jpg",
@@ -1437,7 +1479,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/50597_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50607 Дуб Бенджамин Dovod.jpg",
@@ -1448,7 +1492,9 @@
    "page": "https://swisskrono.ru/dovod.html",
    "image": "https://swisskrono.ru/dovod_files/50607_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Dovod"
+   "coll": "Dovod",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50617 Дуб Риммер Magister.jpg",
@@ -1459,7 +1505,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/50617_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50627 Дуб Лирия Magister.jpg",
@@ -1470,7 +1518,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/50627_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50637 Дуб Теодор Magister.jpg",
@@ -1481,7 +1531,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/50637_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50667 Дуб Федель BIOM.jpg",
@@ -1492,7 +1544,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/50667_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50677 Дуб Лоусон BIOM.jpg",
@@ -1503,7 +1557,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/50677_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50737 Дуб Дженнаро Grotesk.jpg",
@@ -1514,7 +1570,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50737_assembly1.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50767 Дуб Лембрук Grotesk.jpg",
@@ -1525,7 +1583,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50767_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50777 Дуб Тёрнер Grotesk.jpg",
@@ -1536,7 +1596,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50777_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50797 Дуб Ринальдо Grotesk.jpg",
@@ -1547,7 +1609,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50797_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50807 Дуб Мариетт Grotesk.jpg",
@@ -1558,7 +1622,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50807_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50837 Дуб Лана Grotesk.jpg",
@@ -1569,7 +1635,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50837_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50847 Дуб Беллинг Grotesk.jpg",
@@ -1580,7 +1648,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50847_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50877 Дуб Таддео Grotesk.jpg",
@@ -1591,7 +1661,9 @@
    "page": "https://swisskrono.ru/grotesk.html",
    "image": "https://swisskrono.ru/grotesk_files/50877_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Grotesk"
+   "coll": "Grotesk",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50897 Дуб Ромберг Compliment.jpg",
@@ -1602,7 +1674,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/50897_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50937 Дуб Митфорд Compliment.jpg",
@@ -1613,7 +1687,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/50937_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50947 Дуб Нойбург Compliment.jpg",
@@ -1624,7 +1700,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/50947_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50957 Дуб Мармион Compliment.jpg",
@@ -1635,7 +1713,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/50957_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/51017 Дуб Ричардсон Eventum.jpg",
@@ -1657,7 +1737,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/51037_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/51047 Дуб Сальва Compliment.jpg",
@@ -1668,7 +1750,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/51047_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/51137 Дуб Самур Fanat.jpg",
@@ -1734,7 +1818,9 @@
    "page": "https://swisskrono.ru/regista.html",
    "image": "https://swisskrono.ru/regista_files/7063_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Regista"
+   "coll": "Regista",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7065 Дуб Инфинити Regista.jpg",
@@ -1745,7 +1831,9 @@
    "page": "https://swisskrono.ru/regista.html",
    "image": "https://swisskrono.ru/regista_files/7065_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Regista"
+   "coll": "Regista",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7066 Дуб Конфиденс Synchropolis.jpg",
@@ -1756,7 +1844,9 @@
    "page": "https://swisskrono.ru/synchropolis.html",
    "image": "https://swisskrono.ru/synchropolis_files/7066_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Synchropolis"
+   "coll": "Synchropolis",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7067 Дуб Церта Fanat.jpg",
@@ -1778,7 +1868,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/7069_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7081 Дуб Демонт Dovod.jpg",
@@ -1789,7 +1881,9 @@
    "page": "https://swisskrono.ru/dovod.html",
    "image": "https://swisskrono.ru/dovod_files/7081_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Dovod"
+   "coll": "Dovod",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7082 Дуб Сормано BIOM.jpg",
@@ -1800,7 +1894,9 @@
    "page": "https://swisskrono.ru/biom.html",
    "image": "https://swisskrono.ru/biom_files/7082_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "BIOM"
+   "coll": "BIOM",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7084 Амиата Magister.jpg",
@@ -1811,7 +1907,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/7084_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7086 Дуб Терамо Magister.jpg",
@@ -1822,7 +1920,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/7086_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Эггер Гагарин/EHL014 Дуб Куримо.jpg",
@@ -1832,7 +1932,9 @@
    "decor": "Дуб Куримо",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl014-kurimo-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/8d1/1mbxddxzh6u4htqw53xgmvfymfxlk2pu.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 89
   },
   {
    "file": "photos/Эггер Гагарин/EHL015 Дуб Тосколано светлый.jpg",
@@ -1842,7 +1944,9 @@
    "decor": "Дуб Тосколано светлый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl015-toscolano-oak-light/",
    "image": "https://www.egger-russia.ru/upload/iblock/36f/kaiq07ynqaczuxqn75vxjx8w9vjl92ix.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EHL016 Дуб Тосколано натуральный.jpg",
@@ -1852,7 +1956,9 @@
    "decor": "Дуб Тосколано натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl016-toscolano-oak-nature/",
    "image": "https://www.egger-russia.ru/upload/iblock/82f/3tlomwlfzcwmdyv7wqqegufoyex6pelm.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EHL017 Сосна Касцина.jpg",
@@ -1872,7 +1978,9 @@
    "decor": "Дуб Альвадос",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl032-alvados-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/4e0/xtzyynfq4jlxa7cq22axrxxnw7kbactg.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL038 Дуб Седан.jpg",
@@ -1882,7 +1990,9 @@
    "decor": "Дуб Седан",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl038-sedan-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/f74/qfqv67j3u45kif13sez10ui5ecd58ti9.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 72
   },
   {
    "file": "photos/Эггер Гагарин/EHL039 Дуб паркетный.jpg",
@@ -1902,7 +2012,9 @@
    "decor": "Дуб Тосколано табак",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl077-toscolano-oak-tobacco/",
    "image": "https://www.egger-russia.ru/upload/iblock/5c7/1s427t5hfk0xv7d93nxu1c7wqqv1kn5d.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL098 Дуб Тосколано белый.jpg",
@@ -1912,7 +2024,9 @@
    "decor": "Дуб Тосколано белый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl098-white-toscolano-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/61e/ytgy413w5wbqasz8423i5jtnpslws13k.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL103 Дуб Брукс медовый.jpg",
@@ -1922,7 +2036,9 @@
    "decor": "Дуб Брукс медовый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl103-honey-brook-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/600/nfoinmxla9axo9ychy9dwn2wubawpleh.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EHL105 Дуб Крестон белый.jpg",
@@ -1932,7 +2048,9 @@
    "decor": "Дуб Крестон белый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl105-white-creston-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/8d5/9a7biq6g8mp1ex5hfk1sln275sks12f5.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL111 Дуб Равенна.jpg",
@@ -1942,7 +2060,9 @@
    "decor": "Дуб Равенна",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl111-ravenna-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/576/11jkv7vp6fk6gxa1du7xgwg32dhjj07w.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL120 Дуб Патока.jpg",
@@ -1972,7 +2092,9 @@
    "decor": "Дуб Ставерн",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl132-stavern-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/b27/bzbqh3fvbbehwbqmvt04ssbtezpx2nlk.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EHL134 Дуб Репино серый.jpg",
@@ -1982,7 +2104,9 @@
    "decor": "Дуб Репино серый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl134-grey-repino-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/749/pziaxzacwsrvtwk382d3ojkm19g62s2n.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL135 Дуб Репино.jpg",
@@ -1992,7 +2116,9 @@
    "decor": "Дуб Репино",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl135-repino-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/9c9/ctnakv0gkwj4owdvczpmd8x0eguh5rpd.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EHL140 Дуб Церматт светлый.jpg",
@@ -2002,7 +2128,9 @@
    "decor": "Дуб Церматт светлый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl140-light-zermatt-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/a36/9i9bhum04bg48cqcze9htw0ue97xiyzn.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 83
   },
   {
    "file": "photos/Эггер Гагарин/EHL145 Дуб Элва серый.jpg",
@@ -2012,7 +2140,9 @@
    "decor": "Дуб Элва серый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl145-grey-elva-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/2cd/r985bh1fim6e3qf4z43nzi5lb7zo1qwm.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 88
   },
   {
    "file": "photos/Эггер Гагарин/EHL146 Дуб Элва натуральный.jpg",
@@ -2022,7 +2152,9 @@
    "decor": "Дуб Элва натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl146-natural-elva-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/6d7/sl86nuwuhhl0q5mfc512ljngrj1yhkv0.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL158 Дуб Честер натуральный.jpg",
@@ -2032,7 +2164,9 @@
    "decor": "Дуб Честер натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl158-natural_chester_oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/e4c/wyhj00ky0k4ar56uemmq14cokcm1nf2l.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 67
   },
   {
    "file": "photos/Эггер Гагарин/EHL159 Дуб Честер коричневый.jpg",
@@ -2042,7 +2176,9 @@
    "decor": "Дуб Честер коричневый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl159-brown-chesteroak/",
    "image": "https://www.egger-russia.ru/upload/iblock/4e9/edp9rb5pjzdfzcni3ghug1uwqj25o8qm.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL185 Дуб Матера медовый.jpg",
@@ -2052,7 +2188,9 @@
    "decor": "Дуб Матера медовый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl185-matera-oak-honey/",
    "image": "https://www.egger-russia.ru/upload/iblock/3e7/bvx153qvb0en9dh1pj1nqbpitv0cqb0o.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL194 Дуб Маньяра натуральный.jpg",
@@ -2062,7 +2200,9 @@
    "decor": "Дуб Маньяра натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl194-manyara-oak-natural/",
    "image": "https://www.egger-russia.ru/upload/iblock/13c/xyxwfypo90n91c6fqor6sd5xki80c3ro.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL201 Дуб Маджуро светлый.jpg",
@@ -2072,7 +2212,9 @@
    "decor": "Дуб Маджуро светлый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl201-light-majuro-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/c95/vc0ap82h3h0ehvb8qanexqearqjzhkz9.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EHL204 Дуб Крейдл серый.jpg",
@@ -2082,7 +2224,9 @@
    "decor": "Дуб Крейдл серый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl204-kreidl-oak-gray/",
    "image": "https://www.egger-russia.ru/upload/iblock/fbe/g83kdhha32abzkxa7sa4x3vqwxfd1dxi.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL211 Дуб Крейдл коричневый.jpg",
@@ -2092,7 +2236,9 @@
    "decor": "Дуб Крейдл коричневый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl211-kreidl-oak-brown/",
    "image": "https://www.egger-russia.ru/upload/iblock/fe7/jjmlyeq2h2s2k8er1ydeut49pudt2jbp.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 83
   },
   {
    "file": "photos/Эггер Гагарин/EHL225 Дуб Сан-Тадео натуральный.jpg",
@@ -2102,7 +2248,9 @@
    "decor": "Дуб Сан-Тадео натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl225-san-tadeo_oak_natural/",
    "image": "https://www.egger-russia.ru/upload/iblock/b27/mfmvm1yuso8hwjwk22r0pwwei44ru41s.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EHL233 Дуб Оротава Песочный.jpg",
@@ -2112,7 +2260,9 @@
    "decor": "Дуб Оротава Песочный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl233-sand-orotava-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/62d/4ql6p1c5667knvq0o3ut22ewdn49sx39.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 83
   },
   {
    "file": "photos/Эггер Гагарин/EHL234 Дуб Оротава Натуральный.jpg",
@@ -2122,7 +2272,9 @@
    "decor": "Дуб Оротава Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl234-natural-orotava-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/9aa/ajntv3ot0ye1px2gsyyj7kjuzxa4z6by.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL235 Дуб Барония Светлый.jpg",
@@ -2132,7 +2284,9 @@
    "decor": "Дуб Барония Светлый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl235-light-baronia-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/55c/75m5efw3q33tkl6ct2r3qs4z47ip1xvz.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL236 Дуб Канди Бежевый.jpg",
@@ -2152,7 +2306,9 @@
    "decor": "Дуб Румчорр медовый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl237-honey-rumchorr-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/272/s3zpe7vfy01fbv0duv00svyf451lx99l.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL238 Дуб Румчорр Натуральный.jpg",
@@ -2162,7 +2318,9 @@
    "decor": "Дуб Румчорр Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl238-natural-rumchorr-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/582/v3b6jvkvo84d4n18opfugwcvleetq3km.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL239 Дуб Канди Браун.jpg",
@@ -2172,7 +2330,9 @@
    "decor": "Дуб Канди Браун",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl239-brown-kandy-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/b79/qc6prfdcggmqi2wd8zwmjv0juf442ybe.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 74
   },
   {
    "file": "photos/Эггер Гагарин/EHL240 Дуб Канди Натуральный.jpg",
@@ -2182,7 +2342,9 @@
    "decor": "Дуб Канди Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl240-natural-kandy-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/ad0/shghse0togqe7lv5t6bgemti9xy98ulu.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 83
   },
   {
    "file": "photos/Эггер Гагарин/EHL241 Дуб Барония Песочный.jpg",
@@ -2192,7 +2354,9 @@
    "decor": "Дуб Барония Песочный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl241-sand-baronia-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/c62/a1wcx9lcb34t7q13rskwne3i4vnrm2t3.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL242 Дуб Барония Серый.jpg",
@@ -2202,7 +2366,9 @@
    "decor": "Дуб Барония Серый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl242-grey-baronia-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/903/r90d5fkiw97b67bz3m665hgifvvw0slq.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 84
   },
   {
    "file": "photos/Эггер Гагарин/EHL243 Пихта Сицилия Рустикальная.jpg",
@@ -2212,7 +2378,9 @@
    "decor": "Пихта Сицилия Рустикальная",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl243-rustic-sicily-spruce/",
    "image": "https://www.egger-russia.ru/upload/iblock/3f3/v95ww964se3hx9eisdtcfgrgy7999asq.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EHL247 Вуд Аура Натуральный.jpg",
@@ -2222,7 +2390,9 @@
    "decor": "Вуд Аура Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl247-natural-aura-wood/",
    "image": "https://www.egger-russia.ru/upload/iblock/1b7/i1v2y9x1j0jtxtyagwgwim8fshzp61do.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EHL248 Вуд Аура Браун.jpg",
@@ -2232,7 +2402,9 @@
    "decor": "Вуд Аура Браун",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl248-brown-aura-wood/",
    "image": "https://www.egger-russia.ru/upload/iblock/119/vghq3dpbekg7dtyr9626wswe80btbuz2.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 79
   },
   {
    "file": "photos/Эггер Гагарин/EPL153 Дуб Азгил белый.jpg",
@@ -2242,7 +2414,9 @@
    "decor": "Дуб Азгил белый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl153-asgil-oak-white/",
    "image": "https://www.egger-russia.ru/upload/iblock/af5/jg9uxscmcfu3tap0p1mpcgjnjtva5e6v.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL177 Дуб Сория белый.jpg",
@@ -2262,7 +2436,9 @@
    "decor": "Дуб Сория светло-серый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl178-light-grey-soria-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/55f/ge81ue0gbfo8kaizvqi6855pnk1v9o74.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL179 Дуб Сория натуральный.jpg",
@@ -2272,7 +2448,9 @@
    "decor": "Дуб Сория натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl179-natural-soria-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/0d1/dokv3w9feg26tum5pfdn2abqj1wbryzb.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL180 Дуб Сория серый.jpg",
@@ -2282,7 +2460,9 @@
    "decor": "Дуб Сория серый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl180-grey-soria-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/27a/gom69qyk4qpesvuvyvfei7dr5414v27l.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EPL181 Дуб Сория коричневый.jpg",
@@ -2302,7 +2482,9 @@
    "decor": "Дуб Шерман светлый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl183-light-sherman-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/ae6/0fzbhr73evnpcepfl7pkzmomq1y3enew.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL185 Дуб Шерман серый.jpg",
@@ -2312,7 +2494,9 @@
    "decor": "Дуб Шерман серый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl185-grey-sherman-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/927/ilflq5xzask6vrjr3j7iy4ajr3qlzt6v.jpg",
-   "downloaded": "18.12.2026"
+   "downloaded": "18.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL186 Дуб Шерман антрацит.jpg",
@@ -2322,7 +2506,9 @@
    "decor": "Дуб Шерман антрацит",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl186-anthracite-sherman-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/f2f/xkhi17usfguopbk9blejp2310o3uwkwy.jpg",
-   "downloaded": "18.12.2026"
+   "downloaded": "18.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL189 Дуб Мелба бежевый.jpg",
@@ -2332,7 +2518,9 @@
    "decor": "Дуб Мелба бежевый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl189-beige-melba-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/38a/er3d2a86mfzkmlgppe7l04e3u845qrnp.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL191 Дуб Мелба коричневый.jpg",
@@ -2342,7 +2530,9 @@
    "decor": "Дуб Мелба коричневый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl191-brown-melba-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/13d/nmiaot7oxdsbixi364z9vufpqbzqpn0j.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 84
   },
   {
    "file": "photos/Эггер Гагарин/EPL204 Дуб Шерман светло-коричневый.jpg",
@@ -2352,7 +2542,9 @@
    "decor": "Дуб Шерман светло-коричневый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl204-light-brown-sherman-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/364/ll4i2fqsd9kn15cfgz9knypv5oj431a1.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 84
   },
   {
    "file": "photos/Эггер Гагарин/EPL205 Дуб Шерман светло-серый.jpg",
@@ -2362,7 +2554,9 @@
    "decor": "Дуб Шерман светло-серый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl205-light-grey-sherman-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/f89/dae0eteeiycjfcp4numdlw0g8bo8wrrd.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL210 Дуб Гирлевик бежевый.jpg",
@@ -2372,7 +2566,9 @@
    "decor": "Дуб Гирлевик бежевый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl210-oak-garlevik-beige/",
    "image": "https://www.egger-russia.ru/upload/iblock/ad5/rh0ss5truck5n44z0jm6mvewighhbrq6.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL212 Дуб Вуд-фьорд белый.jpg",
@@ -2382,7 +2578,9 @@
    "decor": "Дуб Вуд-фьорд белый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl212-oak-wood-fjord-white/",
    "image": "https://www.egger-russia.ru/upload/iblock/2df/pk0y7juktekaz46k7xt7ikxvk2wngttc.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EPL236 Дуб Гарден натуральный.jpg",
@@ -2392,7 +2590,9 @@
    "decor": "Дуб Гарден натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl236-garden-oak-natural/",
    "image": "https://www.egger-russia.ru/upload/iblock/38f/eimizbsj9naqq9f45ieo36srslfetwe6.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL237 Дуб Гарден светлый.jpg",
@@ -2402,7 +2602,9 @@
    "decor": "Дуб Гарден светлый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl237-garden-oak-light/",
    "image": "https://www.egger-russia.ru/upload/iblock/022/dh1vrfw6tvv3cggzik8xfc5rke535rjv.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL245 Мрамор Леванто белый.jpg",
@@ -2422,7 +2624,9 @@
    "decor": "Клен Киото светлый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl254-light-kyoto-maple/",
    "image": "https://www.egger-russia.ru/upload/iblock/52b/nqfj4jpq4wpu34a3jvtm5dyvsy1epnc4.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 72
   },
   {
    "file": "photos/Эггер Гагарин/EPL255 Клен Киото Натуральный.jpg",
@@ -2432,7 +2636,9 @@
    "decor": "Клен Киото Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl255-natural-kyoto-maple/",
    "image": "https://www.egger-russia.ru/upload/iblock/1de/tj5jybgc7n3wnub4p7w4gq968ihd9qqh.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL256 Клен Киото Песочный.jpg",
@@ -2442,7 +2648,9 @@
    "decor": "Клен Киото Песочный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/20026-epl256-sand-kyoto-maple/",
    "image": "https://www.egger-russia.ru/upload/iblock/5ca/hhfwrb8u4s0p7es1j5f6wnxa0tov6sbf.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 85
   },
   {
    "file": "photos/Эггер Гагарин/EPL257 Клен Киото Браун.jpg",
@@ -2452,7 +2660,9 @@
    "decor": "Клен Киото Браун",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl257-brown-kyoto-maple/",
    "image": "https://www.egger-russia.ru/upload/iblock/b1c/s8i7sfwwslnf4eoathdr0ht271ytvsze.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 84
   },
   {
    "file": "photos/Эггер Гагарин/EPL258 Клен Киото Серый.jpg",
@@ -2462,7 +2672,9 @@
    "decor": "Клен Киото Серый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl258-grey-kyoto-maple/",
    "image": "https://www.egger-russia.ru/upload/iblock/543/n7ob8fuzja9bn1cu3df0mz2v50h9jq83.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL259 Оливия бежевая.jpg",
@@ -2472,7 +2684,9 @@
    "decor": "Оливия бежевая",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl259-beige-olivia/",
    "image": "https://www.egger-russia.ru/upload/iblock/0d0/mhzvi7ah9v60cqc7f435num84odlk92k.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL260 Оливия дымчатая.jpg",
@@ -2482,7 +2696,9 @@
    "decor": "Оливия дымчатая",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl260-smoky-olivia/",
    "image": "https://www.egger-russia.ru/upload/iblock/47d/12ak3ykenvmgkqvd19t9mkgm18ap8y6b.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL261 Вяз Никко Дымчатый.jpg",
@@ -2492,7 +2708,9 @@
    "decor": "Вяз Никко Дымчатый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl261-smoky-nikko-elm/",
    "image": "https://www.egger-russia.ru/upload/iblock/29a/r6dapucerwoiee71cft9fe6p2qfmh05v.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL262 Вяз Никко Бежевый.jpg",
@@ -2502,7 +2720,9 @@
    "decor": "Вяз Никко Бежевый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl262-beige-nikko-elm/",
    "image": "https://www.egger-russia.ru/upload/iblock/7ce/02hxfxh4zif9wyp3ghqnukh96a6944a4.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 71
   },
   {
    "file": "photos/Эггер Гагарин/EPL263 Вяз Никко Натуральный.jpg",
@@ -2522,7 +2742,9 @@
    "decor": "Вяз Никко Браун",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl264-brown-nikko-elm/",
    "image": "https://www.egger-russia.ru/upload/iblock/a62/schdfa6q9zd925jwkxtcwrg7swbq4rhh.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 84
   },
   {
    "file": "photos/Эггер Гагарин/EPL265 Дуб Уэно Айвори.jpg",
@@ -2562,7 +2784,9 @@
    "decor": "Дуб Вельвет Песочный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl268-sand-velvet-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/ba5/y20kiy5azpu0wzt66bc51ss6g1lwkd2n.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 85
   },
   {
    "file": "photos/Эггер Гагарин/EPL269 Дуб Поллино Песочный.jpg",
@@ -2572,7 +2796,9 @@
    "decor": "Дуб Поллино Песочный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl269-sand-pollino-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/137/k1xzitbosoghwda7lg3amwa5bx4f2z9u.jpg",
-   "downloaded": "18.12.2026"
+   "downloaded": "18.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL270 Дуб Поллино Натуральный.jpg",
@@ -2582,7 +2808,9 @@
    "decor": "Дуб Поллино Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl270-natural-pollino-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/94e/kzs8uo7nhhlbm0g9smr0qlfng20lbudt.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EPL271 Дуб Монте Медовый.jpg",
@@ -2592,7 +2820,9 @@
    "decor": "Дуб Монте Медовый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl271-honey-monte-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/caf/jxrngu9i0s43rylednl6h27qhi6bbsci.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL272 Дуб Монте Браун.jpg",
@@ -2602,7 +2832,9 @@
    "decor": "Дуб Монте Браун",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl272-brown-monte-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/b64/3b2nyz41znwottlxcmsmwbw7bfh731nh.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL273 Орех Тортона Браун.jpg",
@@ -2612,7 +2844,9 @@
    "decor": "Орех Тортона Браун",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl273-brown-tortona-walnut/",
    "image": "https://www.egger-russia.ru/upload/iblock/6df/fezq5ohg91nktdd4q6bs6q8kjn4cefu8.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL275 Дуб Жоржина Белый.jpg",
@@ -2622,7 +2856,9 @@
    "decor": "Дуб Жоржина Белый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl275-white-giorgina-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/499/qxe5hmziyalzqigm7nlhttxthykf4rmy.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL276 Дуб Жоржина Натуральный Светлый.jpg",
@@ -2632,7 +2868,9 @@
    "decor": "Дуб Жоржина Натуральный Светлый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl276-%C2%A0light-latural-giorgina-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/332/gyt69h3ketrnt9egpz7qhq271errx7w3.jpg",
-   "downloaded": "18.12.2026"
+   "downloaded": "18.12.2026",
+   "layout": "egger-a",
+   "layoutX": 75
   },
   {
    "file": "photos/Эггер Гагарин/EPL277 Дуб Балтимор Белый.jpg",
@@ -2642,7 +2880,9 @@
    "decor": "Дуб Балтимор Белый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl277-white-baltimor-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/1cd/muxu4pdngc16k4yp34bfgxico63jm50f.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL278 Дуб Балтимор Песочный.jpg",
@@ -2652,7 +2892,9 @@
    "decor": "Дуб Балтимор Песочный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl278-sand-baltimor-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/eba/suggoquz45xxf7jknyi7ejl1k034t0bt.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 84
   },
   {
    "file": "photos/Эггер Гагарин/EPL279 Дуб Балтимор Браун.jpg",
@@ -2662,7 +2904,9 @@
    "decor": "Дуб Балтимор Браун",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl279-brown-baltimor-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/f4b/7wew0dhlcrksx1zmnxyxmxi6ab87kf9t.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL280 Орех Тортона Светлый.jpg",
@@ -2672,7 +2916,9 @@
    "decor": "Орех Тортона Светлый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl280-light-tortona-walnut/",
    "image": "https://www.egger-russia.ru/upload/iblock/3ee/a23kqs8a6kywili57d0gbzxp0496ewee.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL281 Вяз Светлый.jpg",
@@ -2682,7 +2928,9 @@
    "decor": "Вяз Светлый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl281-light-elm/",
    "image": "https://www.egger-russia.ru/upload/iblock/30c/5lwt8mqoj03fdhmspgg6ij7nnffm8bgd.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL282 Дуб Луара Капучино.jpg",
@@ -2692,7 +2940,9 @@
    "decor": "Дуб Луара Капучино",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl282-cappuccino-loire-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/2c1/s1bk2rbu7p73uvm2v3nq7jmgyuq7r4x0.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL284 Дуб Тронсэ Песочный.jpg",
@@ -2702,7 +2952,9 @@
    "decor": "Дуб Тронсэ Песочный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl284-sand-troncais-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/99a/6wfq3t25eomqs90rtmc3k4g108l0dwn3.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL285 Дуб Тронсэ Натуральный.jpg",
@@ -2712,7 +2964,9 @@
    "decor": "Дуб Тронсэ Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl285-natural-troncais-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/f57/epasogwjveu5n2z8wgdw6u5v7djx7p48.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL286 Дуб Тронсэ Браун.jpg",
@@ -2722,7 +2976,9 @@
    "decor": "Дуб Тронсэ Браун",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl286-brown-troncais-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/a20/w0d3eoqquor4nx7ftluz7a0ec24eneo0.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   },
   {
    "file": "photos/Эггер Гагарин/EPL288 Дуб Луара Нюд.jpg",
@@ -2732,7 +2988,9 @@
    "decor": "Дуб Луара Нюд",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl288-nude-loire-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/a41/580l2hobiz3a072a8tc7wyvvidr0038o.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 80
   }
  ]
 }
