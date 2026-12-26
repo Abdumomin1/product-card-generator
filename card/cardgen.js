@@ -222,8 +222,7 @@
     if (coll && !extra) miss.push('эко/доп. значок');
     var country = (coll && coll.country) || '';
     var bevelType = (coll && coll.bevelType) ? String(coll.bevelType) : '';
-    var headerColl = (coll && (coll.name || coll.collection)) || '';
-    var collectionBadge = (coll && coll.showCollectionInHeader && headerColl) ? String(headerColl).toUpperCase() : '';
+    var collectionLogo = coll && coll.showCollectionInHeader === false ? '' : collectionLogoOf(brand, p.coll || (coll && coll.collection));
 
     return { miss: miss, data: {
       // «Aqua Lock» из названия 1С — в конец заголовка, как на карточках владельца (18.12.2026)
@@ -234,9 +233,21 @@
       lock: lock, water: water, waterDrops: water.length ? drops : null,
       country: country,
       madeInRussia: country === 'Россия',
-      collectionBadge: collectionBadge,
+      collectionLogo: collectionLogo,
       extra: extra, brand: brand,
     } };
+  }
+
+  /** Логотип коллекции от завода (brands.js → collections). Нет файла с источником — пусто: текст вместо логотипа не рисуем. */
+  function collectionLogoOf(brand, name) {
+    var all = brand && brand.collections || {}, want = String(name || '').trim().toLowerCase();
+    var key = Object.keys(all).filter(function (k) { return k.toLowerCase() === want; })[0];
+    return key && all[key].logo && all[key].logoSource ? all[key].logo : '';
+  }
+  /** Все файлы логотипов завода — чтобы загрузить их до рисования. */
+  function logosOf(brand) {
+    var c = brand && brand.collections || {};
+    return [brand && brand.logo].concat(Object.keys(c).map(function (k) { return c[k].logo; })).filter(Boolean);
   }
 
   var KRONOPOL_ZERO_72 = /\b(sefora|symfonia|fiori|movie|volo|dolce)\b/i;
@@ -481,20 +492,17 @@
     // Логотипа без источника, текста вместо логотипа и логотипа, загруженного на странице, нет.
     var logo = b.logo && b.logoSource ? images[b.logo] : null;
     if (logo) {
-      var hasColl = !!d.collectionBadge;
+      var cl = d.collectionLogo ? images[d.collectionLogo] : null;
       var pw = Math.max(200, Math.min(logo.width, 420) + 66), ph = 100;
       var lk = Math.min(1, (pw - 50) / logo.width, (ph - 24) / logo.height);
       var lw = logo.width * lk, lh = logo.height * lk;
-      if (hasColl) pw = Math.min(580, Math.max(pw + 150, lw + 210));
+      var ck = cl ? Math.min(170 / cl.width, 76 / cl.height) : 0, clw = cl ? cl.width * ck : 0;
+      if (cl) pw = 28 + lw + 26 + clw + 30;      // логотип завода + логотип коллекции, как на карточках владельца
       roundRect(g, 4 - 40, -40, pw + 40, ph + 40, 0, 0, 54, 54);
       g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
-      var lx = hasColl ? 28 : 4 + (pw - lw) / 2;
+      var lx = cl ? 28 : 4 + (pw - lw) / 2;
       g.drawImage(logo, lx, (ph - lh) / 2, lw, lh);
-      if (hasColl) {
-        var cx = lx + lw + (pw - (lx + lw) - 18) / 2;
-        var cw = Math.max(90, pw - (lx + lw) - 32);
-        fitText(g, d.collectionBadge, cx, ph / 2 + 2, cw, 'normal', '900', 28, 15, NAVY);
-      }
+      if (cl) g.drawImage(cl, lx + lw + 26, (ph - cl.height * ck) / 2, clw, cl.height * ck);
     }
 
     // Страна производства — справа над панелью
@@ -548,7 +556,7 @@
 
   var api = {
     W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META,
-    init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, iconsFor: iconsFor,
+    init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, logosOf: logosOf, iconsFor: iconsFor,
     render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters,
   };
   root.CardGen = api;

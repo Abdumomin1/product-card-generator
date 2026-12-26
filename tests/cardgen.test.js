@@ -19,7 +19,7 @@ test('AGT Marco Polo renders all 7 badges, E0 green, V4 bevel, L2C Lock System, 
   const cd = CardGen.cardData(p, brand, coll);
   assert.strictEqual(cd.miss.length, 0);
   assert.strictEqual(cd.data.country, 'Турция');
-  assert.strictEqual(cd.data.collectionBadge, 'MARCO POLO');
+  assert.strictEqual(cd.data.collectionLogo, '');   // no logo file in the brand: no text instead of it
   assert.strictEqual(cd.data.extra.value, 'E0');
   assert.strictEqual(cd.data.extra.green, true);
 
@@ -178,4 +178,34 @@ test('Uzbekistan has its own country badge and stays on the card data', () => {
   const d = CardGen.cardData(egP, egBrand, { country: 'Узбекистан' }).data;
   assert.strictEqual(d.country, 'Узбекистан');
   assert.strictEqual(d.madeInRussia, false);
+});
+
+test('AGT collection logo: official file for every collection of the catalog, none for an unknown one', () => {
+  global.window = {};
+  require('../brands.js');
+  const agt = global.window.BRANDS.AGT;
+  delete global.window;
+  const fs = require('node:fs'), path = require('node:path');
+  CardGen.logosOf(agt).forEach((f) => assert.ok(fs.existsSync(path.join(__dirname, '../card', f)), f));
+  const logo = (coll, row) => CardGen.cardData({ factory: 'AGT', coll, decor: 'x', specs: {} }, agt, row || null).data.collectionLogo;
+  assert.strictEqual(logo('MARCO POLO'), 'agt/marco-polo.png');
+  assert.strictEqual(logo('Effect Premium'), 'agt/effect-premium.png');
+  assert.strictEqual(logo('Effect', { showCollectionInHeader: false }), '');
+  assert.strictEqual(logo('Bella'), '');
+});
+
+test('AGT batch data: verified factory catalog completes collections.json, Spark keeps the bevel of the Catalog', () => {
+  const M = require('../match.js');
+  const row = (coll) => M.mergedCollection({ factory: 'AGT', coll }, COLLS, VERIFIED);
+  ['Effect', 'Effect Premium', 'Effect Elegance', 'Natura Line', 'PRUVA', 'MOOD', 'Concept Neo', 'YOGA', 'Spark', 'MARCO POLO'].forEach((c) => {
+    assert.strictEqual(row(c).emission, 'E0', c);
+    assert.ok(row(c).ac && row(c).lock && row(c).warrantyYears && row(c).source, c);
+  });
+  const p = { factory: 'AGT', coll: 'Spark', decor: 'x', specs: { th: 12, cl: 32, ch: false } };
+  assert.strictEqual(CardGen.cardData(p, {}, row('Spark')).data.bevel, false);
+  assert.strictEqual(row('Spark').country, 'Турция');
+  assert.strictEqual(row('Effect').country, undefined);   // no source for the country: no badge
+  // an entry saved by hand in the Studio does not override the reference row
+  const manual = [{ factory: 'AGT', collection: 'Effect', lock: 'X', verifiedBy: 'platform_saved' }];
+  assert.strictEqual(M.mergedCollection({ factory: 'AGT', coll: 'Effect' }, COLLS, manual).lock, 'L2C');
 });

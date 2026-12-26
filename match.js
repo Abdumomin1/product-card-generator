@@ -65,13 +65,24 @@
     return out;
   }
 
+  /** Декор перед артикулом: без размеров, «V», «AC4», «PARKE», скобок и косых черт. */
+  function decorBefore(s) {
+    return s.replace(/\d+[.,]?\d*(\s*[*xх×]\s*\d+[.,]?\d*)+/gi, ' ')
+      .replace(/\bAC\s*\d\b/gi, ' ').replace(/\bPARKE\b/gi, ' ').replace(/\bV(?=\s*\/)/g, ' ')
+      .replace(/[()\/]/g, ' ').replace(/[\s-]+$/, '').replace(/\s+/g, ' ').trim();
+  }
+
   /** Название декора из номенклатуры: всё, что после артикула, без размеров и «Aqua Lock». */
   function decorFrom(nom, art) {
     var s = String(nom);
     var a = String(art || '').split(/\s+/)[0];
     if (a && a !== '—') {
       var i = up(s).indexOf(up(a));
-      if (i >= 0) s = s.slice(i + a.length);
+      if (i >= 0) {
+        // AGT пишет артикул в конце: «MARCO POLO V / (8*191*1.200)/SAMOA-PRK916» — декор стоит перед ним
+        if (/^PRK/i.test(a) && !s.slice(i + a.length).trim()) return decorBefore(s.slice(0, i)) || String(nom);
+        s = s.slice(i + a.length);
+      }
     }
     s = s.replace(/\((Left|Right)\)/ig, '')
          .replace(/\s*(aqua\s*)?lock\s*$/i, '')
@@ -281,6 +292,18 @@
     return null;
   }
 
+  /**
+   * То же, но с дополнением из data/verified_products.json: запись с официальным источником дополняет и уточняет строку
+   * справочника (пустое значение "" убирает неподтверждённое). Регистр не важен: «MARCO POLO» = «Marco Polo».
+   */
+  function mergedCollection(p, colls, verified) {
+    var low = function (s) { return String(s || '').trim().toLowerCase(); };
+    var base = collectionFor(p, colls);
+    var v = (verified || []).filter(function (x) { return x.factory === p.factory && low(x.collection) === low(p.coll); })[0] || null;
+    if (!base || !v) return base || v;
+    return /^official/.test(v.verifiedBy || '') ? Object.assign({}, base, v) : base;
+  }
+
   /** Имя файла для бота: номенклатура без знаков, запрещённых в именах файлов. */
   function fileNameFor(p, ext) {
     return p.nom.replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim() + '.' + (ext || 'jpg');
@@ -289,7 +312,7 @@
   var api = {
     parseCSV: parseCSV, productsFromRows: productsFromRows, match: match, fileNameFor: fileNameFor,
     specsFromLine: specsFromLine, decorFrom: decorFrom, hintedFactories: hintedFactories, up: up,
-    matchRegistered: matchRegistered, collectionFor: collectionFor, decorKey: decorKey,
+    matchRegistered: matchRegistered, collectionFor: collectionFor, mergedCollection: mergedCollection, decorKey: decorKey,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Match = api;

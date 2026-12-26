@@ -570,16 +570,18 @@
     var cat = (mRes.list[0] && mRes.list[0].p) || null;
     if (!factory && cat) factory = cat.factory;
 
-    var rec = null;
+    var rec = null, best = 0;
     var checkList = VERIFIED.concat(COLLS);
     for (var i = 0; i < checkList.length; i++) {
       var it = checkList[i];
       if (factory && it.factory !== factory) continue;
-      if (cat && it.collection === cat.coll) { rec = it; break; }
+      if (cat && it.collection === cat.coll) { rec = it; best = 99; break; }
       var al = it.aliases || [];
       var hit = (it.collection && low.indexOf(String(it.collection).toLowerCase()) >= 0) ||
         al.some(function (a) { return up.indexOf(Match.up(a)) >= 0; });
-      if (hit) { rec = it; break; }
+      // «Effect Premium» содержит и «Effect»: берём самое длинное совпадение
+      var len = hit ? (low.indexOf(String(it.collection || '').toLowerCase()) >= 0 ? String(it.collection).length : 1) : 0;
+      if (len > best) { rec = it; best = len; }
     }
 
     var fields = {};
@@ -981,7 +983,7 @@
   [].forEach.call(document.querySelectorAll('input[name=mode]'), function (r) { r.onchange = redrawAll; });
 
   function batchCollectionFor(p) {
-    return Match.collectionFor(p, COLLS) || Match.collectionFor(p, VERIFIED);
+    return Match.mergedCollection(p, COLLS, VERIFIED);
   }
 
   function draw(x, img) {
@@ -1157,7 +1159,7 @@
       .then(function () { btn.disabled = false; btn.textContent = 'ZIP для рассылки в Telegram'; });
   };
 
-  var logos = Object.keys(BR).map(function (k) { return CardGen.asset(BR[k].logo); });
+  var logos = [].concat.apply([], Object.keys(BR).map(function (k) { return CardGen.logosOf(BR[k]).map(CardGen.asset); }));
   renderBrands();
   renderStudioSpecs();
   Promise.all([CardGen.init(), loadLocal(), checkPlatform()].concat(logos)).then(function () {

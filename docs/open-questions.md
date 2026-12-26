@@ -3,7 +3,8 @@
 Закрытый вопрос удаляем отсюда и пишем решение в [decisions.md](decisions.md).
 
 ## Нужен ответ владельца
-- **AGT PRK923–925 «YOGA».** На сайте YOGA COLLECTION и YOGA COLLECTION PREMIUM, фото разные. Какая наша?
+- **AGT: страна.** «Made in Türkiye» ставим всем коллекциям? Источник есть только у Marco Polo и Spark ([agt.md](agt.md)).
+- **AGT PRUVA PRK223.** Фото в реестре — со страницы Pruva XL («Ales»), а наш товар — Pruva 188×1200 («Alesta»). Рисунок тот же?
 - **Кронотекс.** Крупный план на сайте только баннером 1170×400 (растянется в 2,7 раза). Брать или ждать источник?
 - **Кронопол и Ultrafloor.** Сайты не отдают фото (Cloudflare / «Database Error»). Запросить фото декоров у заводов?
 - **Логотип Ultrafloor.** Откуда файл: брендбук, письмо завода? Без источника не подключаем.
@@ -40,7 +41,7 @@
   4. Для всех коллекций с `Aqua Lock` в 1С (`Caspian`, `Compliment`, `Dovod`, `Ecologik`, `Fanat`, `Grotesk`, `Homestandart`, `Magister`, `Mediator`, `Regista`, `Royalife`, `Synchropolis`, `Woodroyal`, `Arto`) — какой единый замок пишем (**`AquaOut`** / **`Angle-Angle`** / **`5G`**) и какую влагостойкость (например, **`24 часа`** или **`Влагостойкий`**)?
   5. Подтверждаем ли **Россия** + **`E1`** для `Homestandart`, `Ecologik`, `ET 7/32`, `RTK`, `RTS`, `Woodroyal`, `Arto`?
 - [ ] **AGT**:
-  6. Для `Effect`, `Effect Elegance`, `Effect Premium`, `MOOD`, `Natura Line`, `PRUVA`, `Concept Neo`, `YOGA`, `Spark`: подтверждаем ли общие для завода **Турция**, **Эко `E0`** и замок **`L2C Lock System`** (или у части старых коллекций `Uniclic`)?
+  6. `E0` и замок `L2C` подтверждены каталогом завода 10.2022. Осталась страна — вопрос в начале файла.
 - [ ] **Ultrafloor / Ultrablack / Кроношпан Егорьевск и Сморгонь**:
   7. Какой замок и 4-й значок (например, `O.R.C.A.` / `E1` / без 4-го) ставим для **`Ultrablack`** и **`Ultrafloor`** (`TwinClick` / `1clic2go pure`)? И для **`Кроношпан Егорьевск`** (Россия) и **`Кроношпан Сморгонь`** (Беларусь)?
 - [ ] **Бамонт (Joss Beaumont)**:
@@ -58,7 +59,7 @@
 
 ## Работа для Claude (без владельца)
 - Свисс Кроно: замок и влагостойкость для 11 коллекций — поискать техлисты на swisskrono.ru.
-- AGT: гарантия, страна, влагостойкость на agt.com.tr.
+- AGT: что именно защищено 24 ч (поверхность, замок) у Effect, Natura Line — agtwood.ru; фото YOGA PRK923–925 взять со страницы YOGA COLLECTION.
 - Эггер Home/Classic: влагостойкость — PDF коллекций на egger-russia.ru.
 - Liberte (Joss Beaumont): на сайте 12 мм, 33 класс, AC5 — совпадает с партией Maff; проверить и записать
   в `collections.xlsx` (замок, AC).

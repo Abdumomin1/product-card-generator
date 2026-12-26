@@ -13,6 +13,7 @@
 |---|---|---|
 | Фото декоров | [photos.md](photos.md) | `photos/manifest.json`, `tools/add_photo.py`, `tools/collect_*.py` |
 | Логотипы | [logos.md](logos.md) | `brands.js`, `card/logo-*.png` |
+| AGT: логотипы коллекций, характеристики | [agt.md](agt.md) | `brands.js`, `card/agt/`, `data/verified_products.json` |
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
 | Источники: порядок поиска и список по заводам | [SOURCES.md](../SOURCES.md) | `data/sites.json` |
 | Дизайн карточки (вёрстка, баланс значков) | [card-design.md](card-design.md) | `card/cardgen.js`, `tests/cardgen.test.js` |

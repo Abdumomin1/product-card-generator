@@ -43,6 +43,19 @@ window.BRANDS = {
   'AGT': {
     // Файл прислал владелец 12.12.2026, совпадает с логотипом в шапке agt.com.tr (сверено по снимку сайта).
     logo: 'logo-agt.png', logoSource: 'https://www.agt.com.tr/', name: 'AGT', title: '{art} {decor}',
+    // Логотипы коллекций — рядом с логотипом завода. Имена — как в «Каталоге» (регистр не важен).
+    collections: {
+      'Marco Polo': { logo: 'agt/marco-polo.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 15' },
+      'MOOD': { logo: 'agt/mood.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 39' },
+      'YOGA': { logo: 'agt/yoga.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 59' },
+      'Spark': { logo: 'agt/spark.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 83' },
+      'Effect': { logo: 'agt/effect.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 103' },
+      'Concept Neo': { logo: 'agt/concept-neo.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 139' },
+      'Natura Line': { logo: 'agt/natura-line.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 183' },
+      'PRUVA': { logo: 'agt/pruva.png', logoSource: 'каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 219' },
+      'Effect Premium': { logo: 'agt/effect-premium.png', logoSource: 'файл завода, прислал владелец 26.12.2026' },
+      'Effect Elegance': { logo: 'agt/effect-elegance.png', logoSource: 'файл завода, прислал владелец 26.12.2026' },
+    },
   },
   'Кронотекс': {
     // Файл прислал владелец 12.12.2026, совпадает с логотипом в шапке kronotex.ru (сверено по снимку сайта).

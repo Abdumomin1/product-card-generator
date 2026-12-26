@@ -73,3 +73,15 @@ test('collection row is found by exact factory and collection', () => {
   assert.strictEqual(M.collectionFor(P.find((x) => x.art === 'EPL265'), colls).lock, 'CLIC it!');
   assert.strictEqual(M.collectionFor(P.find((x) => x.factory === 'Бамонт'), colls), null);
 });
+
+test('AGT names with the article at the end: the decor is what stands before it', () => {
+  const rows = [['Завод', 'Коллекция', 'Артикул', 'Номенклатура'],
+    ['AGT', 'MARCO POLO', 'PRK916', 'MARCO POLO V / (8*191*1.200)/SAMOA-PRK916'],
+    ['AGT', 'MARCO POLO', 'PRK915', 'MARCO POLO V / 8X191X1200 FLORIDA / PRK915'],
+    ['AGT', 'YOGA', 'PRK927', 'YOGA V / 8X191X1200 AC4 /PARKE Mantra-PRK927'],
+    ['AGT', 'MOOD', 'PRK1001', 'MOOD V/ (10*325*1195) Marine-PRK1001'],
+    ['AGT', 'PRUVA', 'PRK223', 'PRUVA (8*188*1200) ALESTA-PRK223'],
+    ['AGT', 'Concept Neo', 'PRK600', 'Concept Neo 10мм PRK600 1,195*0,1545 Casella']];
+  assert.deepStrictEqual(M.productsFromRows(rows, 'Ламинат').map((p) => p.decor),
+    ['SAMOA', 'FLORIDA', 'Mantra', 'Marine', 'ALESTA', 'Casella']);
+});
