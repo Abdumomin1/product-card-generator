@@ -232,3 +232,12 @@ test('AGT profiles: outlines match the factory size', () => {
     assert.ok(Math.abs(Math.max(...ys) - Math.min(...ys) - h) <= 0.6, m + ' height');
   }
 });
+
+test('AGT wall panels: the decor on the card is named as in 1C', () => {
+  const { items } = require('../incoming/agt-panels/list.json');
+  const norm = (t) => t.toLowerCase().replace(/\s+/g, ' ');
+  for (const it of items.filter((x) => x.confirmed)) for (const nom of it.nomenclature) {
+    const name = norm(nom).replace(/^.*\d\*0,\d+ /, '');      // after the size: "Matt Teak"
+    assert.strictEqual(norm(it.decor), name, nom);
+  }
+});
