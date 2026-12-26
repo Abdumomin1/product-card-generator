@@ -209,3 +209,25 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
   const manual = [{ factory: 'AGT', collection: 'Effect', lock: 'X', verifiedBy: 'platform_saved' }];
   assert.strictEqual(M.mergedCollection({ factory: 'AGT', coll: 'Effect' }, COLLS, manual).lock, 'L2C');
 });
+
+test('wall panels: own facts become icons after the standard ones', () => {
+  const p = { factory: 'AGT', art: '239', decor: 'Light Walnut', specs: { th: 18 } };
+  const d = CardGen.cardData(p, {}, { emission: 'E0' }).data;
+  assert.strictEqual(CardGen.iconsFor(d).length, 2);
+  d.facts = [{ top: 'Ширина', bottom: 'панели', value: '121 мм' }];
+  const icons = CardGen.iconsFor(d);
+  assert.strictEqual(icons.length, 3);
+  assert.strictEqual(icons[2].extra.value, '121 мм');
+  assert.deepStrictEqual(icons[2].label, ['Ширина', 'панели']);
+});
+
+test('AGT profiles: outlines match the factory size', () => {
+  const { profiles } = require('../data/agt_profiles.json');
+  const size = { 'LB-3771': [121, 18], 'LB-2050': [144, 18], 'LB-2200': [100, 18], 'LB-3783': [158, 12], 'LB-3821': [128, 18] };
+  assert.deepStrictEqual(Object.keys(profiles).sort(), Object.keys(size).sort());
+  for (const [m, [w, h]] of Object.entries(size)) {
+    const xs = profiles[m].map((p) => p[0]), ys = profiles[m].map((p) => p[1]);
+    assert.ok(Math.abs(Math.max(...xs) - Math.min(...xs) - w) <= 0.6, m + ' width');
+    assert.ok(Math.abs(Math.max(...ys) - Math.min(...ys) - h) <= 0.6, m + ' height');
+  }
+});
