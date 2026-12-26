@@ -12,12 +12,12 @@ const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
 // Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
 // sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
 // on the model's page at www.agtwood.com. No Blue Angel: the register at blauer-engel.de lists only AGT laminate.
-// LB-2050 has no width: drawing and site say 144 mm, the factory presentation and the catalog say 140 mm.
+// LB-2050 is 144 mm by the drawing and the model's page; the catalog and the factory presentation say 140 mm.
 // LB-2200: the drawing states that the product was revised and is now supplied under the code LB-2200-Y.
 const BASE = { th: 18, length: 2800, material: 'МДФ', emission: 'E0', tse: true };
 const SPECS = {
   'LB-3771': { ...BASE, width: 121 },
-  'LB-2050': { ...BASE },
+  'LB-2050': { ...BASE, width: 144 },
   'LB-2200': { ...BASE, width: 100 },
 };
 const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -79,13 +79,13 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         } else {                                    // a cut-out panel: whole, on a plain background
           const bg = g.createLinearGradient(0, 0, 0, 862); bg.addColorStop(0, '#E9E5DD'); bg.addColorStop(1, '#CFC9BE');
           g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080);
-          const k = Math.min(720 / h, 700 / w);
+          const k = Math.min(664 / h, 640 / w);
           g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 28; g.shadowOffsetX = 10; g.shadowOffsetY = 10;
-          g.drawImage(t, x0, y0, w, h, 540 - w * k / 2, 480 - h * k / 2, w * k, h * k);
+          g.drawImage(t, x0, y0, w, h, 540 - w * k / 2, 506 - h * k / 2, w * k, h * k);
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission }).data;
-        d.profile = profile;
+        d.profile = profile; d.profileWidth = spec.width;
         d.facts = [
           spec.width && { top: 'Ширина', bottom: 'панели', value: spec.width + ' мм' },
           { top: 'Длина', bottom: 'панели', value: spec.length + ' мм' },

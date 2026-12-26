@@ -93,7 +93,29 @@
     g.lineTo(x, y + tl); g.arcTo(x, y, x + tl, y, tl);
     g.closePath();
   }
+  /**
+   * Прямоугольник с плавными углами, как у иконок iPhone: угол — четверть суперэллипса, а не дуга круга,
+   * поэтому прямая переходит в скругление без излома. Размер угла — сколько он занимает по каждой стороне.
+   */
+  var SMOOTH = 3;
+  function smoothRect(g, x, y, w, h, tl, tr, br, bl) {
+    var N = 24;
+    function corner(cx, cy, r, sx, sy, fromSide) {      // cx, cy — центр угла; sx, sy — куда он смотрит
+      for (var i = 0; i <= N; i++) {
+        var a = (fromSide ? i : N - i) / N * Math.PI / 2;
+        g.lineTo(cx + sx * r * Math.pow(Math.max(0, Math.cos(a)), 2 / SMOOTH), cy + sy * r * Math.pow(Math.max(0, Math.sin(a)), 2 / SMOOTH));
+      }
+    }
+    g.beginPath();
+    g.moveTo(x + tl, y);
+    corner(x + w - tr, y + tr, tr, 1, -1, false);
+    corner(x + w - br, y + h - br, br, 1, 1, true);
+    corner(x + bl, y + h - bl, bl, -1, 1, false);
+    corner(x + tl, y + tl, tl, -1, -1, true);
+    g.closePath();
+  }
   /** Рамка-«капля»: круг со слегка срезанным правым верхним углом, как в шаблоне. */
+  var LOGO_PAD = 34;   // отступ логотипа от краёв плашки (владелец, 26.12.2026: без лишнего воздуха)
   var ICON_W = 100;    // рамки и PNG-значки — один размер 100×98 (калибровка Antigravity, 18.12.2026)
   function dropFrame(g, cx, cy) {
     var w = ICON_W, h = 98, x = cx - w / 2, y = cy - h / 2;
@@ -432,21 +454,30 @@
   }
 
   /** Форма панели в разрезе — плашка справа сверху. pts — контур [x, y] в мм, лицевая сторона сверху. */
-  function drawProfile(g, pts) {
+  function drawProfile(g, pts, widthMm) {
     var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
     var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
     var w = Math.max.apply(null, xs) - x0, h = Math.max.apply(null, ys) - y0;
-    var bx = 736, bw = W - bx, bh = 134;
-    roundRect(g, bx, -40, bw + 40, bh + 40, 0, 0, 0, 54);
+    var bx = 736, bw = W - bx, bh = 150;
+    smoothRect(g, bx, -40, bw + 40, bh + 40, 0, 0, 0, 96);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
-    var cx = bx + bw / 2 + 4, k = Math.min(286 / w, 64 / h);
+    var cx = bx + bw / 2, k = Math.min(280 / w, 52 / h);
     g.beginPath();
     pts.forEach(function (p, i) {
-      var x = cx + (p[0] - x0 - w / 2) * k, y = 46 + (p[1] - y0 - h / 2) * k;
+      var x = cx + (p[0] - x0 - w / 2) * k, y = 40 + (p[1] - y0 - h / 2) * k;
       if (i) g.lineTo(x, y); else g.moveTo(x, y);
     });
     g.closePath(); g.fillStyle = NAVY; g.fill();
-    fitText(g, 'Форма панели в разрезе', cx, 104, 270, 'italic', '700', 22, 12, NAVY);
+    if (widthMm) {                                     // размерная линия под контуром
+      var dy = 88, a = cx - w * k / 2, b = cx + w * k / 2, half = 48;
+      g.strokeStyle = NAVY; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(cx - half, dy); g.lineTo(a, dy); g.moveTo(a + 8, dy - 7); g.lineTo(a, dy); g.lineTo(a + 8, dy + 7);
+      g.moveTo(cx + half, dy); g.lineTo(b, dy); g.moveTo(b - 8, dy - 7); g.lineTo(b, dy); g.lineTo(b - 8, dy + 7);
+      g.stroke();
+      fitText(g, widthMm + ' мм', cx, dy + 1, half * 2 - 8, 'italic', '900', 26, 14, NAVY);
+    }
+    fitText(g, 'Форма панели в разрезе', cx + 6, 122, 250, 'italic', '700', 21, 12, NAVY);
   }
 
   // ───────── сборка ─────────
@@ -468,28 +499,30 @@
     var logo = b.logo && b.logoSource ? images[b.logo] : null;
     if (logo) {
       var hasColl = !!d.collectionBadge;
-      var pw = Math.max(200, Math.min(logo.width, 420) + 66), ph = 100;
-      var lk = Math.min(1, (pw - 50) / logo.width, (ph - 24) / logo.height);
-      var lw = logo.width * lk, lh = logo.height * lk;
-      if (hasColl) pw = Math.min(580, Math.max(pw + 150, lw + 210));
-      roundRect(g, 4 - 40, -40, pw + 40, ph + 40, 0, 0, 54, 54);
+      // ширина плашки — по логотипу: слева и справа одинаковый отступ LOGO_PAD
+      var ph = 100, lk = Math.min(1, 436 / logo.width, (ph - 24) / logo.height);
+      var lw = logo.width * lk, lh = logo.height * lk, pw = lw + 2 * LOGO_PAD, gap = 24, cw = 0;
+      if (hasColl) {
+        g.font = font('normal', '900', 28);
+        cw = Math.min(Math.ceil(g.measureText(d.collectionBadge).width) + 2, Math.max(90, 580 - pw - gap));
+        pw += gap + cw;
+      }
+      smoothRect(g, -40, -40, pw + 40, ph + 40, 0, 0, 92, 0);
       g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
-      var lx = hasColl ? 28 : 4 + (pw - lw) / 2;
+      var lx = LOGO_PAD;
       g.drawImage(logo, lx, (ph - lh) / 2, lw, lh);
       if (hasColl) {
-        var cx = lx + lw + (pw - (lx + lw) - 18) / 2;
-        var cw = Math.max(90, pw - (lx + lw) - 32);
-        fitText(g, d.collectionBadge, cx, ph / 2 + 2, cw, 'normal', '900', 28, 15, NAVY);
+        fitText(g, d.collectionBadge, lx + lw + gap + cw / 2, ph / 2 + 2, cw, 'normal', '900', 28, 15, NAVY);
       }
     }
 
-    if (d.profile && d.profile.length > 2) drawProfile(g, d.profile);
+    if (d.profile && d.profile.length > 2) drawProfile(g, d.profile, d.profileWidth);
 
     // Страна производства — справа над панелью
     drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));
 
     // нижняя панель
-    roundRect(g, 3, 862, W - 6, H, 74, 74, 0, 0);
+    smoothRect(g, 3, 862, W - 6, H, 130, 130, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 7; g.strokeStyle = GOLD; g.stroke();
 
     fitText(g, d.title, W / 2, 894, 920, 'italic', '900', 42, 22, TITLE);
