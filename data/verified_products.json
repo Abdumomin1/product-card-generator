@@ -43,7 +43,8 @@
       "verifiedBy": "official_catalog",
       "country": "Турция",
       "waterHours": "",
-      "waterNote": "Водостойкий"
+      "waterNote": "Водостойкий",
+      "boardWidth": "191"
     },
     {
       "key": "agt::effect premium::12/33",
@@ -61,7 +62,8 @@
       "verifiedBy": "official_catalog",
       "country": "Турция",
       "waterHours": "",
-      "waterNote": "Водостойкий"
+      "waterNote": "Водостойкий",
+      "boardWidth": "189"
     },
     {
       "key": "agt::effect elegance::12/33",
@@ -79,7 +81,8 @@
       "verifiedBy": "official_catalog",
       "country": "Турция",
       "waterHours": "",
-      "waterNote": "Водостойкий"
+      "waterNote": "Водостойкий",
+      "boardWidth": "154.5"
     },
     {
       "key": "agt::natura line::8/32",
@@ -97,7 +100,8 @@
       "verifiedBy": "official_catalog",
       "country": "Турция",
       "waterHours": "",
-      "waterNote": "Водостойкий"
+      "waterNote": "Водостойкий",
+      "boardWidth": "191"
     },
     {
       "key": "agt::pruva::8/32",
@@ -150,7 +154,8 @@
       "verifiedBy": "official_catalog",
       "waterHours": "",
       "country": "Турция",
-      "waterNote": "Водостойкий"
+      "waterNote": "Водостойкий",
+      "boardWidth": "154.5"
     },
     {
       "key": "agt::yoga::8/32",
@@ -168,7 +173,8 @@
       "verifiedBy": "official_catalog",
       "waterHours": "",
       "country": "Турция",
-      "waterNote": "Водостойкий"
+      "waterNote": "Водостойкий",
+      "boardWidth": "191"
     },
     {
       "key": "agt::spark::12/32",

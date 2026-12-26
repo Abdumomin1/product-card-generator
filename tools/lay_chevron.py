@@ -1,10 +1,10 @@
 """Lay a wider chevron floor from the slats of a small factory swatch.
 
-The factory catalog shows AGT Pruva (188 mm) only as a swatch of three columns, so the card
-looked too close. This cuts the nine complete slats out of that swatch and lays them in five
+The factory catalog of 10.2022 shows most AGT Pruva decors (188 mm) only as a swatch of three
+columns, so the card looked too close. This cuts the nine complete slats out of that swatch and lays them in five
 columns, at the original resolution. Slats are turned or mirrored, never recoloured or redrawn.
 
-    python tools/lay_chevron.py swatch.png out.jpg
+    python tools/lay_chevron.py swatch.png out.jpg [decor]
 """
 import random
 import sys
@@ -12,22 +12,28 @@ import sys
 import numpy as np
 from PIL import Image
 
-COLUMNS = [(1, 199, 1), (202, 398, -1), (403, 601, 1)]   # x0, x1, slope sign (1 = descending)
-SLOPE, FIRST, PITCH = 175, 87, 137                       # px: drop across a column, first seam, slat height
+# columns of the swatch: x0, x1, slope sign (1 = descending), first seam in px
+DECORS = {
+    "alesta": [(1, 199, 1, 87), (202, 398, -1, 87), (403, 601, 1, 87)],
+    "cenova": [(1, 199, 1, 86), (202, 398, -1, 87), (403, 601, 1, 84)],
+    "patalya": [(1, 199, 1, 86), (202, 398, -1, 87), (403, 601, 1, 84)],
+    "parima": [(1, 196, -1, 63), (199, 396, 1, 68), (400, 598, -1, 66)],
+}
+SLOPE, PITCH = 175, 137                                  # px: drop across a column, slat height
 WIDTH, COLS = 200, 5
 
 
-def slats(a):
+def slats(a, columns):
     """Complete slats, each sheared to a rectangle, all in the descending orientation."""
     out = []
-    for x0, x1, sign in COLUMNS:
+    for x0, x1, sign, first in columns:
         col = a[:, x0:x1]
         if sign < 0:
             col = col[:, ::-1]
         w = col.shape[1]
         drop = [round(SLOPE * x / (w - 1)) for x in range(w)]
         for n in range(3):
-            y = FIRST + 1 + n * PITCH
+            y = first + 1 + n * PITCH
             s = np.stack([col[y + d:y + d + PITCH, x] for x, d in enumerate(drop)], 1)
             out.append(np.asarray(Image.fromarray(s).resize((WIDTH, PITCH), Image.LANCZOS)))
     return out
@@ -45,8 +51,8 @@ def plan(rows, kinds, seed):
     return put
 
 
-def lay(a, seed=3):
-    parts, size = slats(a), WIDTH * COLS
+def lay(a, columns, seed=3):
+    parts, size = slats(a, columns), WIDTH * COLS
     rows = (size + SLOPE) // PITCH + 2
     out, used = np.zeros((size, size, 3), np.uint8), {}
     strips = [np.zeros((rows * PITCH, WIDTH, 3), np.uint8) for _ in range(COLS)]
@@ -64,4 +70,5 @@ def lay(a, seed=3):
 
 if __name__ == "__main__":
     src = np.asarray(Image.open(sys.argv[1]).convert("RGB"))
-    Image.fromarray(lay(src)).save(sys.argv[2], "JPEG", quality=95, optimize=True)
+    decor = sys.argv[3] if len(sys.argv) > 3 else "alesta"
+    Image.fromarray(lay(src, DECORS[decor])).save(sys.argv[2], "JPEG", quality=95, optimize=True)

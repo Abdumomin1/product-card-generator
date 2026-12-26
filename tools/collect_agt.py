@@ -27,7 +27,7 @@ import add_photo  # noqa: E402
 
 FACTORY = "AGT"
 BASE = "https://www.agt.com.tr"
-FROM_CATALOG = {"PRK223"}   # Pruva 188 mm «Alesta»; the site only has Pruva XLarge «Ales», another print (owner, 2026-12-26)
+FROM_CATALOG = {"PRK215", "PRK223", "PRK224", "PRK225", "PRK226"}   # Pruva 188 mm; the site only has Pruva XLarge, another print (owner, 2026-12-26)
 COLL = re.compile(r"<loc>https://www\.agt\.com\.tr(/urunler/agt-parke/koleksiyonlar/[^/<]+)(?:/[^/<]+)?</loc>")
 DECOR_LINK = re.compile(r"href=(/urunler/agt-parke/koleksiyonlar/[a-z0-9-]+/[a-z0-9-]+)[ >]")
 H1 = re.compile(r'<h1[^>]*>\s*<span[^>]*>(.*?)</span>\s*(.*?)\s*<span[^>]*>\s*(PRK\s?\d{3,4})\s*</span>', re.S)

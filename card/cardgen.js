@@ -154,6 +154,39 @@
     g.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
   }
 
+  /**
+   * Пол со швами. Фото завода «Декор» — сплошной рисунок без стыков (photo.printMm — сколько мм пола на нём),
+   * и товар с фаской выглядит как без неё. Режем рисунок на доски настоящей ширины, каждую сдвигаем вдоль
+   * (стыки вразбежку) и рисуем канавку фаски. Рисунок и цвет самих досок не меняются.
+   */
+  var STAGGER = [0.36, 0.71, 0.17, 0.54, 0.86, 0.28, 0.63, 0.45];
+  function boardColumns(boardMm, printMm) {
+    var w = W * boardMm / printMm, n = Math.ceil(W / w), x0 = (W - n * w) / 2, out = [];
+    for (var i = 0; i < n; i++) out.push({ x: Math.round(x0 + i * w), end: Math.round(x0 + (i + 1) * w), joint: Math.round(H * STAGGER[i % STAGGER.length]) });
+    return out;
+  }
+  function drawBoards(g, photo, boardMm) {
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var s = c.getContext('2d'); s.imageSmoothingQuality = 'high';
+    drawCover(s, photo, 0, 0, W, H);
+    var cols = boardColumns(boardMm, photo.printMm);
+    cols.forEach(function (b) {
+      var x = Math.max(0, b.x), w = Math.min(W, b.end) - x;
+      g.drawImage(c, x, 0, w, H - b.joint, x, b.joint, w, H - b.joint);
+      g.drawImage(c, x, H - b.joint, w, b.joint, x, 0, w, b.joint);
+    });
+    var groove = function (x, y, w, h) {
+      var v = h > w;
+      g.fillStyle = 'rgba(0,0,0,.17)'; g.fillRect(v ? x - 1 : x, v ? y : y - 1, v ? 5 : w, v ? h : 5);
+      g.fillStyle = 'rgba(0,0,0,.42)'; g.fillRect(x, y, v ? 3 : w, v ? h : 3);
+      g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(v ? x + 4 : x, v ? y : y + 4, v ? 1.5 : w, v ? h : 1.5);
+    };
+    cols.forEach(function (b, i) {
+      groove(b.x, b.joint - 1, b.end - b.x, 3);
+      if (i) groove(b.x - 1, 0, 3, H);
+    });
+  }
+
   // ───────── данные карточки ─────────
   function titleOf(tpl, p) {
     var th = p.specs && p.specs.th, cl = p.specs && p.specs.cl;
@@ -263,6 +296,7 @@
       th: th ? String(th) : '', cl: cl ? String(cl) : '', ac: ac,
       bevel: ch === true ? true : ch === false ? false : null,
       bevelType: bevelType,
+      boardMm: ch === true && coll ? parseFloat(coll.boardWidth) || 0 : 0,
       lock: lock, water: water, waterDrops: water.length ? drops : null,
       country: country,
       madeInRussia: country === 'Россия',
@@ -565,7 +599,8 @@
     var g = canvas.getContext('2d');
     g.imageSmoothingQuality = 'high';
     g.fillStyle = '#ddd'; g.fillRect(0, 0, W, H);
-    if (photo) drawCover(g, upright(photo), 0, 0, W, H);
+    if (photo && photo.printMm && d.boardMm) drawBoards(g, photo, d.boardMm);
+    else if (photo) drawCover(g, upright(photo), 0, 0, W, H);
 
     var b = d.brand;
 
@@ -639,7 +674,7 @@
   var api = {
     W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META, COUNTRY_OFF: COUNTRY_OFF,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, logosOf: logosOf, iconsFor: iconsFor,
-    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters,
+    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, boardColumns: boardColumns,
   };
   root.CardGen = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

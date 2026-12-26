@@ -476,6 +476,7 @@
 
   function setStudioPhoto(im, name, reg) {
     STUDIO.img = im;
+    im.printMm = reg && reg.printMm || 0;
     STUDIO.fileName = name || 'photo.jpg';
     STUDIO.regEntry = reg || null;
     if (reg) {
@@ -777,6 +778,10 @@
     if (coll) {
       coll.extraPreference = $('stExtraPref').value || undefined;
       coll.showCollectionInHeader = $('stShowColl').checked;
+      // ширина доски для швов: поиск её не возвращает, берём из справочника
+      var low = function (s) { return String(s || '').trim().toLowerCase(); };
+      var rec = VERIFIED.filter(function (v) { return v.factory === fac && v.boardWidth && [low(v.collection), low(v.name)].indexOf(low(coll.collection)) >= 0; })[0];
+      if (rec) coll.boardWidth = rec.boardWidth;
     }
     var th = coll && coll.thickClass ? +coll.thickClass.split('/')[0] : 0;
     var cl = coll && coll.thickClass ? +coll.thickClass.split('/')[1] : 0;
@@ -953,6 +958,7 @@
           if (!reg) { ITEMS.push({ file: f.name, img: null, reg: null }); return; }
           return loadImg(f).then(function (im) {
             if (!im) { toast('Не открылся файл ' + f.name); return; }
+            im.printMm = reg.printMm || 0;
             ITEMS.push({ file: f.name, img: im, reg: reg });
           });
         });

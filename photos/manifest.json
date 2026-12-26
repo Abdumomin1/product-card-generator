@@ -49,7 +49,20 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/natura-line/kanyon-mese",
    "image": "https://www.agt.com.tr/medium/Product/Image/72f23e61-2c98-4d4e-8187-f096ad717633",
    "downloaded": "12.12.2026",
-   "coll": "Natura Line"
+   "coll": "Natura Line",
+   "printMm": 1200
+  },
+  {
+   "file": "photos/AGT/PRK215 Likya PRUVA.jpg",
+   "sha256": "db820ade29c79fc6630789c0ea61d0d1627023f921556f39b426397f14f7c271",
+   "factory": "AGT",
+   "art": "PRK215",
+   "decor": "Likya",
+   "page": "",
+   "source": "каталог завода «Parke Katalog» 07.2021, обложка раздела Pruva (решение владельца 26.12.2026)",
+   "image": "",
+   "downloaded": "26.12.2026",
+   "coll": "PRUVA"
   },
   {
    "file": "photos/AGT/PRK223 Alesta PRUVA.jpg",
@@ -64,6 +77,42 @@
    "coll": "PRUVA"
   },
   {
+   "file": "photos/AGT/PRK224 Cenova PRUVA.jpg",
+   "sha256": "890e6733af1aead49a4b33b9dc399343167a9f295f5112d4eb785432977e9b76",
+   "factory": "AGT",
+   "art": "PRK224",
+   "decor": "Cenova",
+   "page": "",
+   "source": "каталог завода «Parke Koleksiyonları» 10.2022, стр. 221; раскладка из плашек этой картинки (решение владельца 26.12.2026)",
+   "image": "",
+   "downloaded": "26.12.2026",
+   "coll": "PRUVA"
+  },
+  {
+   "file": "photos/AGT/PRK225 Parima PRUVA.jpg",
+   "sha256": "e788ba1b86a7edc5e683544849522a6aee0aab9430a96d40d3c055339c686f5d",
+   "factory": "AGT",
+   "art": "PRK225",
+   "decor": "Parima",
+   "page": "",
+   "source": "каталог завода «Parke Koleksiyonları» 10.2022, стр. 219; раскладка из плашек этой картинки (решение владельца 26.12.2026)",
+   "image": "",
+   "downloaded": "26.12.2026",
+   "coll": "PRUVA"
+  },
+  {
+   "file": "photos/AGT/PRK226 Patalya PRUVA.jpg",
+   "sha256": "b7668df94dd1abb7eaca970a3c1d6256e0bcf905158538f4724f87fd442254d2",
+   "factory": "AGT",
+   "art": "PRK226",
+   "decor": "Patalya",
+   "page": "",
+   "source": "каталог завода «Parke Koleksiyonları» 10.2022, стр. 225; раскладка из плашек этой картинки (решение владельца 26.12.2026)",
+   "image": "",
+   "downloaded": "26.12.2026",
+   "coll": "PRUVA"
+  },
+  {
    "file": "photos/AGT/PRK502 Nil.jpg",
    "sha256": "88eb390eca1aa9d1eefe75674b9eac75a0c6f753f083ffc196f88ecb4369119d",
    "factory": "AGT",
@@ -71,7 +120,8 @@
    "decor": "Nil",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/natura-line/nil",
    "image": "https://www.agt.com.tr/medium/Product/Image/7e50daa6-0631-4f6e-8a5e-d56f2cf8167d",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK503 Volga.jpg",
@@ -81,7 +131,8 @@
    "decor": "Volga",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/natura-line/volga",
    "image": "https://www.agt.com.tr/medium/Product/Image/94868201-a76c-472b-b040-2a0081c7fe96",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK505 Tuna.jpg",
@@ -91,7 +142,8 @@
    "decor": "Tuna",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/natura-line/tuna",
    "image": "https://www.agt.com.tr/medium/Product/Image/c02309a5-2633-4f9e-b62a-167438dcd930",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK506 Meriç.jpg",
@@ -101,7 +153,8 @@
    "decor": "Meriç",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/natura-line/meric",
    "image": "https://www.agt.com.tr/medium/Product/Image/95582ecf-538d-4769-a38d-4929b9ddc3ef",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK510 Salda Meşe.jpg",
@@ -111,7 +164,8 @@
    "decor": "Salda Meşe",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/natura-line/salda-mese",
    "image": "https://www.agt.com.tr/medium/Product/Image/37198659-5c5b-4f71-bc43-7c6ad3ae3425",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK600 Casella.jpg",
@@ -121,7 +175,8 @@
    "decor": "Casella",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/concept-neo/casella",
    "image": "https://www.agt.com.tr/medium/Product/Image/3094612d-1d29-449e-9d8e-00696dae6a09",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK601 Centro.jpg",
@@ -131,7 +186,8 @@
    "decor": "Centro",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/concept-neo/centro",
    "image": "https://www.agt.com.tr/medium/Product/Image/d487674a-eb84-4ed8-96ea-d839e6d3e315",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK602 Dorino.jpg",
@@ -141,7 +197,8 @@
    "decor": "Dorino",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/concept-neo/dorino",
    "image": "https://www.agt.com.tr/medium/Product/Image/0927a2d4-e54b-4c52-92fa-17069fcf45d4",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK603 Scala.jpg",
@@ -151,7 +208,8 @@
    "decor": "Scala",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/concept-neo/scala",
    "image": "https://www.agt.com.tr/medium/Product/Image/6042913d-08ae-4ced-ae87-51d120c91f1e",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK604 Moderna.jpg",
@@ -161,7 +219,8 @@
    "decor": "Moderna",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/concept-neo/moderna",
    "image": "https://www.agt.com.tr/medium/Product/Image/ee4d53bd-8ada-4401-a025-b2626487669d",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK901 Toros.jpg",
@@ -171,7 +230,8 @@
    "decor": "Toros",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-8-2/toros",
    "image": "https://www.agt.com.tr/medium/Product/Image/a2671f70-6e56-4fdc-aa9c-7f4f3f5226c2",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK902 Tibet Effect.jpg",
@@ -182,7 +242,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/tibet",
    "image": "https://www.agt.com.tr/medium/Product/Image/77c2b19c-2a3c-4c44-82b3-3df5369a7f65",
    "downloaded": "12.12.2026",
-   "coll": "Effect"
+   "coll": "Effect",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK903 Everest Effect Elegance.jpg",
@@ -193,7 +254,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/everest",
    "image": "https://www.agt.com.tr/medium/Product/Image/efb93a0d-19ff-461c-8d7f-20d8deb6938c",
    "downloaded": "12.12.2026",
-   "coll": "Effect Elegance"
+   "coll": "Effect Elegance",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK903 Everest Effect Premium.jpg",
@@ -204,7 +266,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/everest",
    "image": "https://www.agt.com.tr/medium/Product/Image/efb93a0d-19ff-461c-8d7f-20d8deb6938c",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK903 Everest Effect.jpg",
@@ -215,7 +278,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/everest",
    "image": "https://www.agt.com.tr/medium/Product/Image/efb93a0d-19ff-461c-8d7f-20d8deb6938c",
    "downloaded": "12.12.2026",
-   "coll": "Effect"
+   "coll": "Effect",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK904 Alp Effect Elegance.jpg",
@@ -226,7 +290,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/alp",
    "image": "https://www.agt.com.tr/medium/Product/Image/b5ca0d67-974d-4308-b0ec-e13b6bf28cf7",
    "downloaded": "12.12.2026",
-   "coll": "Effect Elegance"
+   "coll": "Effect Elegance",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK904 Alp Effect Premium.jpg",
@@ -237,7 +302,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/alp",
    "image": "https://www.agt.com.tr/medium/Product/Image/b5ca0d67-974d-4308-b0ec-e13b6bf28cf7",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK904 Alp Effect.jpg",
@@ -248,7 +314,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/alp",
    "image": "https://www.agt.com.tr/medium/Product/Image/b5ca0d67-974d-4308-b0ec-e13b6bf28cf7",
    "downloaded": "12.12.2026",
-   "coll": "Effect"
+   "coll": "Effect",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK907 Ural Effect Premium.jpg",
@@ -259,7 +326,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/ural",
    "image": "https://www.agt.com.tr/medium/Product/Image/a67f6293-9bd0-4522-a8b0-086d84271d09",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK907 Ural Effect.jpg",
@@ -270,7 +338,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/ural",
    "image": "https://www.agt.com.tr/medium/Product/Image/a170c77f-13da-4a39-8efa-216fc24ec63a",
    "downloaded": "12.12.2026",
-   "coll": "Effect"
+   "coll": "Effect",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK908 Altay Effect Elegance.jpg",
@@ -281,7 +350,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/altay",
    "image": "https://www.agt.com.tr/medium/Product/Image/382d6249-5973-4a02-803d-eca799e38e0a",
    "downloaded": "12.12.2026",
-   "coll": "Effect Elegance"
+   "coll": "Effect Elegance",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK908 Altay Effect Premium.jpg",
@@ -292,7 +362,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/altay",
    "image": "https://www.agt.com.tr/medium/Product/Image/132f0fcd-adc7-45b6-8824-2b50f56b56d0",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK908 Altay Effect.jpg",
@@ -303,7 +374,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/altay",
    "image": "https://www.agt.com.tr/medium/Product/Image/2e001a4d-ec60-4fa6-94a3-602b0f2e967d",
    "downloaded": "12.12.2026",
-   "coll": "Effect"
+   "coll": "Effect",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK909 Rosso.jpg",
@@ -313,7 +385,8 @@
    "decor": "Rosso",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-aqua-block/rosso",
    "image": "https://www.agt.com.tr/medium/Product/Image/10bab3f7-ceb8-4b1e-af4d-6f2b51c49a00",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK910 Nirvana Effect Elegance.jpg",
@@ -324,7 +397,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/nirvana",
    "image": "https://www.agt.com.tr/medium/Product/Image/4bd9b94e-982e-42c0-a6d9-3f2b19e6e652",
    "downloaded": "12.12.2026",
-   "coll": "Effect Elegance"
+   "coll": "Effect Elegance",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK910 Nirvana Effect Premium.jpg",
@@ -335,7 +409,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/nirvana",
    "image": "https://www.agt.com.tr/medium/Product/Image/4bd9b94e-982e-42c0-a6d9-3f2b19e6e652",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK911 Elbruz.jpg",
@@ -345,7 +420,8 @@
    "decor": "Elbruz",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/elbruz",
    "image": "https://www.agt.com.tr/medium/Product/Image/79d39491-c19a-4497-aba4-c973493a58dd",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK912 Solaro Effect Elegance.jpg",
@@ -356,7 +432,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/solaro",
    "image": "https://www.agt.com.tr/medium/Product/Image/c0e7a3aa-6ead-4011-adc8-57b5cf7fa1f2",
    "downloaded": "12.12.2026",
-   "coll": "Effect Elegance"
+   "coll": "Effect Elegance",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK912 Solaro Effect Premium.jpg",
@@ -367,7 +444,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/solaro",
    "image": "https://www.agt.com.tr/medium/Product/Image/cb39ade4-5185-4c8a-8602-e9c0bdead41b",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK912 Solaro Effect.jpg",
@@ -378,7 +456,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/solaro",
    "image": "https://www.agt.com.tr/medium/Product/Image/61709972-3dcc-4b38-b88b-8772eeab94e2",
    "downloaded": "12.12.2026",
-   "coll": "Effect"
+   "coll": "Effect",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK913 Atlas Effect Elegance.jpg",
@@ -389,7 +468,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/atlas",
    "image": "https://www.agt.com.tr/medium/Product/Image/fae211b9-8b02-479f-8b5f-c630a4000883",
    "downloaded": "12.12.2026",
-   "coll": "Effect Elegance"
+   "coll": "Effect Elegance",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK913 Atlas Effect Premium.jpg",
@@ -400,7 +480,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/atlas",
    "image": "https://www.agt.com.tr/medium/Product/Image/fae211b9-8b02-479f-8b5f-c630a4000883",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect Elegance.jpg",
@@ -411,7 +492,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-elegance/logan",
    "image": "https://www.agt.com.tr/medium/Product/Image/3688074e-2fed-4ca1-b3f7-f13d84b7ec0f",
    "downloaded": "12.12.2026",
-   "coll": "Effect Elegance"
+   "coll": "Effect Elegance",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect Premium.jpg",
@@ -422,7 +504,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/logan",
    "image": "https://www.agt.com.tr/medium/Product/Image/0f170838-4dfd-49e3-b3e3-bd130f0b1c6b",
    "downloaded": "12.12.2026",
-   "coll": "Effect Premium"
+   "coll": "Effect Premium",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect.jpg",
@@ -433,7 +516,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/logan",
    "image": "https://www.agt.com.tr/medium/Product/Image/9b973a76-6ee1-455d-90ff-59f048cde2c0",
    "downloaded": "12.12.2026",
-   "coll": "Effect"
+   "coll": "Effect",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK915 Florida.jpg",
@@ -484,7 +568,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga/asana",
    "image": "https://www.agt.com.tr/medium/Product/Image/f650e223-cb34-41f3-8526-cbdbf3c47670",
    "downloaded": "26.12.2026",
-   "coll": "YOGA"
+   "coll": "YOGA",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK924 Namaste YOGA.jpg",
@@ -495,7 +580,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga/namaste",
    "image": "https://www.agt.com.tr/medium/Product/Image/07dd9c2d-6676-47cb-b6da-a198f5e9957a",
    "downloaded": "26.12.2026",
-   "coll": "YOGA"
+   "coll": "YOGA",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK925 Noda YOGA.jpg",
@@ -506,7 +592,8 @@
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga/noda",
    "image": "https://www.agt.com.tr/medium/Product/Image/8df42096-7973-42dd-8f27-d84c8fe3aca4",
    "downloaded": "26.12.2026",
-   "coll": "YOGA"
+   "coll": "YOGA",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK927 Mantra.jpg",
@@ -516,7 +603,8 @@
    "decor": "Mantra",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga/mantra",
    "image": "https://www.agt.com.tr/medium/Product/Image/c1b8464a-c478-4312-80d5-8bf478c691e5",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/AGT/PRK929 Nidra.jpg",
@@ -526,7 +614,8 @@
    "decor": "Nidra",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/yoga-collection-premium/nidra",
    "image": "https://www.agt.com.tr/medium/Product/Image/e4d25286-6b7c-425f-b789-76115159a966",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 1200
   },
   {
    "file": "photos/Бамонт/Багратион Gusto.jpg",

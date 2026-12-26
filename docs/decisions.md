@@ -52,3 +52,5 @@
 | 26.12.2026 | AGT Effect, Effect Premium, Effect Elegance, Natura Line, Yoga, Concept Neo: значок «Водостойкий» без часов |
 | 26.12.2026 | AGT Pruva PRK223: фото — из каталога завода 10.2022, стр. 223 (исключение из правила «только с сайта»: на сайте только Pruva XL с другим рисунком) |
 | 26.12.2026 | AGT Pruva PRK223: показать дальше, с большим числом плашек — раскладка из плашек картинки завода |
+| 26.12.2026 | AGT Pruva Likya, Cenova, Parima, Patalya: фото из каталогов завода, как у Alesta |
+| 26.12.2026 | У товара с фаской швы между досками должны быть видны (AGT Effect, Effect Premium, Effect Elegance, Natura Line, Yoga, Concept Neo) |

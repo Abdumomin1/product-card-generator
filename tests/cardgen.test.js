@@ -203,6 +203,14 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
     assert.strictEqual(row(c).country, 'Турция', c);   // owner's decision, 2026-12-26
     assert.ok(row(c).ac && row(c).lock && row(c).warrantyYears && row(c).source, c);
   });
+  // board seams: only for bevelled floors, at the real board width
+  const board = (c, ch) => CardGen.cardData({ factory: 'AGT', coll: c, decor: 'x', specs: { th: 8, cl: 32, ch } }, {}, Object.assign({}, row(c), { thickClass: '' })).data.boardMm;
+  assert.strictEqual(board('Effect', true), 191); assert.strictEqual(board('Concept Neo', true), 154.5);
+  assert.strictEqual(board('Effect', false), 0); assert.strictEqual(board('PRUVA', false), 0);
+  const cols = CardGen.boardColumns(191, 1200);
+  assert.strictEqual(cols.length, 7);
+  assert.ok(cols.every((b, i) => !i || (b.x === cols[i - 1].end && b.joint !== cols[i - 1].joint)));
+  assert.ok(cols[0].x <= 0 && cols[6].end >= 1080);
   // the factory does not say what is protected for 24 h, so the owner chose a badge without hours
   ['Effect', 'Effect Premium', 'Effect Elegance', 'Natura Line', 'YOGA', 'Concept Neo'].forEach((c) => {
     assert.deepStrictEqual(CardGen.cardData({ factory: 'AGT', coll: c, decor: 'x', specs: {} }, {}, Object.assign({}, row(c), { thickClass: '' })).data.water, ['Водостойкий'], c);
