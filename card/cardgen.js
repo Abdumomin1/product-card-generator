@@ -379,7 +379,7 @@
     var b = d.brand, list = [];
     if (d.th) list.push({ kind: 'th', below: ['Толщина'] });
     if (d.cl) list.push({ kind: 'cl', above: ['Класс нагрузки'] });
-    if (d.ac) list.push({ kind: 'ac', below: ['Износостойкость'] });
+    if (d.ac) list.push({ kind: 'ac', below: ['Износо-', 'стойкость'] });
     if (d.extra) list.push({ kind: 'extra', above: [d.extra.top, d.extra.bottom] });
     if (d.water.length) list.push({ kind: 'water', below: d.water });
     if (d.bevel !== null) {
