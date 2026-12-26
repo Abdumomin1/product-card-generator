@@ -2,7 +2,7 @@
  "photos": [
   {
    "file": "photos/AGT/PRK1001 Marine.jpg",
-   "sha256": "3d001764cbbecfa0fcfcf40dd5ef507e220e964412725ecbe25cbee0d61fd436",
+   "sha256": "75a1e97e11072e9b8dd9bd908991fb3a7e19b4ca67825a4d57c00cdec691c09c",
    "factory": "AGT",
    "art": "PRK1001",
    "decor": "Marine",
@@ -14,7 +14,7 @@
   },
   {
    "file": "photos/AGT/PRK1002 Marvel.jpg",
-   "sha256": "526fecb55603cd0911e7a12b78ca0f69b5d5bdcf931564b8fc1abdb0fb92bdb0",
+   "sha256": "3826ecdfea522d1b7179528b4c84865f32e17d973fe34e2be566ea0f7121d6dc",
    "factory": "AGT",
    "art": "PRK1002",
    "decor": "Marvel",
@@ -26,7 +26,7 @@
   },
   {
    "file": "photos/AGT/PRK1003 Malta.jpg",
-   "sha256": "edc6f75e3adbcf6d42001772f7065209af01588e03d12aa76a5e30d953dff0fb",
+   "sha256": "fa1a6e699c831f8f9b7d16c0df4eb7d2e5432f98788bc74b99345ce3625b4e35",
    "factory": "AGT",
    "art": "PRK1003",
    "decor": "Malta",
@@ -38,7 +38,7 @@
   },
   {
    "file": "photos/AGT/PRK1004 Mare.jpg",
-   "sha256": "095fd7c5b28faea469b9b70e4803070fe39456d143e34e88f32f0b1a25388fa8",
+   "sha256": "66b7b4360266f232598e03c3b00c4774aa58d1e26fb75c4356ea1d657f58a9e2",
    "factory": "AGT",
    "art": "PRK1004",
    "decor": "Mare",
@@ -50,7 +50,7 @@
   },
   {
    "file": "photos/AGT/PRK201 Kanyon Meşe Natura Line.jpg",
-   "sha256": "1c95b545514bfc9b5d7ff072491e17d95daa830fb09d9d782ec23f6bf08716b3",
+   "sha256": "c80323e73b20d2e8a3f69fa7d3a28e66af2b6018c11f00be0f563bb394f220e7",
    "factory": "AGT",
    "art": "PRK201",
    "decor": "Kanyon Meşe",
@@ -123,7 +123,7 @@
   },
   {
    "file": "photos/AGT/PRK502 Nil.jpg",
-   "sha256": "02fa93fc44ec34b8da0105261a4db053ec6b628c2b706319926ee9a7fa01fba1",
+   "sha256": "5e17d7db72c3bf2e5ca11892d6351f97f00de23ff86253dcbe6e21c53f0f75e4",
    "factory": "AGT",
    "art": "PRK502",
    "decor": "Nil",
@@ -135,7 +135,7 @@
   },
   {
    "file": "photos/AGT/PRK503 Volga.jpg",
-   "sha256": "298267ee6bd1139fe7887ff75b520c10dbe972cd0de9543e4e5b99a25a167bdb",
+   "sha256": "664ab034deb32f86b5956e81dc1825eca32ffd30fd3b9fc60d3bcff29e68002b",
    "factory": "AGT",
    "art": "PRK503",
    "decor": "Volga",
@@ -147,7 +147,7 @@
   },
   {
    "file": "photos/AGT/PRK505 Tuna.jpg",
-   "sha256": "693ee69a646d889384db5984a52c48552621cc3a8c08202ff757856848d7ce37",
+   "sha256": "36f94cae876596333caeef6e332b5e1ae0010ead9158bbc0faa12e0f545ac0b6",
    "factory": "AGT",
    "art": "PRK505",
    "decor": "Tuna",
@@ -159,7 +159,7 @@
   },
   {
    "file": "photos/AGT/PRK506 Meriç.jpg",
-   "sha256": "496bf456c280b188b8f01df6f10e903b431cdd323283b7043604c98e2af63b20",
+   "sha256": "ac7239d0279d2d222ef8b95f4c36fad4f38c3629720ebcf7ae8d2dba54266e32",
    "factory": "AGT",
    "art": "PRK506",
    "decor": "Meriç",
@@ -171,7 +171,7 @@
   },
   {
    "file": "photos/AGT/PRK510 Salda Meşe.jpg",
-   "sha256": "813854e8f6d207927f9886625ce70d2d2f745f4384feef88396e2f5bd5a4deff",
+   "sha256": "b9a7b40abb22164eed8eadd598a06426e52876236327552fae7889a91b5d9b53",
    "factory": "AGT",
    "art": "PRK510",
    "decor": "Salda Meşe",
@@ -183,7 +183,7 @@
   },
   {
    "file": "photos/AGT/PRK600 Casella.jpg",
-   "sha256": "ba6e50038c576faae303dbae63a8507fcdc3c44c26305d5f76966efa9d3a7fec",
+   "sha256": "4ca458e4762b297e0b7acf01e12d136e0cab5464a2c87870ed0b5298c7cc3f21",
    "factory": "AGT",
    "art": "PRK600",
    "decor": "Casella",
@@ -195,7 +195,7 @@
   },
   {
    "file": "photos/AGT/PRK601 Centro.jpg",
-   "sha256": "f320ab82dba7df11d2cfbb2c6024b88422125ce8855cfe4e10aa96e65b0417ac",
+   "sha256": "e63ee7773b3540067e39fc67d10982c4ff9dec2374d41b70f2429859937b1b42",
    "factory": "AGT",
    "art": "PRK601",
    "decor": "Centro",
@@ -207,7 +207,7 @@
   },
   {
    "file": "photos/AGT/PRK602 Dorino.jpg",
-   "sha256": "c4a1c0a9b3a4be483db9fae379c2b98204d3e209e1a6bf174f74e60e64e97c47",
+   "sha256": "55802ee835701749a51bbf4f46d50ef5ef9c474409ed50ec9ae006c4fc80a5a8",
    "factory": "AGT",
    "art": "PRK602",
    "decor": "Dorino",
@@ -219,7 +219,7 @@
   },
   {
    "file": "photos/AGT/PRK603 Scala.jpg",
-   "sha256": "68b361fe2388ed96471d81c92277d2d87eb41613d89482563c7ff36873f99cb4",
+   "sha256": "9a179afbb19793c7df9244f3bc6899c475c52aa1b37dc728fbe6fc082406cc1f",
    "factory": "AGT",
    "art": "PRK603",
    "decor": "Scala",
@@ -231,7 +231,7 @@
   },
   {
    "file": "photos/AGT/PRK604 Moderna.jpg",
-   "sha256": "da960be30a7a2065d4211812a1e78621e2f8bf6a5184eb113291eebb34934d38",
+   "sha256": "efe83e68721555af8da01d8f99165b5970c1a0a7fc5e5400d00dec93d92a4f2c",
    "factory": "AGT",
    "art": "PRK604",
    "decor": "Moderna",
@@ -243,7 +243,7 @@
   },
   {
    "file": "photos/AGT/PRK901 Toros.jpg",
-   "sha256": "06fdb2f4c4f43840d12e4e4fe25ec8330c60ba872249bd69436fac176b03277b",
+   "sha256": "8ad0a698e417d07888a57c4e9b2a87636b7455db26b45fa493e15c684ccc27b1",
    "factory": "AGT",
    "art": "PRK901",
    "decor": "Toros",
@@ -255,7 +255,7 @@
   },
   {
    "file": "photos/AGT/PRK902 Tibet Effect.jpg",
-   "sha256": "ddfe9f640d0767a52d3fe6bb61baac3cb479f4ce5a10eda9b423de3571b545db",
+   "sha256": "1d39283d026f9981017b406319c1375d63a08bbd0599e3f94eb24d2469d634c1",
    "factory": "AGT",
    "art": "PRK902",
    "decor": "Tibet",
@@ -268,7 +268,7 @@
   },
   {
    "file": "photos/AGT/PRK903 Everest Effect Elegance.jpg",
-   "sha256": "22cac4c0c662799cdc56a289d0b7b8b438d2229d31dc54e7690baf490416835b",
+   "sha256": "a38ff0ecaa9cd1b4583ee386e927e2c4f99477150185c0a2ffaff40e4a712c1b",
    "factory": "AGT",
    "art": "PRK903",
    "decor": "Everest",
@@ -281,7 +281,7 @@
   },
   {
    "file": "photos/AGT/PRK903 Everest Effect Premium.jpg",
-   "sha256": "22cac4c0c662799cdc56a289d0b7b8b438d2229d31dc54e7690baf490416835b",
+   "sha256": "a38ff0ecaa9cd1b4583ee386e927e2c4f99477150185c0a2ffaff40e4a712c1b",
    "factory": "AGT",
    "art": "PRK903",
    "decor": "Everest",
@@ -294,7 +294,7 @@
   },
   {
    "file": "photos/AGT/PRK903 Everest Effect.jpg",
-   "sha256": "22cac4c0c662799cdc56a289d0b7b8b438d2229d31dc54e7690baf490416835b",
+   "sha256": "a38ff0ecaa9cd1b4583ee386e927e2c4f99477150185c0a2ffaff40e4a712c1b",
    "factory": "AGT",
    "art": "PRK903",
    "decor": "Everest",
@@ -307,7 +307,7 @@
   },
   {
    "file": "photos/AGT/PRK904 Alp Effect Elegance.jpg",
-   "sha256": "8faf7c158703ba815a4f888d32749a33ac17838dfdb3efc5046f04b89bcd1482",
+   "sha256": "1411457a10e53dde4731ed12cfaae2762ec9aa39465e1fb20cd160ff137b6087",
    "factory": "AGT",
    "art": "PRK904",
    "decor": "Alp",
@@ -320,7 +320,7 @@
   },
   {
    "file": "photos/AGT/PRK904 Alp Effect Premium.jpg",
-   "sha256": "8faf7c158703ba815a4f888d32749a33ac17838dfdb3efc5046f04b89bcd1482",
+   "sha256": "1411457a10e53dde4731ed12cfaae2762ec9aa39465e1fb20cd160ff137b6087",
    "factory": "AGT",
    "art": "PRK904",
    "decor": "Alp",
@@ -333,7 +333,7 @@
   },
   {
    "file": "photos/AGT/PRK904 Alp Effect.jpg",
-   "sha256": "8faf7c158703ba815a4f888d32749a33ac17838dfdb3efc5046f04b89bcd1482",
+   "sha256": "1411457a10e53dde4731ed12cfaae2762ec9aa39465e1fb20cd160ff137b6087",
    "factory": "AGT",
    "art": "PRK904",
    "decor": "Alp",
@@ -346,7 +346,7 @@
   },
   {
    "file": "photos/AGT/PRK907 Ural Effect Premium.jpg",
-   "sha256": "1eccca22b6107741cb51940b0633aeb14bdd11e0f121c9bd5c7b58c871d0a687",
+   "sha256": "7a2fefd89d42f5395f22acc34bb4f34006519f726b68d7341975cab16f6a7483",
    "factory": "AGT",
    "art": "PRK907",
    "decor": "Ural",
@@ -359,7 +359,7 @@
   },
   {
    "file": "photos/AGT/PRK907 Ural Effect.jpg",
-   "sha256": "1eccca22b6107741cb51940b0633aeb14bdd11e0f121c9bd5c7b58c871d0a687",
+   "sha256": "7a2fefd89d42f5395f22acc34bb4f34006519f726b68d7341975cab16f6a7483",
    "factory": "AGT",
    "art": "PRK907",
    "decor": "Ural",
@@ -372,7 +372,7 @@
   },
   {
    "file": "photos/AGT/PRK908 Altay Effect Elegance.jpg",
-   "sha256": "c949600303f278e4eca01611c2f1e3cb078d42dd0e1ecedc4314e4c4fbe6e535",
+   "sha256": "2eb122a4c5dd52ac2a8c10bca2b3dbeb36b83441817f4741b558d8c3dfad7b1b",
    "factory": "AGT",
    "art": "PRK908",
    "decor": "Altay",
@@ -385,7 +385,7 @@
   },
   {
    "file": "photos/AGT/PRK908 Altay Effect Premium.jpg",
-   "sha256": "c949600303f278e4eca01611c2f1e3cb078d42dd0e1ecedc4314e4c4fbe6e535",
+   "sha256": "2eb122a4c5dd52ac2a8c10bca2b3dbeb36b83441817f4741b558d8c3dfad7b1b",
    "factory": "AGT",
    "art": "PRK908",
    "decor": "Altay",
@@ -398,7 +398,7 @@
   },
   {
    "file": "photos/AGT/PRK908 Altay Effect.jpg",
-   "sha256": "c949600303f278e4eca01611c2f1e3cb078d42dd0e1ecedc4314e4c4fbe6e535",
+   "sha256": "2eb122a4c5dd52ac2a8c10bca2b3dbeb36b83441817f4741b558d8c3dfad7b1b",
    "factory": "AGT",
    "art": "PRK908",
    "decor": "Altay",
@@ -411,7 +411,7 @@
   },
   {
    "file": "photos/AGT/PRK909 Rosso.jpg",
-   "sha256": "61497e285f4e7ccabe5b53417c003f62c9f3e11505581ec67b23accc737c4d70",
+   "sha256": "2280d5ed7dcf6f189e06feacb9896dab19e15ed74e3cbb18bf55cb623d2ed46b",
    "factory": "AGT",
    "art": "PRK909",
    "decor": "Rosso",
@@ -423,7 +423,7 @@
   },
   {
    "file": "photos/AGT/PRK910 Nirvana Effect Elegance.jpg",
-   "sha256": "43352bbb4144ceaf7524fa3ffff3a006d11caa54a3b93a9e0da9d14aba019441",
+   "sha256": "ce05a63ef2d224ab93af73e71c910d5e438638db6f91917547ccf7a459b05fba",
    "factory": "AGT",
    "art": "PRK910",
    "decor": "Nirvana",
@@ -436,7 +436,7 @@
   },
   {
    "file": "photos/AGT/PRK910 Nirvana Effect Premium.jpg",
-   "sha256": "43352bbb4144ceaf7524fa3ffff3a006d11caa54a3b93a9e0da9d14aba019441",
+   "sha256": "ce05a63ef2d224ab93af73e71c910d5e438638db6f91917547ccf7a459b05fba",
    "factory": "AGT",
    "art": "PRK910",
    "decor": "Nirvana",
@@ -449,7 +449,7 @@
   },
   {
    "file": "photos/AGT/PRK911 Elbruz.jpg",
-   "sha256": "12ced19c363530117d2826305a26d7efc76165f0022c4915cda1b64eba6d404d",
+   "sha256": "6785c42695762fe4a35b55551cdd5a79e1ff3eaef80cf2893c98aadc2961f87e",
    "factory": "AGT",
    "art": "PRK911",
    "decor": "Elbruz",
@@ -461,7 +461,7 @@
   },
   {
    "file": "photos/AGT/PRK912 Solaro Effect Elegance.jpg",
-   "sha256": "1973daffb414697ed245e1ee57241fd9345ad5e48f4ba0edc79b573a15a1cf66",
+   "sha256": "b5ae38242856fd197269ca70d293f7c14084f6f58003676649845cdb38b4f435",
    "factory": "AGT",
    "art": "PRK912",
    "decor": "Solaro",
@@ -474,7 +474,7 @@
   },
   {
    "file": "photos/AGT/PRK912 Solaro Effect Premium.jpg",
-   "sha256": "1973daffb414697ed245e1ee57241fd9345ad5e48f4ba0edc79b573a15a1cf66",
+   "sha256": "b5ae38242856fd197269ca70d293f7c14084f6f58003676649845cdb38b4f435",
    "factory": "AGT",
    "art": "PRK912",
    "decor": "Solaro",
@@ -487,7 +487,7 @@
   },
   {
    "file": "photos/AGT/PRK912 Solaro Effect.jpg",
-   "sha256": "1973daffb414697ed245e1ee57241fd9345ad5e48f4ba0edc79b573a15a1cf66",
+   "sha256": "b5ae38242856fd197269ca70d293f7c14084f6f58003676649845cdb38b4f435",
    "factory": "AGT",
    "art": "PRK912",
    "decor": "Solaro",
@@ -500,7 +500,7 @@
   },
   {
    "file": "photos/AGT/PRK913 Atlas Effect Elegance.jpg",
-   "sha256": "26ef1be6860f656ce0718d4dc1ef6e62758baba83af10ca1084c9a57b9eff8df",
+   "sha256": "0a9548bfea6e23b953dca085af50ae2dc6b009509cdd4a79bdbd9abaa9ae2fe6",
    "factory": "AGT",
    "art": "PRK913",
    "decor": "Atlas",
@@ -513,7 +513,7 @@
   },
   {
    "file": "photos/AGT/PRK913 Atlas Effect Premium.jpg",
-   "sha256": "26ef1be6860f656ce0718d4dc1ef6e62758baba83af10ca1084c9a57b9eff8df",
+   "sha256": "0a9548bfea6e23b953dca085af50ae2dc6b009509cdd4a79bdbd9abaa9ae2fe6",
    "factory": "AGT",
    "art": "PRK913",
    "decor": "Atlas",
@@ -526,7 +526,7 @@
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect Elegance.jpg",
-   "sha256": "e33296e21fe704102efa245892480cb218d05c9cf124ffc7df4f88def2f5b78c",
+   "sha256": "52c2b5753016de30747e9c9213f90b7d3fbe38c96762f628d61cc5dad11114c0",
    "factory": "AGT",
    "art": "PRK914",
    "decor": "Logan",
@@ -539,7 +539,7 @@
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect Premium.jpg",
-   "sha256": "e33296e21fe704102efa245892480cb218d05c9cf124ffc7df4f88def2f5b78c",
+   "sha256": "52c2b5753016de30747e9c9213f90b7d3fbe38c96762f628d61cc5dad11114c0",
    "factory": "AGT",
    "art": "PRK914",
    "decor": "Logan",
@@ -552,7 +552,7 @@
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect.jpg",
-   "sha256": "e33296e21fe704102efa245892480cb218d05c9cf124ffc7df4f88def2f5b78c",
+   "sha256": "52c2b5753016de30747e9c9213f90b7d3fbe38c96762f628d61cc5dad11114c0",
    "factory": "AGT",
    "art": "PRK914",
    "decor": "Logan",
@@ -565,7 +565,7 @@
   },
   {
    "file": "photos/AGT/PRK915 Florida.jpg",
-   "sha256": "f5ae774f6ee1bb13a200550c4d3bac4d34c46758bafe593315ab00d14134feea",
+   "sha256": "3c4063a487779a629860cea38399f3bd31299a5659c9abb039dd0586e8f5c746",
    "factory": "AGT",
    "art": "PRK915",
    "decor": "Florida",
@@ -578,7 +578,7 @@
   },
   {
    "file": "photos/AGT/PRK916 Samoa.jpg",
-   "sha256": "88e0ff203a13d363f00a3a5d2c13eff51729c85e5c34bc1508e24d2d24088975",
+   "sha256": "ed5a4a9af263b0a9eb3087a29c704e12d4b5aee7f79e3dfb04737c55ff059b20",
    "factory": "AGT",
    "art": "PRK916",
    "decor": "Samoa",
@@ -591,7 +591,7 @@
   },
   {
    "file": "photos/AGT/PRK917 Kanada.jpg",
-   "sha256": "7ccca40ecf2ff763dfcec8097c794b835f232ba8f5092cb268d0c87b17a5efd5",
+   "sha256": "6562daada46e2bfdcb69422167f6755a11be93097fc90b8682f2cd33785e3317",
    "factory": "AGT",
    "art": "PRK917",
    "decor": "Kanada",
@@ -604,7 +604,7 @@
   },
   {
    "file": "photos/AGT/PRK921 Kaledonya.jpg",
-   "sha256": "139eaa1b70a8d429444149dda2a558d63966a55f0ff21d59ba514ffe9ae23406",
+   "sha256": "cdaae6e6a1445df35091fe2cf6d28da7b97ccbdbe49b11c17ff86fd7548f3d43",
    "factory": "AGT",
    "art": "PRK921",
    "decor": "Kaledonya",
@@ -617,7 +617,7 @@
   },
   {
    "file": "photos/AGT/PRK923 Asana YOGA.jpg",
-   "sha256": "d1face417ec6afa8d0ac8dcdb17e40b6e032355cac7e036e73214120a148be00",
+   "sha256": "6fc01902b7700c43d9ed93abb8a57958e57f47854f3eff0c7a9a04e8701d798d",
    "factory": "AGT",
    "art": "PRK923",
    "decor": "Asana",
@@ -630,7 +630,7 @@
   },
   {
    "file": "photos/AGT/PRK924 Namaste YOGA.jpg",
-   "sha256": "532d3cea1458b6ae58fd61e92c58aa45a25416b313a73a28e6033c0c8f2c0758",
+   "sha256": "efd192838e8f3b8815973c3ddf06a94f506ec6ad70768ecdaafd98f370264676",
    "factory": "AGT",
    "art": "PRK924",
    "decor": "Namaste",
@@ -643,7 +643,7 @@
   },
   {
    "file": "photos/AGT/PRK925 Noda YOGA.jpg",
-   "sha256": "4bc06d88c3cb5e385bd06689f8cd568a2365b1bbab69b4880e8061695e5a8211",
+   "sha256": "ddc08c8663a8529a8343692235aec484f241d13c60d0babe9b1d93710eb88224",
    "factory": "AGT",
    "art": "PRK925",
    "decor": "Noda",
@@ -656,7 +656,7 @@
   },
   {
    "file": "photos/AGT/PRK927 Mantra.jpg",
-   "sha256": "f4d28459f18948e31ae998122ccac40fe89817c3621d2822bd84b17e8c3db444",
+   "sha256": "634b3acf6f9b64571311f67de1290dc0e80191b95c1b483940028e06de863635",
    "factory": "AGT",
    "art": "PRK927",
    "decor": "Mantra",
@@ -668,7 +668,7 @@
   },
   {
    "file": "photos/AGT/PRK929 Nidra.jpg",
-   "sha256": "e805fcf6f5c47ae89aac272099dde2630af03328e16353d06990355ffe21bfa9",
+   "sha256": "b7281a0fb7bf4d9c4a0e7ef9aacf7ebbeacd19127a9e49e1a08c43654a27da79",
    "factory": "AGT",
    "art": "PRK929",
    "decor": "Nidra",

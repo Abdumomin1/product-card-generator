@@ -85,16 +85,29 @@ def slug(text):
     return re.sub(r"[\\/:*?\"<>|]+", " ", text).strip()
 
 
+SHARPEN = 25        # percent; 100 made matte floors look grainy and glossy (owner, 2026-12-26)
+GRAINY = 5.5        # factory photos with this much fine contrast are only enlarged
+
+
+def grain(im):
+    """Fine contrast: mean difference between the photo and its slightly blurred copy, 0-255."""
+    from PIL import ImageChops, ImageFilter, ImageStat
+    light = im.convert("L")
+    return ImageStat.Stat(ImageChops.difference(light, light.filter(ImageFilter.GaussianBlur(1.4)))).mean[0]
+
+
 def enlarge(im):
-    """Fit a small photo to the card and sharpen it. Only lightness changes, equally in R, G and B: the decor
+    """Fit a small photo to the card and sharpen it slightly. Only lightness changes, equally in R, G and B: the decor
     keeps its colour, and nothing is redrawn (neural upscalers invent wood grain, so they are not used)."""
     from PIL import Image, ImageChops, ImageFilter
     k = CARD / min(im.size)
     if k <= 1:
         return im
     big = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    if grain(big) > GRAINY:
+        return big
     light = big.convert("L")
-    sharp = light.filter(ImageFilter.UnsharpMask(radius=1.4, percent=100, threshold=2))
+    sharp = light.filter(ImageFilter.UnsharpMask(radius=1.4, percent=SHARPEN, threshold=0))
     up, down = ImageChops.subtract(sharp, light), ImageChops.subtract(light, sharp)
     return ImageChops.subtract(ImageChops.add(big, Image.merge("RGB", [up] * 3)), Image.merge("RGB", [down] * 3))
 
@@ -107,18 +120,18 @@ def same_picture(a, b):
 
 
 def enlarge_registered(factory, fetch=get):
-    """Redo the registered photos of a factory that are smaller than the card, from the factory's own files."""
+    """Redo the registered photos of a factory that are smaller than the card (or were enlarged before), from the factory's own files."""
     from PIL import Image
     sites = json.loads(SITES.read_text(encoding="utf-8"))["sites"]
     reg, done, skipped = json.loads(MANIFEST.read_text(encoding="utf-8")), [], []
     for e in reg["photos"]:
         path = ROOT / e["file"]
-        if e["factory"] != factory or not e.get("image", "").startswith("http") or e.get("enlargedFrom"):
+        if e["factory"] != factory or not e.get("image", "").startswith("http"):
             continue
         with Image.open(path) as f:
             old = f.convert("RGB")
         host = urllib.parse.urlparse(e["image"]).hostname
-        if min(old.size) >= CARD or host not in sites.get(factory, []) or re.search(r"\.pdf", e["image"], re.I):
+        if (min(old.size) >= CARD and not e.get("enlargedFrom")) or host not in sites.get(factory, []) or re.search(r"\.pdf", e["image"], re.I):
             continue
         try:
             src = Image.open(io.BytesIO(fetch(e["image"]))).convert("RGB")

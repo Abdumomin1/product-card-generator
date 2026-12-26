@@ -75,6 +75,15 @@ def test_small_photo_is_enlarged_without_changing_its_colour():
     assert add_photo.same_picture(im, big) and not add_photo.same_picture(im, Image.new("RGB", (682, 682), "tan"))
 
 
+def test_enlarging_does_not_make_the_floor_grainy():
+    from PIL import Image
+    soft = Image.effect_noise((682, 682), 12).convert("RGB")
+    grainy = Image.effect_noise((682, 682), 60).convert("RGB")
+    size = (1080, 1080)
+    assert add_photo.grain(add_photo.enlarge(soft)) < 1.3 * add_photo.grain(soft.resize(size, Image.LANCZOS))
+    assert add_photo.enlarge(grainy).tobytes() == grainy.resize(size, Image.LANCZOS).tobytes()
+
+
 def test_small_photo_keeps_a_note_in_the_registry(repo):
     from PIL import Image
     buf = io.BytesIO()
