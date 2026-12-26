@@ -267,6 +267,20 @@
    "enlargedFrom": 682
   },
   {
+   "file": "photos/AGT/PRK902 Tibet Effect Premium.jpg",
+   "sha256": "1d39283d026f9981017b406319c1375d63a08bbd0599e3f94eb24d2469d634c1",
+   "factory": "AGT",
+   "art": "PRK902",
+   "decor": "Tibet",
+   "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect/tibet",
+   "image": "https://www.agt.com.tr/medium/Product/Image/77c2b19c-2a3c-4c44-82b3-3df5369a7f65",
+   "downloaded": "12.12.2026",
+   "coll": "Effect Premium",
+   "printMm": 697,
+   "enlargedFrom": 682,
+   "note": "Фото из коллекции Effect: тот же артикул и декор (решение владельца 26.12.2026)"
+  },
+  {
    "file": "photos/AGT/PRK903 Everest Effect Elegance.jpg",
    "sha256": "a38ff0ecaa9cd1b4583ee386e927e2c4f99477150185c0a2ffaff40e4a712c1b",
    "factory": "AGT",
@@ -523,6 +537,20 @@
    "coll": "Effect Premium",
    "printMm": 935,
    "enlargedFrom": 682
+  },
+  {
+   "file": "photos/AGT/PRK913 Atlas Effect.jpg",
+   "sha256": "0a9548bfea6e23b953dca085af50ae2dc6b009509cdd4a79bdbd9abaa9ae2fe6",
+   "factory": "AGT",
+   "art": "PRK913",
+   "decor": "Atlas",
+   "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/effect-premium/atlas",
+   "image": "https://www.agt.com.tr/medium/Product/Image/fae211b9-8b02-479f-8b5f-c630a4000883",
+   "downloaded": "12.12.2026",
+   "coll": "Effect",
+   "printMm": 935,
+   "enlargedFrom": 682,
+   "note": "Фото из коллекции Effect Premium: тот же артикул и декор (решение владельца 26.12.2026)"
   },
   {
    "file": "photos/AGT/PRK914 Logan Effect Elegance.jpg",
