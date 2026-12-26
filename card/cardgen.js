@@ -73,17 +73,24 @@
     return s;
   }
 
-  /** Одна или две строки («Первая|Вторая») одним размером шрифта. */
+  /** Подпись значка: одна или две строки по центру (cx, cy). */
   function fitLines(g, lines, cx, cy, maxW, size, lineH) {
     lines = lines.filter(Boolean);
-    if (!lines.length) return;
-    var s = size;
-    lines.forEach(function (t) {
-      g.font = font('italic', '900', s);
-      while (s > 12 && g.measureText(t).width > maxW) { s -= 0.5; g.font = font('italic', '900', s); }
-    });
     var y0 = cy - (lines.length - 1) * lineH / 2;
-    lines.forEach(function (t, i) { fitText(g, t, cx, y0 + i * lineH, maxW, 'italic', '900', s, 12, NAVY); });
+    lines.forEach(function (t, i) { fitText(g, t, cx, y0 + i * lineH, maxW, 'italic', '900', size, 12, NAVY); });
+  }
+
+  var CAPTION_SIZE = 22;
+  /** Один размер подписей на всю карточку: самый крупный, при котором помещается каждая. labels — [{ lines, room }]. */
+  function captionSize(g, labels) {
+    var s = CAPTION_SIZE;
+    labels.forEach(function (l) {
+      l.lines.filter(Boolean).forEach(function (t) {
+        g.font = font('italic', '900', s);
+        while (s > 12 && g.measureText(t).width > l.room) { s -= 0.5; g.font = font('italic', '900', s); }
+      });
+    });
+    return s;
   }
 
   // ───────── фигуры шаблона ─────────
@@ -422,7 +429,7 @@
     return list;
   }
 
-  function drawIcon(g, it, cx, d, maxLabel) {
+  function drawIcon(g, it, cx, d, maxLabel, size) {
     var cy = it.high ? 978 : 1023;
     if (it.kind === 'water' && d.waterDrops !== null && d.waterDrops !== undefined) {
       dropFrame(g, cx, cy);
@@ -462,7 +469,7 @@
     }
     // подпись: над значком (для нижнего ряда) или под значком (для верхнего)
     g.letterSpacing = '1px';      // разрядка — как на карточках владельца (Ultrablack Азул Оникс)
-    fitLines(g, it.label, cx, it.high ? CAPTION_LOW : CAPTION_HIGH, maxLabel, 19, 21);
+    fitLines(g, it.label, cx, it.high ? CAPTION_LOW : CAPTION_HIGH, maxLabel, size, 22);
     g.letterSpacing = '0px';
   }
 
@@ -690,12 +697,12 @@
     var xs = iconCenters(n);
     var step = n > 1 ? xs[1] - xs[0] : 0;
     // подпись может занять место до соседнего значка, но не дальше края карточки
-    var maxLabel = Math.min(176, n > 1 ? step * 2 - 110 : 400);
-    icons.forEach(function (it, i) {
-      var cx = xs[i];
-      var room = Math.min(maxLabel, 2 * Math.min(cx - 14, W - 14 - cx));
-      drawIcon(g, it, cx, d, room);
-    });
+    var maxLabel = Math.min(170, n > 1 ? step * 2 - 110 : 400);
+    var rooms = xs.map(function (cx) { return Math.min(maxLabel, 2 * Math.min(cx - 14, W - 14 - cx)); });
+    g.letterSpacing = '1px';      // меряем с той же разрядкой, с какой рисуем
+    var size = captionSize(g, icons.map(function (it, i) { return { lines: it.label, room: rooms[i] }; }));
+    g.letterSpacing = '0px';
+    icons.forEach(function (it, i) { drawIcon(g, it, xs[i], d, rooms[i], size); });
     return canvas;
   }
 
