@@ -1,0 +1,165 @@
+{
+ "about": "Фото стеновых панелей AGT, прислал владелец 26.12.2026. Не с сайта завода — в photos/manifest.json не добавлять. Первый файл в files — основной.",
+ "source": "владелец, 26.12.2026",
+ "items": [
+  {
+   "model": "LB-3771",
+   "art": "734",
+   "decor": "Soft Touch White",
+   "confirmed": true,
+   "nomenclature": [
+    "2.Group LB 3771 734 2,8*0,121 Matt Soft Touch White"
+   ],
+   "files": [
+    "06_LB-3771_734_Soft-Touch-White.webp",
+    "01_LB-3771_734_Soft-Touch-White.webp"
+   ],
+   "note": "единственный белый в LB-3771"
+  },
+  {
+   "model": "LB-3771",
+   "art": "239",
+   "decor": "Light Walnut",
+   "confirmed": true,
+   "nomenclature": [
+    "1.Group LB 3771 239 2,8*0,121 Matt Light Walnut"
+   ],
+   "files": [
+    "03_LB-3771_239_Light-Walnut.webp",
+    "02_LB-3771_239_Light-Walnut.webp"
+   ],
+   "note": "совпадает с образцом 239 на сайте AGT"
+  },
+  {
+   "model": "LB-3771",
+   "art": "248",
+   "decor": "Teak",
+   "confirmed": true,
+   "nomenclature": [
+    "1.Group LB 3771 248 2,8*0,121 Matt Teak"
+   ],
+   "files": [
+    "04_LB-3771_248_Teak.webp",
+    "10_LB-3771_248_Teak.webp"
+   ],
+   "note": ""
+  },
+  {
+   "model": "LB-3771",
+   "art": "723",
+   "decor": "Soft Touch Black",
+   "confirmed": true,
+   "nomenclature": [
+    "2.Group LB 3771 723 2,8*0,121 Matt Soft Touch Black"
+   ],
+   "files": [
+    "05_LB-3771_723_Soft-Touch-Black.webp",
+    "11_LB-3771_723_Soft-Touch-Black.webp"
+   ],
+   "note": "единственный чёрный в LB-3771"
+  },
+  {
+   "model": "LB-3771",
+   "art": "3011",
+   "decor": "London Blues",
+   "confirmed": true,
+   "nomenclature": [
+    "Supramat LB 3771 3011 2,8*0,121 London Blues"
+   ],
+   "files": [
+    "07_LB-3771_3011_London-Blues.webp",
+    "08_LB-3771_3011_London-Blues.jpg",
+    "09_LB-3771_3011_London-Blues.jpg"
+   ],
+   "note": "единственный синий; 8 и 9 — две состыкованные панели на фоне плиты",
+   "crop": [
+    598,
+    386,
+    802,
+    1237
+   ]
+  },
+  {
+   "model": "LB-2050",
+   "art": "390",
+   "decor": "Stone Grey",
+   "confirmed": true,
+   "nomenclature": [
+    "2.Group LB 2050 390 2,8*0,14 Matt Stone Grey"
+   ],
+   "files": [
+    "17_LB-2050_390_Stone-Grey.webp",
+    "18_LB-2050_390_Stone-Grey.webp"
+   ],
+   "note": ""
+  },
+  {
+   "model": "LB-2050",
+   "art": "",
+   "decor": "white",
+   "confirmed": false,
+   "nomenclature": [
+    "2.Group LB 2050 734 2,8*0,14 Matt Soft  Touch White",
+    "2.Group LB 2050 231 2,8*0,14 Matt Plain White"
+   ],
+   "files": [
+    "19_LB-2050_white.webp"
+   ],
+   "note": "профиль ясен; белый — 734 или 231?"
+  },
+  {
+   "model": "",
+   "art": "",
+   "decor": "grey-green",
+   "confirmed": false,
+   "nomenclature": [
+    "Supramat LB 2050 3023 2,8*0,14 Dolphin Grey"
+   ],
+   "files": [
+    "20_unknown_grey-green.webp"
+   ],
+   "note": "похоже на LB-2050, но оттенок зеленоватый; какой декор?"
+  },
+  {
+   "model": "LB-2200",
+   "art": "248",
+   "decor": "Teak",
+   "confirmed": false,
+   "nomenclature": [
+    "1.Group LB 2200 248 2,8*0,1 Matt Teak",
+    "1.Group LB 2200-Y 248 2,8*0,1 Matt Teak"
+   ],
+   "files": [
+    "12_LB-2200_248_Teak.jpg",
+    "13_LB-2200_248_Teak.webp"
+   ],
+   "note": "декор ясен; LB-2200 или LB-2200-Y?"
+  },
+  {
+   "model": "LB-2200",
+   "art": "397",
+   "decor": "Natural Touch Oak",
+   "confirmed": false,
+   "nomenclature": [
+    "2.Group LB 2200 397 2,8*0,1 Matt Natural touch oak",
+    "2.Group LB 2200-Y 397 2,8*0,1 Matt Natural touch oak"
+   ],
+   "files": [
+    "14_LB-2200_397_Natural-Touch-Oak.webp",
+    "16_LB-2200_397_Natural-Touch-Oak.webp"
+   ],
+   "note": "декор похож на 397; LB-2200 или LB-2200-Y?"
+  },
+  {
+   "model": "LB-2200",
+   "art": "",
+   "decor": "walnut",
+   "confirmed": false,
+   "nomenclature": [],
+   "files": [
+    "15_LB-2200_walnut.webp"
+   ],
+   "note": "похоже на 239 Light Walnut; у завода он есть в LB-2200-Y, в «Каталоге» его нет — новинка?"
+  }
+ ]
+}

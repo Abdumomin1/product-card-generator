@@ -12,6 +12,7 @@
 | Тема | Заметка | Данные |
 |---|---|---|
 | Фото декоров | [photos.md](photos.md) | `photos/manifest.json`, `tools/add_photo.py`, `tools/collect_*.py` |
+| Стеновые панели AGT (фото владельца, черновики) | [open-questions.md](open-questions.md) | `incoming/agt-panels/list.json`, `tools/render_panels.js` |
 | Логотипы | [logos.md](logos.md) | `brands.js`, `card/logo-*.png` |
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
 | Источники: порядок поиска и список по заводам | [SOURCES.md](../SOURCES.md) | `data/sites.json` |

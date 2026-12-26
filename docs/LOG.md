@@ -3,6 +3,12 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в [CONTEXT.md](../CONTEXT.md). Старые записи — [log-archive/2026.md](log-archive/2026.md).
 
+## 2026-12-26 · Claude · стеновые панели AGT: 20 фото и 6 черновиков карточек
+- Сделано: фото владельца и список товаров — `incoming/agt-panels/` (не в реестре: фото не с сайта завода); карточки 5 × LB-3771 и LB-2050 390 — `tools/render_panels.js`.
+- Проверено: карточки просмотрены; тесты зелёные.
+- Дальше: владелец проверяет карточки и ставит в бот вручную.
+- Вопросы владельцу: в [open-questions.md](open-questions.md), «Панели AGT».
+
 ## 2026-12-18 · Antigravity · обновлена ссылка на specs-sources.md в SOURCES.md
 - Сделано: в [SOURCES.md](../SOURCES.md) ссылка `maff-dealer-promo/docs/sources.md` заменена на `maff-dealer-promo/docs/specs-sources.md` (устранён конфликт регистров на Windows).
 - Проверено: `node --test tests/sources.test.js tests/match.test.js tests/caption.test.js tests/cardgen.test.js` (29/29) и `test_verifier.py` (8/8).

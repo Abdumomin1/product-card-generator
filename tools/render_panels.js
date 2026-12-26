@@ -1,0 +1,78 @@
+/**
+ * Draft cards for AGT wall panels: node tools/render_panels.js
+ * Reads incoming/agt-panels/list.json, renders only items with "confirmed": true and exactly one
+ * nomenclature, writes incoming/agt-panels/cards/*.jpg. Uses the shared template card/cardgen.js.
+ * Photos come from the owner, so the cards go to dealers only after the owner has checked them.
+ * Needs Playwright with Chromium.
+ */
+const fs = require('fs'), path = require('path'), http = require('http');
+const { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
+
+// Only what the model's own page on www.agtwood.com states; no source, no icon.
+const SPECS = {
+  'LB-3771': { th: 18, emission: 'E0' },
+  'LB-2050': { th: 18, emission: 'E0' },
+  'LB-2200-Y': { th: 18, emission: 'E0' },
+};
+const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+
+(async () => {
+  const list = JSON.parse(fs.readFileSync(path.join(ROOT, DIR, 'list.json'), 'utf8')).items;
+  const srv = http.createServer((q, r) => {
+    const u = decodeURIComponent(q.url.split('?')[0]);
+    if (u === '/') { r.setHeader('content-type', 'text/html; charset=utf-8'); return r.end('<meta charset="utf-8"><script src="/brands.js"></script><script src="/card/cardgen.js"></script>'); }
+    const f = path.join(ROOT, u);
+    if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f)) { r.statusCode = 404; return r.end(); }
+    r.setHeader('content-type', MIME[path.extname(f)] || 'application/octet-stream');
+    fs.createReadStream(f).pipe(r);
+  }).listen(0, '127.0.0.1');
+  await new Promise((res) => srv.once('listening', res));
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto('http://127.0.0.1:' + srv.address().port + '/');
+    for (const it of list) {
+      if (!it.confirmed || it.nomenclature.length !== 1) { console.log('skip:', it.files[0], '-', it.note); continue; }
+      const spec = SPECS[it.model];
+      if (!spec) throw new Error('no sourced specs for ' + it.model);
+      const url = await page.evaluate(async ({ it, spec, src }) => {
+        await CardGen.init();
+        const brand = Object.assign({}, BRANDS.AGT, { title: it.model + ' {art} {decor}' });
+        await CardGen.asset(brand.logo);
+        const im = new Image(); im.src = src; await im.decode();
+        const t = document.createElement('canvas'); t.width = im.width; t.height = im.height;
+        const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(im, 0, 0);
+        // bounding box of the panel (opaque pixels)
+        const px = tg.getImageData(0, 0, t.width, t.height).data;
+        let x0 = t.width, y0 = t.height, x1 = 0, y1 = 0, opaque = 0;
+        for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) if (px[(y * t.width + x) * 4 + 3] > 128) {
+          opaque++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+        let w = x1 - x0 + 1, h = y1 - y0 + 1;
+        if (it.crop) { [x0, y0, w, h] = it.crop; opaque = w * h; }   // [x, y, w, h] — the photo has stray pixels around the panel
+        const c = document.createElement('canvas'); c.width = c.height = 1080;
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        if (opaque / (w * h) > 0.995) {             // a flat surface shot: fill the card
+          const k = Math.max(1080 / w, 862 / h), sw = 1080 / k, sh = Math.min(h, 1080 / k);
+          g.drawImage(t, x0 + (w - sw) / 2, y0 + (h - sh) / 2, sw, sh, 0, 0, 1080, sh * k);
+        } else {                                    // a cut-out panel: whole, on a plain background
+          const bg = g.createLinearGradient(0, 0, 0, 862); bg.addColorStop(0, '#E9E5DD'); bg.addColorStop(1, '#CFC9BE');
+          g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080);
+          const k = Math.min(720 / h, 700 / w);
+          g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 28; g.shadowOffsetX = 10; g.shadowOffsetY = 10;
+          g.drawImage(t, x0, y0, w, h, 540 - w * k / 2, 480 - h * k / 2, w * k, h * k);
+        }
+        const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
+        const d = CardGen.cardData(p, brand, { emission: spec.emission }).data;
+        const out = document.createElement('canvas');
+        CardGen.render(out, c, d);
+        return out.toDataURL('image/jpeg', 0.92);
+      }, { it, spec, src: '/' + DIR + it.files[0] });
+      const name = [it.model, it.art, it.decor.replace(/ /g, '-')].join('_') + '.jpg';
+      fs.mkdirSync(path.join(ROOT, DIR, 'cards'), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, DIR, 'cards', name), Buffer.from(url.split(',')[1], 'base64'));
+      console.log('card:', name);
+    }
+  } finally { await browser.close(); srv.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });
