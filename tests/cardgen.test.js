@@ -200,12 +200,12 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
   const row = (coll) => M.mergedCollection({ factory: 'AGT', coll }, COLLS, VERIFIED);
   ['Effect', 'Effect Premium', 'Effect Elegance', 'Natura Line', 'PRUVA', 'MOOD', 'Concept Neo', 'YOGA', 'Spark', 'MARCO POLO'].forEach((c) => {
     assert.strictEqual(row(c).emission, 'E0', c);
+    assert.strictEqual(row(c).country, 'Турция', c);   // owner's decision, 2026-12-26
     assert.ok(row(c).ac && row(c).lock && row(c).warrantyYears && row(c).source, c);
   });
   const p = { factory: 'AGT', coll: 'Spark', decor: 'x', specs: { th: 12, cl: 32, ch: false } };
   assert.strictEqual(CardGen.cardData(p, {}, row('Spark')).data.bevel, false);
   assert.strictEqual(row('Spark').country, 'Турция');
-  assert.strictEqual(row('Effect').country, undefined);   // no source for the country: no badge
   // an entry saved by hand in the Studio does not override the reference row
   const manual = [{ factory: 'AGT', collection: 'Effect', lock: 'X', verifiedBy: 'platform_saved' }];
   assert.strictEqual(M.mergedCollection({ factory: 'AGT', coll: 'Effect' }, COLLS, manual).lock, 'L2C');
