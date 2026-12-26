@@ -3,6 +3,11 @@
 Кто (Claude, Antigravity), когда и что сделал. Новое — сверху. Порядок записи и чистки — в [AGENTS.md](../AGENTS.md).
 Как проект устроен сейчас — не здесь, а в [CONTEXT.md](../CONTEXT.md). Старые записи — [log-archive/2026.md](log-archive/2026.md).
 
+## 2026-12-26 · Claude · стиль карточек владельца и плашка Узбекистана
+- Сделано: по просьбе владельца `card/cardgen.js` подогнан под его карточку Ultrablack (разрядка, жирные подписи, рамки 100×98), скругление панели 74 → 110; страна «Узбекистан» — плашка и автопоиск. Подробно — [card-design.md](card-design.md).
+- Проверено: карточки с 7, 6, 5 и 3 значками (AGT, Эггер, Свисс Кроно, Бамонт, Melodia) просмотрены «было / стало»; node 30, test_verifier 8, pytest 14.
+- Дальше: влить ветку `claude/quirky-franklin-q8ovcy` в `main`; обновить копию `cardgen.js` и шрифты на shop.maff.uz.
+
 ## 2026-12-18 · Antigravity · обновлена ссылка на specs-sources.md в SOURCES.md
 - Сделано: в [SOURCES.md](../SOURCES.md) ссылка `maff-dealer-promo/docs/sources.md` заменена на `maff-dealer-promo/docs/specs-sources.md` (устранён конфликт регистров на Windows).
 - Проверено: `node --test tests/sources.test.js tests/match.test.js tests/caption.test.js tests/cardgen.test.js` (29/29) и `test_verifier.py` (8/8).

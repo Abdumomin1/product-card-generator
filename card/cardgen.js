@@ -49,7 +49,10 @@
     ].map(function (f) {
       var face = new FontFace('MaffLato', 'url(' + DIR + f[0] + ')', f[1]);
       return face.load().then(function (x) { document.fonts.add(x); }, function () {});
-    });
+    }).concat([['MaffScript', 'kaushan-script.woff2'], ['MaffSans', 'montserrat-semibold.woff2']].map(function (f) {
+      // шрифты плашки «Made in Uzbekistan» (лицензия OFL — card/*.OFL.txt)
+      return new FontFace(f[0], 'url(' + DIR + f[1] + ')').load().then(function (x) { document.fonts.add(x); }, function () {});
+    }));
     var pics = ['icon-water.png', 'icon-bevel.png', 'icon-nobevel.png', 'icon-lock.png', 'made-in-russia.png'].map(asset);
     ready = Promise.all(fonts.concat(pics));
     return ready;
@@ -76,11 +79,11 @@
     if (!lines.length) return;
     var s = size;
     lines.forEach(function (t) {
-      g.font = font('italic', '700', s);
-      while (s > 12 && g.measureText(t).width > maxW) { s -= 0.5; g.font = font('italic', '700', s); }
+      g.font = font('italic', '900', s);
+      while (s > 12 && g.measureText(t).width > maxW) { s -= 0.5; g.font = font('italic', '900', s); }
     });
     var y0 = cy - (lines.length - 1) * lineH / 2;
-    lines.forEach(function (t, i) { fitText(g, t, cx, y0 + i * lineH, maxW, 'italic', '700', s, 12, NAVY); });
+    lines.forEach(function (t, i) { fitText(g, t, cx, y0 + i * lineH, maxW, 'italic', '900', s, 12, NAVY); });
   }
 
   // ───────── фигуры шаблона ─────────
@@ -96,8 +99,8 @@
   /** Рамка-«капля»: круг со слегка срезанным правым верхним углом, как в шаблоне. */
   var ICON_W = 100;    // рамки и PNG-значки — один размер 100×98 (калибровка Antigravity, 18.12.2026)
   function dropFrame(g, cx, cy) {
-    var w = ICON_W, h = 98, x = cx - w / 2, y = cy - h / 2;
-    roundRect(g, x, y, w, h, 49, 12, 49, 49);
+    var w = ICON_W - 6, h = 92, x = cx - w / 2, y = cy - h / 2;   // с обводкой 6 px снаружи выходит 100×98
+    roundRect(g, x, y, w, h, 46, 10, 46, 46);
     g.lineWidth = 6; g.strokeStyle = NAVY; g.stroke();
   }
   /**
@@ -259,6 +262,7 @@
   // ───────── значки нижней панели ─────────
   // Равные просветы: край панели → значок → … → край, все промежутки одинаковые (docs/card-design.md).
   var PANEL_L = 14, PANEL_R = W - 14;
+  var PANEL_R0 = 110;   // скругление верхних углов панели (владелец, 26.12.2026: больше прежних 74)
   function iconCenters(n) {
     if (n < 1) return [];
     var gap = (PANEL_R - PANEL_L - n * ICON_W) / (n + 1), xs = [];
@@ -288,7 +292,7 @@
   }
 
   function drawIcon(g, it, cx, d, maxLabel) {
-    var cy = it.high ? 975 : 1020;
+    var cy = it.high ? 978 : 1023;
     if (it.kind === 'water' && d.waterDrops !== null && d.waterDrops !== undefined) {
       dropFrame(g, cx, cy);
       waterDrops(g, cx, cy, d.waterDrops);
@@ -299,7 +303,7 @@
     } else {
       dropFrame(g, cx, cy);
       if (it.kind === 'th') {
-        fitText(g, d.th + ' мм', cx, cy - 15, 80, 'italic', '900', 28, 13, NAVY);
+        fitText(g, d.th + ' мм', cx, cy - 14, 70, 'italic', '900', 28, 13, NAVY);
         g.strokeStyle = NAVY; g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round';
         var ay = cy + 15, ax0 = cx - 26, ax1 = cx + 26;
         g.beginPath(); g.moveTo(ax0, ay); g.lineTo(ax1, ay);
@@ -310,7 +314,7 @@
         fitText(g, d.cl, cx, cy - 12, 74, 'normal', '700', 40, 18, NAVY);
         fitText(g, 'КЛАСС', cx, cy + 18, 70, 'normal', '700', 17, 10, NAVY);
       } else if (it.kind === 'ac') {
-        fitText(g, d.ac, cx, cy + 1, 84, 'normal', '700', 43, 16, NAVY);
+        fitText(g, d.ac, cx, cy + 1, 76, 'normal', '700', 43, 16, NAVY);
       } else if (it.kind === 'extra' && d.extra) {
         var parts = String(d.extra.value).split(/\s+/).filter(Boolean);
         var color = d.extra.green ? GREEN : NAVY;
@@ -318,14 +322,14 @@
           fitText(g, parts[0], cx, cy - 13, 74, 'normal', '700', 26, 12, color);
           fitText(g, parts.slice(1).join(' '), cx, cy + 15, 74, 'normal', '700', 26, 12, color);
         } else {
-          fitText(g, parts[0] || '', cx, cy + 2, 84, 'normal', '700', 58, 16, color);
+          fitText(g, parts[0] || '', cx, cy + 2, 72, 'normal', '700', 52, 16, color);
         }
       }
     }
     // подпись: над значком (для нижнего ряда) или под значком (для верхнего)
-    var two = it.label.filter(Boolean).length > 1;
-    if (it.high) fitLines(g, it.label, cx, two ? 1049 : 1048, maxLabel, 20, 21);
-    else fitLines(g, it.label, cx, two ? 944 : 948, maxLabel, 20, 21);
+    g.letterSpacing = '1px';      // разрядка — как на карточках владельца (Ultrablack Азул Оникс)
+    fitLines(g, it.label, cx, it.high ? 1051 : 949, maxLabel, 19, 21);
+    g.letterSpacing = '0px';
   }
 
   /** Три капли, закрашено n — как уровень защиты на упаковке Эггер Хоум. */
@@ -367,7 +371,37 @@
     'Бельгия': { top: 'MADE IN', bottom: 'Belgium', kind: 'be' },
     'Китай': { top: 'MADE IN', bottom: 'China', kind: 'cn' },
     'Россия': { top: 'Сделано', bottom: 'в России', kind: 'ru' },
+    'Узбекистан': { top: 'MADE IN', bottom: 'Uzbekistan', kind: 'uz' },
   };
+
+  /** «Made in Uzbekistan» — по образцу «Made in Türkiye» с карточек владельца (AGT Marco Polo). */
+  function drawUzbekistanBadge(g, meta) {
+    var x = 640, y = 661, h = 118, fx = 716, fy = 720, r = 46;
+    g.save();
+    roundRect(g, x, y, W - x + 20, h, 59, 0, 0, 59);
+    g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+    g.beginPath(); g.arc(fx, fy, r + 4.5, 0, Math.PI * 2);
+    g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#1a1a1a'; g.stroke();
+    // флаг в круге: полосы 80-5-80-5-80 из 250
+    g.save();
+    g.beginPath(); g.arc(fx, fy, r, 0, Math.PI * 2); g.clip();
+    var u = r * 2 / 250;
+    [['#0099B5', 0, 80], ['#CE1126', 80, 5], ['#FFFFFF', 85, 80], ['#CE1126', 165, 5], ['#1EB53A', 170, 80]].forEach(function (b) {
+      g.fillStyle = b[0]; g.fillRect(fx - r, fy - r + b[1] * u, r * 2, b[2] * u + 0.6);
+    });
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(fx - 17, fy - 29, 9.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#0099B5'; g.beginPath(); g.arc(fx - 13.2, fy - 29, 9.5, 0, Math.PI * 2); g.fill();
+    [3, 4, 5].forEach(function (n, row) {      // 12 звёзд, ряды выровнены вправо
+      for (var i = 0; i < n; i++) drawStar(g, fx + 23 - i * 6.6, fy - 36.5 + row * 7.5, 3.1, 1.25, 5, '#fff');
+    });
+    g.restore();
+    g.fillStyle = '#111'; g.textBaseline = 'alphabetic';
+    g.textAlign = 'right'; g.font = '600 19px MaffSans, Arial, sans-serif'; g.fillText(meta.top, 1058, 692);
+    var s = 70, f = function () { g.font = s + 'px MaffScript, cursive'; };
+    f(); while (s > 30 && g.measureText(meta.bottom).width > 276) { s -= 0.5; f(); }
+    g.textAlign = 'center'; g.fillText(meta.bottom, 922, 751);
+    g.restore();
+  }
 
   function drawCountryBadge(g, country) {
     if (!country) return;
@@ -377,6 +411,7 @@
     }
     var meta = COUNTRY_META[country];
     if (!meta) return;
+    if (meta.kind === 'uz') { drawUzbekistanBadge(g, meta); return; }
 
     var x = 730, y = 690, w = 356, h = 110;
     roundRect(g, x, y, w, h, 55, 0, 0, 55);
@@ -466,10 +501,12 @@
     drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));
 
     // нижняя панель
-    roundRect(g, 3, 862, W - 6, H, 74, 74, 0, 0);
+    roundRect(g, 3, 862, W - 6, H, PANEL_R0, PANEL_R0, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 7; g.strokeStyle = GOLD; g.stroke();
 
-    fitText(g, d.title, W / 2, 894, 920, 'italic', '900', 42, 22, TITLE);
+    g.letterSpacing = '2px';
+    fitText(g, d.title, W / 2 + 1, 894, 860, 'italic', '900', 40, 22, TITLE);
+    g.letterSpacing = '0px';
 
     var icons = iconsFor(d), n = icons.length;
     var xs = iconCenters(n);

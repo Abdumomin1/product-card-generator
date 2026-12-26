@@ -172,3 +172,10 @@ test('Egger Home: water drops come only from the collection row', () => {
   const none = CardGen.cardData(p, {}, { waterNote: 'влагостойкая поверхность', lock: 'CLIC it!' }).data;
   assert.strictEqual(none.waterDrops, null);
 });
+
+test('Uzbekistan has its own country badge and stays on the card data', () => {
+  assert.strictEqual(CardGen.COUNTRY_META['Узбекистан'].bottom, 'Uzbekistan');
+  const d = CardGen.cardData(egP, egBrand, { country: 'Узбекистан' }).data;
+  assert.strictEqual(d.country, 'Узбекистан');
+  assert.strictEqual(d.madeInRussia, false);
+});

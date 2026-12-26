@@ -699,6 +699,7 @@ def extract_specs_from_text(text: str, url: str = "", title: str = "") -> dict[s
         (r"(?:страна|производств\w*|made\s*in|origin)\D{0,30}(Польш[аеу]|Poland)", "Польша"),
         (r"(?:страна|производств\w*|made\s*in|origin)\D{0,30}(Бельги[яию]|Belgium)", "Бельгия"),
         (r"(?:страна|производств\w*|made\s*in|origin)\D{0,30}(Кита[йя]|China)", "Китай"),
+        (r"(?:страна|производств\w*|made\s*in|origin)\D{0,30}(Узбекистан\w*|Uzbekistan)", "Узбекистан"),
     ):
         m_cn = re.search(pat, full, re.I)
         if m_cn:
