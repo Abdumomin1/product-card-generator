@@ -431,6 +431,24 @@
     fitText(g, meta.bottom, tx, 761, 225, 'italic', '900', 40, 20, '#111');
   }
 
+  /** Форма панели в разрезе — плашка справа сверху. pts — контур [x, y] в мм, лицевая сторона сверху. */
+  function drawProfile(g, pts) {
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+    var w = Math.max.apply(null, xs) - x0, h = Math.max.apply(null, ys) - y0;
+    var bx = 736, bw = W - bx, bh = 134;
+    roundRect(g, bx, -40, bw + 40, bh + 40, 0, 0, 0, 54);
+    g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+    var cx = bx + bw / 2 + 4, k = Math.min(286 / w, 64 / h);
+    g.beginPath();
+    pts.forEach(function (p, i) {
+      var x = cx + (p[0] - x0 - w / 2) * k, y = 46 + (p[1] - y0 - h / 2) * k;
+      if (i) g.lineTo(x, y); else g.moveTo(x, y);
+    });
+    g.closePath(); g.fillStyle = NAVY; g.fill();
+    fitText(g, 'Форма панели в разрезе', cx, 104, 270, 'italic', '700', 22, 12, NAVY);
+  }
+
   // ───────── сборка ─────────
   /**
    * Рисует карточку на canvas. photo — Image/Canvas/Bitmap с чистым фото декора.
@@ -464,6 +482,8 @@
         fitText(g, d.collectionBadge, cx, ph / 2 + 2, cw, 'normal', '900', 28, 15, NAVY);
       }
     }
+
+    if (d.profile && d.profile.length > 2) drawProfile(g, d.profile);
 
     // Страна производства — справа над панелью
     drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));

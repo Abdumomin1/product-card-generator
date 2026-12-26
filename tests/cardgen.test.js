@@ -183,3 +183,14 @@ test('wall panels: own facts become icons after the standard ones', () => {
   assert.strictEqual(icons[2].extra.value, '121 мм');
   assert.deepStrictEqual(icons[2].label, ['Ширина', 'панели']);
 });
+
+test('AGT profiles: outlines match the factory size', () => {
+  const { profiles } = require('../data/agt_profiles.json');
+  const size = { 'LB-3771': [121, 18], 'LB-2050': [144, 18], 'LB-2200': [100, 18], 'LB-3783': [158, 12], 'LB-3821': [128, 18] };
+  assert.deepStrictEqual(Object.keys(profiles).sort(), Object.keys(size).sort());
+  for (const [m, [w, h]] of Object.entries(size)) {
+    const xs = profiles[m].map((p) => p[0]), ys = profiles[m].map((p) => p[1]);
+    assert.ok(Math.abs(Math.max(...xs) - Math.min(...xs) - w) <= 0.6, m + ' width');
+    assert.ok(Math.abs(Math.max(...ys) - Math.min(...ys) - h) <= 0.6, m + ' height');
+  }
+});

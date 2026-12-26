@@ -24,6 +24,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
 
 (async () => {
   const list = JSON.parse(fs.readFileSync(path.join(ROOT, DIR, 'list.json'), 'utf8')).items;
+  const profiles = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/agt_profiles.json'), 'utf8')).profiles;
   const srv = http.createServer((q, r) => {
     const u = decodeURIComponent(q.url.split('?')[0]);
     if (u === '/') { r.setHeader('content-type', 'text/html; charset=utf-8'); return r.end('<meta charset="utf-8"><script src="/brands.js"></script><script src="/card/cardgen.js"></script>'); }
@@ -40,8 +41,9 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
     for (const it of list) {
       if (!it.confirmed || !it.nomenclature.length) { console.log('skip:', it.files[0], '-', it.note); continue; }
       const spec = SPECS[it.model];
-      if (!spec) throw new Error('no sourced specs for ' + it.model);
-      const url = await page.evaluate(async ({ it, spec, src }) => {
+      const profile = profiles[it.model];
+      if (!spec || !profile) throw new Error('no sourced specs or profile for ' + it.model);
+      const url = await page.evaluate(async ({ it, spec, profile, src }) => {
         await CardGen.init();
         const brand = Object.assign({}, BRANDS.AGT, { title: it.model + ' {art} {decor}' });
         await CardGen.asset(brand.logo);
@@ -83,6 +85,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission }).data;
+        d.profile = profile;
         d.facts = [
           spec.width && { top: 'Ширина', bottom: 'панели', value: spec.width + ' мм' },
           { top: 'Длина', bottom: 'панели', value: spec.length + ' мм' },
@@ -92,7 +95,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         const out = document.createElement('canvas');
         CardGen.render(out, c, d);
         return out.toDataURL('image/jpeg', 0.92);
-      }, { it, spec, src: '/' + DIR + it.files[0] });
+      }, { it, spec, profile, src: '/' + DIR + it.files[0] });
       const name = [it.model, it.art, it.decor.replace(/ /g, '-')].join('_') + '.jpg';
       fs.mkdirSync(path.join(ROOT, DIR, 'cards'), { recursive: true });
       fs.writeFileSync(path.join(ROOT, DIR, 'cards', name), Buffer.from(url.split(',')[1], 'base64'));
