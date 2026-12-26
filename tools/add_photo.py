@@ -112,8 +112,9 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
         entry["coll"] = coll
     reg = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"photos": []}
     old = next((e for e in reg["photos"] if e["file"] == entry["file"]), {})
-    if old.get("printMm"):   # mm of floor on the picture: the generator needs it to draw board seams
-        entry["printMm"] = old["printMm"]
+    for key in ("printMm", "seamMm"):   # mm of floor on the picture and where its boards meet: needed for board seams
+        if old.get(key):
+            entry[key] = old[key]
     reg["photos"] = [e for e in reg["photos"] if e["file"] != entry["file"]] + [entry]
     reg["photos"].sort(key=lambda e: (e["factory"], e["art"]))
     MANIFEST.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

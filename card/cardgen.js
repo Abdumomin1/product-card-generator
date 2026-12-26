@@ -161,8 +161,10 @@
    */
   var GROOVE_DARK = 0.5;   // насколько фаска темнее доски
   var STAGGER = [0.36, 0.71, 0.17, 0.54, 0.86, 0.28, 0.63, 0.45];
-  function boardColumns(boardMm, printMm) {
+  // seamMm — если доски уже видны на фото: расстояние от левого края до любой границы, шов ложится точно на неё
+  function boardColumns(boardMm, printMm, seamMm) {
     var w = W * boardMm / printMm, n = Math.ceil(W / w), x0 = (W - n * w) / 2, out = [];
+    if (seamMm) { x0 = W * seamMm / printMm; x0 -= Math.ceil(x0 / w) * w; n = Math.ceil((W - x0) / w); }
     for (var i = 0; i < n; i++) out.push({ x: Math.round(x0 + i * w), end: Math.round(x0 + (i + 1) * w), joint: Math.round(H * STAGGER[i % STAGGER.length]) });
     return out;
   }
@@ -170,7 +172,7 @@
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var s = c.getContext('2d'); s.imageSmoothingQuality = 'high';
     drawCover(s, photo, 0, 0, W, H);
-    var cols = boardColumns(boardMm, photo.printMm);
+    var cols = boardColumns(boardMm, photo.printMm, photo.seamMm);
     cols.forEach(function (b) {
       var x = Math.max(0, b.x), w = Math.min(W, b.end) - x;
       g.drawImage(c, x, 0, w, H - b.joint, x, b.joint, w, H - b.joint);

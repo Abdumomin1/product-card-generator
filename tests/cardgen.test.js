@@ -207,6 +207,11 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
   const board = (c, ch) => CardGen.cardData({ factory: 'AGT', coll: c, decor: 'x', specs: { th: 8, cl: 32, ch } }, {}, Object.assign({}, row(c), { thickClass: '' })).data.boardMm;
   assert.strictEqual(board('Effect', true), 191); assert.strictEqual(board('Concept Neo', true), 154.5);
   assert.strictEqual(board('Effect', false), 0); assert.strictEqual(board('PRUVA', false), 0);
+  assert.strictEqual(board('MARCO POLO', true), 191); assert.strictEqual(board('MOOD', true), 325);
+  assert.strictEqual(board('MOOD', false), 0); assert.strictEqual(board('MOOD', undefined), 0);
+  // boards already visible on the photo: the seam goes exactly where they meet
+  const seen = CardGen.boardColumns(191, 890, 143);
+  assert.ok(seen.some((b) => b.x === Math.round(1080 * 143 / 890)) && seen[0].x <= 0 && seen[seen.length - 1].end >= 1080);
   const cols = CardGen.boardColumns(191, 1200);
   assert.strictEqual(cols.length, 7);
   assert.ok(cols.every((b, i) => !i || (b.x === cols[i - 1].end && b.joint !== cols[i - 1].joint)));

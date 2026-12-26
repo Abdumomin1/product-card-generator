@@ -476,7 +476,7 @@
 
   function setStudioPhoto(im, name, reg) {
     STUDIO.img = im;
-    im.printMm = reg && reg.printMm || 0;
+    im.printMm = reg && reg.printMm || 0; im.seamMm = reg && reg.seamMm || 0;
     STUDIO.fileName = name || 'photo.jpg';
     STUDIO.regEntry = reg || null;
     if (reg) {
@@ -958,7 +958,7 @@
           if (!reg) { ITEMS.push({ file: f.name, img: null, reg: null }); return; }
           return loadImg(f).then(function (im) {
             if (!im) { toast('Не открылся файл ' + f.name); return; }
-            im.printMm = reg.printMm || 0;
+            im.printMm = reg.printMm || 0; im.seamMm = reg.seamMm || 0;
             ITEMS.push({ file: f.name, img: im, reg: reg });
           });
         });

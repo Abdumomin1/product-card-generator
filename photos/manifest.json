@@ -8,7 +8,8 @@
    "decor": "Marine",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/mood-xlarge/marine",
    "image": "https://www.agt.com.tr/medium/Product/Image/a1da7293-b43a-4345-8637-98128911f6ed",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 895
   },
   {
    "file": "photos/AGT/PRK1002 Marvel.jpg",
@@ -18,7 +19,8 @@
    "decor": "Marvel",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/mood-xlarge/marvel",
    "image": "https://www.agt.com.tr/medium/Product/Image/b6765106-f9e3-4f91-b976-b5e2023c1a37",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 895
   },
   {
    "file": "photos/AGT/PRK1003 Malta.jpg",
@@ -28,7 +30,8 @@
    "decor": "Malta",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/mood-xlarge/malta",
    "image": "https://www.agt.com.tr/medium/Product/Image/91c2d8d2-8085-4873-a371-9a9ba758f708",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 930
   },
   {
    "file": "photos/AGT/PRK1004 Mare.jpg",
@@ -38,7 +41,8 @@
    "decor": "Mare",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/mood-xlarge/mare",
    "image": "https://www.agt.com.tr/medium/Product/Image/026fce34-2f42-4213-ace3-9164da15b4cc",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 895
   },
   {
    "file": "photos/AGT/PRK201 Kanyon Meşe Natura Line.jpg",
@@ -527,7 +531,9 @@
    "decor": "Florida",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/marco-polo-premium/florida",
    "image": "https://www.agt.com.tr/medium/Product/Image/b0f8f743-34d1-431c-b1ea-9e5b7a6614f7",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 915,
+   "seamMm": 155
   },
   {
    "file": "photos/AGT/PRK916 Samoa.jpg",
@@ -537,7 +543,9 @@
    "decor": "Samoa",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/marco-polo-premium/samoa",
    "image": "https://www.agt.com.tr/medium/Product/Image/e99e577e-2538-4aed-bc83-b9b7b7b23366",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 890,
+   "seamMm": 143
   },
   {
    "file": "photos/AGT/PRK917 Kanada.jpg",
@@ -547,7 +555,9 @@
    "decor": "Kanada",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/marco-polo-premium/kanada",
    "image": "https://www.agt.com.tr/medium/Product/Image/d5ce692b-b1bd-4eb0-be7d-53e68f8c1869",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 919,
+   "seamMm": 158
   },
   {
    "file": "photos/AGT/PRK921 Kaledonya.jpg",
@@ -557,7 +567,9 @@
    "decor": "Kaledonya",
    "page": "https://www.agt.com.tr/urunler/agt-parke/koleksiyonlar/marco-polo-premium/kaledonya",
    "image": "https://www.agt.com.tr/medium/Product/Image/b7132ecd-d3db-468b-8c9b-345e4be98397",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "printMm": 930,
+   "seamMm": 162
   },
   {
    "file": "photos/AGT/PRK923 Asana YOGA.jpg",

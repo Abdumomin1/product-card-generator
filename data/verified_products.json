@@ -25,7 +25,8 @@
       "source": "https://www.agtwood.com/ / https://www.agt.com.tr/ (8 мм, 32/AC4, E0, 24 ч, V4, L2C, Турция); Каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 12: 8 мм, AC4-32, гарантия 20 лет, L2C, E0",
       "checked": "2026-12-17",
       "verifiedBy": "official_site",
-      "warrantyYears": "20"
+      "warrantyYears": "20",
+      "boardWidth": "191"
     },
     {
       "key": "agt::effect::8/32",
@@ -136,7 +137,8 @@
       "source": "Каталог AGT «Parke Koleksiyonları» 10.2022 (прислал владелец 26.12.2026), стр. 36, 39: 10 мм, AC4-32, гарантия 20 лет, L2C, E0, W-RESISTANT («water-resistant structure»); 72 ч — https://www.agtwood.ru/products/laminate-flooring/collections/mood/mare; страна — решение владельца 26.12.2026 (адрес завода в сертификате Blue Angel: Анталья, Турция)",
       "checked": "2026-12-26",
       "verifiedBy": "official_catalog",
-      "country": "Турция"
+      "country": "Турция",
+      "boardWidth": "325"
     },
     {
       "key": "agt::concept neo::10/32",
