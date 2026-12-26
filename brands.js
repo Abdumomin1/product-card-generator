@@ -20,14 +20,14 @@ window.BRANDS = {
     // Файл прислал владелец 12.12.2026, совпадает с логотипом в шапке egger-russia.ru (сверено по снимку сайта).
     logo: 'logo-egger-official.png', logoSource: 'https://www.egger-russia.ru/', name: 'ЭГГЕР', title: '{art} {decor}',
     // E1 был взят с готовых карточек, не с сайта завода. Вернуть, когда будет источник.
-    extraTop: 'Класс Эко', extraBottom: 'Безопасности', extraValue: 'E1', extraGreen: true, extraSource: '',
-    bevelYes: 'С фаской', bevelNo: 'Без Фаски',
+    extraTop: 'Класс эко', extraBottom: 'безопасности', extraValue: 'E1', extraGreen: true, extraSource: '',
+    bevelYes: 'С фаской', bevelNo: 'Без фаски',
   },
   'Ultrablack': {
     logo: '', name: 'ULTRABLACK', title: 'Ultrablack {th}мм {decor}',
     // O.R.C.A. был взят с готовых карточек, не с сайта завода.
     extraTop: 'Технология', extraBottom: 'O.R.C.A.', extraValue: 'O.R. C.A.', extraGreen: false, extraSource: '',
-    bevelYes: 'Фаска V4|с 4-х сторон', bevelNo: 'Без Фаски',
+    bevelYes: 'Фаска V4|с 4-х сторон', bevelNo: 'Без фаски',
   },
   // Логотип card/logo-ultrafloor.png не подключён: на ultradecor.com (сайт бренда) его нет, источник не найден.
   // Kronospan и Ultrafloor — одно (владелец, 12.12.2026): когда будет источник, подключить и для двух «Кроношпан».
@@ -75,7 +75,7 @@ window.BRANDS = {
     name: 'JOSS BEAUMONT', title: '{coll} {decor}',
     // E0 есть на jossbeaumont.ru, но сайт описывает новую партию (34 класс). Партии Maff старше (33 класс),
     // поэтому E0 для них не подтверждён. Решение владельца 12.12.2026.
-    extraTop: 'Класс Эко', extraBottom: 'Безопасности', extraValue: 'E0', extraGreen: true, extraSource: '',
+    extraTop: 'Класс эко', extraBottom: 'безопасности', extraValue: 'E0', extraGreen: true, extraSource: '',
     bevelYes: 'Фаска 4V|с 4-х сторон',
   },
   'Melodia': {

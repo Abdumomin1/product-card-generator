@@ -26,9 +26,9 @@ test('AGT Marco Polo renders all 7 badges, E0 green, V4 bevel, L2C Lock System, 
   const icons = CardGen.iconsFor(cd.data);
   assert.strictEqual(icons.length, 7);
   assert.deepStrictEqual(icons[0].label, ['Толщина']);
-  assert.deepStrictEqual(icons[1].label, ['Класс Нагрузки']);
+  assert.deepStrictEqual(icons[1].label, ['Класс нагрузки']);
   assert.deepStrictEqual(icons[2].label, ['Износостойкость']);
-  assert.deepStrictEqual(icons[3].label, ['Класс Эко', 'Безопасности']);
+  assert.deepStrictEqual(icons[3].label, ['Класс эко', 'безопасности']);
   assert.deepStrictEqual(icons[4].label, ['Влагостойкость', '24 часа']);
   assert.deepStrictEqual(icons[5].label, ['Фаска V4', 'с 4-х сторон']);
   assert.deepStrictEqual(icons[6].label, ['L2C Lock', 'System']);
@@ -57,7 +57,7 @@ test('4th badge prefers emission, then fireClass KM2, then techBadge, then warra
   const d2 = CardGen.cardData(baseP, {}, Object.assign({}, coll, { extraPreference: 'fireClass' })).data;
   assert.strictEqual(d2.extra.value, 'КМ2');
   assert.strictEqual(d2.extra.green, false);
-  assert.deepStrictEqual(CardGen.iconsFor(d2)[3].label, ['Пожарная', 'Безопасность']);
+  assert.deepStrictEqual(CardGen.iconsFor(d2)[3].label, ['Пожарная', 'безопасность']);
 
   const d3 = CardGen.cardData(baseP, {}, Object.assign({}, coll, { emission: '', extraPreference: '' })).data;
   assert.strictEqual(d3.extra.value, 'КМ2');

@@ -19,7 +19,7 @@
 
   /** Оформление по умолчанию. Характеристик здесь нет — они только из data/collections.json. */
   var DEFAULT_BRANDS = {
-    'Эггер Гагарин': { logo: 'logo-egger-official.png', logoSource: 'https://www.egger-russia.ru/', name: 'ЭГГЕР', title: '{art} {decor}', bevelYes: 'С фаской', bevelNo: 'Без Фаски' },
+    'Эггер Гагарин': { logo: 'logo-egger-official.png', logoSource: 'https://www.egger-russia.ru/', name: 'ЭГГЕР', title: '{art} {decor}', bevelYes: 'С фаской', bevelNo: 'Без фаски' },
   };
 
   var AC_BY_CLASS = { 31: 'AC3', 32: 'AC4', 33: 'AC5', 34: 'AC6' };
@@ -53,7 +53,7 @@
       // шрифты плашки «Made in Uzbekistan» (лицензия OFL — card/*.OFL.txt)
       return new FontFace(f[0], 'url(' + DIR + f[1] + ')').load().then(function (x) { document.fonts.add(x); }, function () {});
     }));
-    var pics = ['icon-water.png', 'icon-bevel.png', 'icon-nobevel.png', 'icon-lock.png', 'made-in-russia.png', 'made-in-turkiye.png'].map(asset);
+    var pics = ['icon-water.png', 'icon-bevel.png', 'icon-nobevel.png', 'made-in-russia.png', 'made-in-turkiye.png'].map(asset);
     ready = Promise.all(fonts.concat(pics));
     return ready;
   }
@@ -133,6 +133,24 @@
     roundRect(g, -43, -42, 86, 84, 42, 5, 42, 42);
     g.clip();
     g.drawImage(im, -50, -49, 100, 98);
+    g.restore();
+    dropFrame(g, cx, cy);
+  }
+  // Замок: две доски перед защёлкиванием, координаты от центра значка. Линия тоньше рамки (6) в 1,7 раза, как у значка фаски.
+  var LOCK_LINE = 3.6;
+  var LOCK_TOP = [[50, -31], [0, -10], [4, -1], [-5, 3], [-1, 12], [17, 4], [17, -3], [26, -7], [31, 1], [50, -7]];
+  var LOCK_BOTTOM = [[-50, 7], [-13, 7], [-13, 16], [-23, 16], [-23, 26], [-4, 26], [1, 19], [13, 19], [13, 35], [-50, 35]];
+  function lockIcon(g, cx, cy) {
+    g.save();
+    smoothRect(g, cx - 47, cy - 46, 94, 92, 46, 18, 46, 46, ICON_SMOOTH);
+    g.clip();
+    g.translate(cx, cy - 3);
+    g.strokeStyle = NAVY; g.lineWidth = LOCK_LINE; g.lineCap = 'round'; g.lineJoin = 'round';
+    [LOCK_TOP, LOCK_BOTTOM].forEach(function (p) {
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]);
+      for (var i = 1; i < p.length - 1; i++) g.arcTo(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], 2.4);
+      g.lineTo(p[p.length - 1][0], p[p.length - 1][1]); g.stroke();
+    });
     g.restore();
     dropFrame(g, cx, cy);
   }
@@ -220,8 +238,8 @@
   function resolveExtra(coll, brand) {
     var pref = coll && coll.extraPreference;
     var candidates = {
-      emission: coll && coll.emission ? { top: 'Класс Эко', bottom: 'Безопасности', value: String(coll.emission), green: true } : null,
-      fireClass: coll && coll.fireClass ? { top: 'Пожарная', bottom: 'Безопасность', value: String(coll.fireClass), green: false } : null,
+      emission: coll && coll.emission ? { top: 'Класс эко', bottom: 'безопасности', value: String(coll.emission), green: true } : null,
+      fireClass: coll && coll.fireClass ? { top: 'Пожарная', bottom: 'безопасность', value: String(coll.fireClass), green: false } : null,
       tech: coll && coll.techBadge ? { top: 'Технология', bottom: String(coll.techBadge), value: String(coll.techBadge), green: false } : null,
       warranty: coll && coll.warrantyYears ? { top: 'Гарантия', bottom: 'завода', value: String(coll.warrantyYears) + ' лет', green: false } : null,
     };
@@ -360,14 +378,14 @@
   function iconsFor(d) {
     var b = d.brand, list = [];
     if (d.th) list.push({ kind: 'th', below: ['Толщина'] });
-    if (d.cl) list.push({ kind: 'cl', above: ['Класс Нагрузки'] });
+    if (d.cl) list.push({ kind: 'cl', above: ['Класс нагрузки'] });
     if (d.ac) list.push({ kind: 'ac', below: ['Износостойкость'] });
     if (d.extra) list.push({ kind: 'extra', above: [d.extra.top, d.extra.bottom] });
     if (d.water.length) list.push({ kind: 'water', below: d.water });
     if (d.bevel !== null) {
       var bevelLines = (d.bevel && d.bevelType)
         ? ['Фаска ' + d.bevelType, 'с 4-х сторон']
-        : String(d.bevel ? b.bevelYes || 'С фаской' : b.bevelNo || 'Без Фаски').split('|');
+        : String(d.bevel ? b.bevelYes || 'С фаской' : b.bevelNo || 'Без фаски').split('|');
       list.push({ kind: 'bevel', above: bevelLines });
     }
     if (d.lock) list.push({ kind: 'lock', below: wrapLockLabel(d.lock) });
@@ -386,8 +404,10 @@
     if (it.kind === 'water' && d.waterDrops !== null && d.waterDrops !== undefined) {
       dropFrame(g, cx, cy);
       waterDrops(g, cx, cy, d.waterDrops);
-    } else if (it.kind === 'water' || it.kind === 'bevel' || it.kind === 'lock') {
-      var name = it.kind === 'water' ? 'icon-water.png' : it.kind === 'lock' ? 'icon-lock.png' : d.bevel ? 'icon-bevel.png' : 'icon-nobevel.png';
+    } else if (it.kind === 'lock') {
+      lockIcon(g, cx, cy);
+    } else if (it.kind === 'water' || it.kind === 'bevel') {
+      var name = it.kind === 'water' ? 'icon-water.png' : d.bevel ? 'icon-bevel.png' : 'icon-nobevel.png';
       var im = images[name];
       if (im) pngIcon(g, im, cx, cy); else dropFrame(g, cx, cy);
     } else {
