@@ -385,6 +385,9 @@
     'Узбекистан': { top: 'MADE IN', bottom: 'Uzbekistan', kind: 'uz' },
   };
 
+  /** Плашки, которые владелец пока выключил (26.12.2026). Чтобы вернуть «Made in Uzbekistan», поставьте false. */
+  var COUNTRY_OFF = { 'Узбекистан': true };
+
   /** «Made in Uzbekistan» — по образцу «Made in Türkiye» с карточек владельца (AGT Marco Polo). */
   function drawUzbekistanBadge(g, meta) {
     var x = 640, y = 661, h = 118, fx = 716, fy = 720, r = 46;
@@ -415,7 +418,7 @@
   }
 
   function drawCountryBadge(g, country) {
-    if (!country) return;
+    if (!country || COUNTRY_OFF[country]) return;
     if (country === 'Россия' && images['made-in-russia.png']) {
       g.drawImage(images['made-in-russia.png'], 812, 690);
       return;
@@ -555,7 +558,7 @@
   }
 
   var api = {
-    W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META,
+    W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META, COUNTRY_OFF: COUNTRY_OFF,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, logosOf: logosOf, iconsFor: iconsFor,
     render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters,
   };

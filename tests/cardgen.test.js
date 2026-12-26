@@ -173,7 +173,8 @@ test('Egger Home: water drops come only from the collection row', () => {
   assert.strictEqual(none.waterDrops, null);
 });
 
-test('Uzbekistan has its own country badge and stays on the card data', () => {
+test('Uzbekistan has its own country badge, switched off by the owner; the country stays in the data', () => {
+  assert.deepStrictEqual(CardGen.COUNTRY_OFF, { 'Узбекистан': true });
   assert.strictEqual(CardGen.COUNTRY_META['Узбекистан'].bottom, 'Uzbekistan');
   const d = CardGen.cardData(egP, egBrand, { country: 'Узбекистан' }).data;
   assert.strictEqual(d.country, 'Узбекистан');
