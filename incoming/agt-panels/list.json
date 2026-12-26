@@ -108,17 +108,23 @@
    "note": "профиль ясен; белый — 734 или 231?"
   },
   {
-   "model": "",
-   "art": "",
-   "decor": "grey-green",
-   "confirmed": false,
+   "model": "LB-2050",
+   "art": "3023",
+   "decor": "Dolphin Grey",
+   "confirmed": true,
    "nomenclature": [
     "Supramat LB 2050 3023 2,8*0,14 Dolphin Grey"
    ],
    "files": [
-    "20_unknown_grey-green.webp"
+    "20_LB-2050_3023_Dolphin-Grey.webp"
    ],
-   "note": "похоже на LB-2050, но оттенок зеленоватый; какой декор?"
+   "note": "декор подтвердил владелец 26.12.2026",
+   "crop": [
+    551,
+    199,
+    862,
+    1590
+   ]
   },
   {
    "model": "LB-2200",
