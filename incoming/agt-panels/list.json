@@ -95,17 +95,16 @@
   },
   {
    "model": "LB-2050",
-   "art": "",
-   "decor": "white",
-   "confirmed": false,
+   "art": "734",
+   "decor": "Soft Touch White",
+   "confirmed": true,
    "nomenclature": [
-    "2.Group LB 2050 734 2,8*0,14 Matt Soft  Touch White",
-    "2.Group LB 2050 231 2,8*0,14 Matt Plain White"
+    "2.Group LB 2050 734 2,8*0,14 Matt Soft  Touch White"
    ],
    "files": [
-    "19_LB-2050_white.webp"
+    "19_LB-2050_734_Soft-Touch-White.webp"
    ],
-   "note": "профиль ясен; белый — 734 или 231?"
+   "note": "декор подтвердил владелец 26.12.2026"
   },
   {
    "model": "LB-2050",
