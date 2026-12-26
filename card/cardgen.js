@@ -101,12 +101,12 @@
    * поэтому прямая переходит в скругление без излома. Размер угла — сколько он занимает по каждой стороне.
    */
   var SMOOTH = 3;
-  function smoothRect(g, x, y, w, h, tl, tr, br, bl) {
-    var N = 24;
+  function smoothRect(g, x, y, w, h, tl, tr, br, bl, smooth) {
+    var N = 24, e = 2 / (smooth || SMOOTH);
     function corner(cx, cy, r, sx, sy, fromSide) {      // cx, cy — центр угла; sx, sy — куда он смотрит
       for (var i = 0; i <= N; i++) {
         var a = (fromSide ? i : N - i) / N * Math.PI / 2;
-        g.lineTo(cx + sx * r * Math.pow(Math.max(0, Math.cos(a)), 2 / SMOOTH), cy + sy * r * Math.pow(Math.max(0, Math.sin(a)), 2 / SMOOTH));
+        g.lineTo(cx + sx * r * Math.pow(Math.max(0, Math.cos(a)), e), cy + sy * r * Math.pow(Math.max(0, Math.sin(a)), e));
       }
     }
     g.beginPath();
@@ -119,10 +119,11 @@
   }
   /** Рамка-«капля»: плавные углы-суперэллипсы, правый верхний острее, как в шаблоне. */
   var LOGO_PAD = 34;   // отступ логотипа от краёв плашки (владелец, 26.12.2026: без лишнего воздуха)
+  var ICON_SMOOTH = 2.2;   // рамка значка: 2 — чистый эллипс, больше — ближе к квадрату (владелец, 26.12.2026: круглее, чем 3)
   var ICON_W = 100;    // рамки и PNG-значки — один размер 100×98 (калибровка Antigravity, 18.12.2026)
   function dropFrame(g, cx, cy) {
     var w = ICON_W - 6, h = 92, x = cx - w / 2, y = cy - h / 2;   // с обводкой 6 px снаружи выходит 100×98
-    smoothRect(g, x, y, w, h, 46, 18, 46, 46);
+    smoothRect(g, x, y, w, h, 46, 18, 46, 46, ICON_SMOOTH);
     g.lineWidth = 6; g.strokeStyle = NAVY; g.stroke();
   }
   /** Рисунок из PNG без его круглой рамки (вырезается по внутреннему краю) в общей рамке значков. */
