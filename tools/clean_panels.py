@@ -15,23 +15,25 @@ from PIL import Image
 DIR = Path(__file__).resolve().parent.parent / 'incoming' / 'agt-panels'
 PLAIN = {'734', '723', '3011', '3023'}      # one-colour decors: any fine texture on the photo is camera noise
 STRAIGHT = {'3011', '3023'}                 # flat shots with strictly vertical relief: average along the panel
-
-SPECKLED = {'390'}
+SPECKLED = {'390'}                          # stone
 
 
 def clean(rgb, art):
     if art in SPECKLED:                                                # fine speckle is the decor: only sharpen
         out, amount = rgb.astype(np.float32), 0.35
-    elif art in PLAIN:
-        out = cv2.medianBlur(rgb, 7)                                   # dust specks
-        out = cv2.fastNlMeansDenoisingColored(out, None, 5, 8, 7, 21)
-        out = out.astype(np.float32)
-        if art in STRAIGHT:
-            out = cv2.blur(rgb.astype(np.float32), (1, 151), borderType=cv2.BORDER_REFLECT)
-        else:
-            for _ in range(2):
-                out = cv2.bilateralFilter(out, 15, 10, 9)              # float: no colour steps, edges stay
-        amount = 0.5
+    elif art in STRAIGHT:
+        out, amount = cv2.blur(rgb.astype(np.float32), (1, 151), borderType=cv2.BORDER_REFLECT), 0.5
+    elif art in PLAIN:                                                 # float Lab: 8 bits give colour blotches
+        lab = cv2.cvtColor(cv2.medianBlur(rgb, 7).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)      # median: dust specks
+        lum = lab[..., 0].copy()
+        for _ in range(3):
+            lum = cv2.bilateralFilter(lum, 15, 3, 9)                   # noise goes, edges stay
+        ab = lab[..., 1:]
+        even = cv2.GaussianBlur(ab, (0, 0), 30)                        # one colour: even out the tint...
+        far = np.abs(ab - even).max(axis=2, keepdims=True)
+        k = np.clip((far - 4) / 4, 0, 1)                               # ...except real colour edges (bare MDF)
+        lab = np.dstack([lum, even * (1 - k) + ab * k]).astype(np.float32)
+        out, amount = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB) * 255, 0.5
     else:                                                              # wood: the pattern stays
         lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)
         lum = cv2.fastNlMeansDenoising(lab[..., 0], None, 3, 5, 15)
