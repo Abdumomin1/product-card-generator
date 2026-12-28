@@ -23,6 +23,13 @@ const SPECS = {
   'LB-3771': { ...BASE, width: 121 },
   'LB-2050': { ...BASE, width: 144 },
   'LB-2200': { ...BASE, width: 100 },
+  // Drawings LB-3783, LB-3821; E0 and TSE: the models' pages at www.agtwood.com, read on 2026-12-28 (the page gives 127 mm for LB-3821)
+  'LB-3783': { ...BASE, th: 12, width: 158 },
+  'LB-3821': { ...BASE, width: 128 },
+  // End strips: size and material from the AGT brochure of the distributor Richelieu, width also in the 1C name.
+  // No drawing, so no profile badge; the certificates are not confirmed for the strips, so no E0 and TSE.
+  'LB-3771-A': { ...BASE, width: 35, emission: null, tse: false, strip: true },
+  'LB-3771-B': { ...BASE, width: 38, emission: null, tse: false, strip: true },
 };
 // Surface: the finish is in the 1C name. "Smooth" — the foil of wall panels (agt.com.tr, "3D Duvar Paneli Nedir"),
 // "silky to the touch" — Soft Touch and Supramat (AGT general catalog, Supramat page). Details: docs/agt-panels.md.
@@ -57,11 +64,12 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
     const page = await browser.newPage();
     await page.goto('http://127.0.0.1:' + srv.address().port + '/');
     for (const it of list) {
-      if (!it.confirmed || !it.nomenclature.length) { console.log('skip:', it.files[0], '-', it.note); continue; }
+      if (!it.confirmed || !it.nomenclature.length) { console.log('skip:', it.files[0] || it.model + ' ' + it.art, '-', it.note); continue; }
+      if (!ANGLED && it.angledOnly) continue;
       if (ANGLED && !fs.existsSync(path.join(ROOT, photoOf(it)))) continue;
       const spec = SPECS[it.model];
       const profile = profiles[it.model];
-      if (!spec || !profile) throw new Error('no sourced specs or profile for ' + it.model);
+      if (!spec || (!profile && !spec.strip)) throw new Error('no sourced specs or profile for ' + it.model);
       const url = await page.evaluate(async ({ it, spec, profile, surface, src, EXTRA, ANGLED }) => {
         await CardGen.init();
         const brand = Object.assign({}, BRANDS.AGT, { title: it.model + ' {art} {decor}' });
@@ -105,9 +113,10 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission, country: spec.country }).data;
-        d.profile = profile; d.profileWidth = spec.width;
+        if (profile) { d.profile = profile; d.profileWidth = spec.width; }
         d.facts = [
-          { top: 'Длина', bottom: 'панели', value: spec.length + ' мм' },
+          { top: 'Длина', bottom: spec.strip ? 'планки' : 'панели', value: spec.length + ' мм' },
+          spec.strip && { top: 'Ширина', bottom: 'планки', value: spec.width + ' мм' },
           { top: 'Материал', bottom: 'основы', value: spec.material },
           surface,                                                     // width is on the profile badge
           spec.tse && { top: 'Сертификат', bottom: 'качества', value: 'TSE' },

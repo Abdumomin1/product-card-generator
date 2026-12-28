@@ -140,7 +140,7 @@ def main():
     (DIR / 'clean').mkdir(exist_ok=True)
     items = json.loads((DIR / 'list.json').read_text(encoding='utf-8'))['items']
     with ProcessPoolExecutor() as pool:
-        list(pool.map(process, [it for it in items if it['confirmed']]))
+        list(pool.map(process, [it for it in items if it['confirmed'] and not it.get('angledOnly')]))
 
 
 if __name__ == '__main__':

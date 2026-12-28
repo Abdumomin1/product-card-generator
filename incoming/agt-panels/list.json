@@ -166,6 +166,143 @@
     "15_LB-2200_walnut.webp"
    ],
    "note": "похоже на 239 Light Walnut; у завода он есть в LB-2200-Y, в «Каталоге» его нет — новинка?"
+  },
+  {
+   "model": "LB-2050",
+   "art": "369",
+   "decor": "Matt German Oak",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "1.Group LB 2050 369 2,8*0,14 Matt German Oak"
+   ],
+   "files": [
+    "angled/LB-2050_369.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026"
+  },
+  {
+   "model": "LB-3771",
+   "art": "369",
+   "decor": "Matt German Oak",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "1.Group LB 3771 369 2,8*0,121 Matt German oak"
+   ],
+   "files": [
+    "angled/LB-3771_369.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026"
+  },
+  {
+   "model": "LB-3771-A",
+   "art": "248",
+   "decor": "Matt Teak",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "1.Group LB 3771-A 248 2,8*0,035 Matt Teak"
+   ],
+   "files": [
+    "angled/LB-3771-A_248.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026; завершающая планка"
+  },
+  {
+   "model": "LB-3771-B",
+   "art": "248",
+   "decor": "Matt Teak",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "1.Group LB 3771-B 248 2,8*0,038 Matt Teak"
+   ],
+   "files": [
+    "angled/LB-3771-B_248.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026; завершающая планка"
+  },
+  {
+   "model": "LB-3783",
+   "art": "231",
+   "decor": "Matt Bute White",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "1.Group LB 3783 231 2,8*0,158 Matt Bute White"
+   ],
+   "files": [
+    "angled/LB-3783_231.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026; голубой оттенок съёмки убран по образцу завода"
+  },
+  {
+   "model": "LB-3783",
+   "art": "3037",
+   "decor": "Matt Teksas Oak",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "2.Group LB 3783 3037 2,8*0,158 Matt Teksas Oak"
+   ],
+   "files": [
+    "angled/LB-3783_3037.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026"
+  },
+  {
+   "model": "LB-3783",
+   "art": "3026",
+   "decor": "Rustic Red",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "Supramat LB 3783 3026 2,8*0,158 Rustic Red"
+   ],
+   "files": [
+    "angled/LB-3783_3026.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026"
+  },
+  {
+   "model": "LB-3821",
+   "art": "3016",
+   "decor": "Pinky Daisy",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "Supramat LB 3821 3016 2,8*0,128 Pinky Daisy"
+   ],
+   "files": [
+    "angled/LB-3821_3016.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026"
+  },
+  {
+   "model": "LB-3821",
+   "art": "3029",
+   "decor": "Glamorous Pasific",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "Supramat LB 3821 3029 2,8*0,128 Glamorous Pasific"
+   ],
+   "files": [
+    "angled/LB-3821_3029.webp"
+   ],
+   "note": "фото из шаблона бота (telegra.ph), решение владельца 28.12.2026; цвет как на фото, два образца завода зеленее и спорят между собой"
+  },
+  {
+   "model": "LB-2250",
+   "art": "735",
+   "decor": "Matt Soft Touch Relax Green",
+   "confirmed": false,
+   "nomenclature": [
+    "2.Group LB 2250 735 2,8*0,115 Matt Soft Touch Relax Green"
+   ],
+   "files": [],
+   "note": "есть только интерьер, цвет стены темнее образца 735, контура профиля нет: нужно фото панели"
   }
  ]
 }
