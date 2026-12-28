@@ -93,7 +93,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
           const bg = g.createLinearGradient(0, 0, 0, 862); bg.addColorStop(0, '#E9E5DD'); bg.addColorStop(1, '#CFC9BE');
           g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080);
           const k = Math.min(664 / h, 640 / w);
-          g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 28; g.shadowOffsetX = 10; g.shadowOffsetY = 10;
+          g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 16; g.shadowOffsetX = 6; g.shadowOffsetY = 8;   // tight: a wide shadow made the edge look blurred
           const cx = spec.country ? 485 : 540;           // left of center: the panel must not touch the country badge
           g.drawImage(t, x0, y0, w, h, cx - w * k / 2, 506 - h * k / 2, w * k, h * k);
         }

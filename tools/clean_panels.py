@@ -22,6 +22,22 @@ SPECKLED = {'390'}                          # stone
 FACTORY_LAB = {('LB-2200', '248'): (56.1, 7.6, 24.4), ('LB-2200', '397'): (60.0, 9.8, 30.1)}
 
 
+SOFT = {('LB-3771', '248')}                 # the photo itself is out of focus: no smoothing, stronger sharpening
+
+
+def sharpen_soft(rgb):
+    out = rgb.astype(np.float32)
+    lum = cv2.cvtColor(out / 255, cv2.COLOR_RGB2LAB)[..., 0]
+    lum = cv2.bilateralFilter(lum, 5, 2, 1.5)                          # JPEG blocks, before they get sharpened
+    add = 1.6 * (lum - cv2.GaussianBlur(lum, (0, 0), 3.5)) + 1.0 * (lum - cv2.GaussianBlur(lum, (0, 0), 1.6))
+    return out + 1.6 * np.clip(add, -9, 9)[..., None]                 # limited: no halos along the ribs
+
+
+def crisp_edge(alpha):
+    """The cut-out edge of some photos fades over 9 px: make it about 3 px, in the same place."""
+    return np.clip((alpha.astype(np.float32) - 128) * 3 + 128, 0, 255).astype(np.uint8)
+
+
 def clean(rgb, art):
     if art in SPECKLED:                                                # fine speckle is the decor: only sharpen
         out, amount = rgb.astype(np.float32), 0.35
@@ -75,7 +91,7 @@ def process(it):
         work = rgb.copy()
         if (alpha <= 128).any():                                   # keep background colour out of the edges
             work = cv2.inpaint(work, (alpha <= 250).astype(np.uint8), 3, cv2.INPAINT_TELEA)
-    res = clean(work, it['art'])
+    res = sharpen_soft(work) if (it['model'], it['art']) in SOFT else clean(work, it['art'])
     full = rgb.astype(np.float32)
     if it.get('crop'):
         full[y:y + h, x:x + w] = res
@@ -90,7 +106,7 @@ def process(it):
         out = match_colour(out, mask, target)
         if background is not None:
             out[background] = 255                                  # render_panels.js clears white around the panel
-    Image.fromarray(np.dstack([out, alpha])).save(DIR / 'clean' / (src.stem + '.webp'), quality=96, method=6, exact=True)
+    Image.fromarray(np.dstack([out, crisp_edge(alpha)])).save(DIR / 'clean' / (src.stem + '.webp'), quality=96, method=6, exact=True)
     print('clean:', src.stem, 'factory colour' if target else 'photo colour', 'mean colour shift', np.abs(out[mask].mean(axis=0) - rgb[mask].mean(axis=0)).max().round(2))
 
 
