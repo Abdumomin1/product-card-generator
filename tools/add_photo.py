@@ -112,6 +112,20 @@ def enlarge(im):
     return ImageChops.subtract(ImageChops.add(big, Image.merge("RGB", [up] * 3)), Image.merge("RGB", [down] * 3))
 
 
+def is_small(size):
+    """Smaller than the card, and still within MAX_SIDE once enlarged (a wide photo would be shrunk right back)."""
+    return min(size) < CARD and max(size) * CARD / min(size) <= MAX_SIDE
+
+
+def handmade(entry):
+    """Prepared by hand by the owner's decision (from a catalogue, an interior, colour matched to samples): never overwritten."""
+    return bool(entry.get("source")) or "по живым образцам" in entry.get("note", "")
+
+
+def handmade_arts(factory):
+    return {e["art"] for e in json.loads(MANIFEST.read_text(encoding="utf-8"))["photos"] if e["factory"] == factory and handmade(e)}
+
+
 def same_picture(a, b):
     """Is the file on the factory's site still the picture we registered?"""
     from PIL import Image, ImageChops, ImageStat
@@ -131,7 +145,7 @@ def enlarge_registered(factory, fetch=get):
         with Image.open(path) as f:
             old = f.convert("RGB")
         host = urllib.parse.urlparse(e["image"]).hostname
-        if (min(old.size) >= CARD and not e.get("enlargedFrom")) or host not in sites.get(factory, []) or re.search(r"\.pdf", e["image"], re.I):
+        if handmade(e) or not (is_small(old.size) or e.get("enlargedFrom")) or host not in sites.get(factory, []) or re.search(r"\.pdf", e["image"], re.I):
             continue
         try:
             src = Image.open(io.BytesIO(fetch(e["image"]))).convert("RGB")
@@ -158,6 +172,11 @@ def jpeg(im):
 def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, coll=""):
     sites = json.loads(SITES.read_text(encoding="utf-8"))["sites"]
     check_hosts(factory, page, image, sites)          # before any request: never download from elsewhere
+    rel = Path("photos") / slug(factory) / (" ".join(x for x in (slug(art), slug(decor), slug(coll)) if x) + ".jpg")
+    reg = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"photos": []}
+    old = next((e for e in reg["photos"] if e["file"] == rel.as_posix()), {})
+    if handmade(old):
+        raise Refused(f"{rel.as_posix()} подготовлено вручную по решению владельца — не перезаписываю")
     try:
         html = fetch(page).decode("utf-8", "replace")
     except OSError as err:
@@ -170,13 +189,12 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
     except OSError as err:
         raise Refused(f"фото не скачалось: {err}")
     im = Image.open(io.BytesIO(raw)).convert("RGB")
-    small = min(im.size)                  # of the factory's own file
-    if small < CARD:
+    small = min(im.size) if is_small(im.size) else 0   # of the factory's own file
+    if small:
         im = enlarge(im)
     im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
     data = jpeg(im)
 
-    rel = Path("photos") / slug(factory) / (" ".join(x for x in (slug(art), slug(decor), slug(coll)) if x) + ".jpg")
     (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / rel).write_bytes(data)
     entry = {
@@ -184,12 +202,10 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
         "factory": factory, "art": art, "decor": decor, "page": page, "image": image,
         "downloaded": (today or datetime.date.today()).strftime("%d.%m.%Y"),
     }
-    if small < CARD:
+    if small:
         entry["enlargedFrom"] = small
     if coll:   # photo from one collection's page: the generator gives it only to that collection
         entry["coll"] = coll
-    reg = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"photos": []}
-    old = next((e for e in reg["photos"] if e["file"] == entry["file"]), {})
     for key in ("printMm", "seamMm", "layout", "layoutX", "viewMm"):   # how the boards lie on the picture: needed to build the floor
         if old.get(key):
             entry[key] = old[key]

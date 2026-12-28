@@ -90,3 +90,28 @@ def test_small_photo_keeps_a_note_in_the_registry(repo):
     Image.new("RGB", (682, 682), "tan").save(buf, "JPEG")
     e = add_photo.add("Эггер Гагарин", "EPL265", "x", PAGE, IMAGE, fetch=lambda u: HTML if u == PAGE else buf.getvalue())
     assert e["enlargedFrom"] == 682 and Image.open(repo / e["file"]).size == (1080, 1080)
+
+
+def wide(url):
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (1600, 855), "tan").save(buf, "JPEG")
+    return HTML if url == PAGE else buf.getvalue()
+
+
+def test_wide_photo_is_not_enlarged_and_shrunk_back(repo, monkeypatch):
+    monkeypatch.setattr(add_photo, "enlarge", lambda im: pytest.fail("enlarged for nothing"))
+    assert "enlargedFrom" not in add_photo.add("Эггер Гагарин", "EPL265", "Дуб", PAGE, IMAGE, fetch=wide)
+
+
+def test_handmade_photo_is_never_overwritten(repo):
+    e = add_photo.add("Эггер Гагарин", "EPL265", "Дуб", PAGE, IMAGE, fetch=fake)
+    path = repo / "photos" / "manifest.json"
+    path.write_text(json.dumps({"photos": [{**e, "source": "интерьер завода"}]}))
+    with pytest.raises(add_photo.Refused, match="вручную"):
+        add_photo.add("Эггер Гагарин", "EPL265", "Дуб", PAGE, IMAGE, fetch=wide)
+    assert add_photo.handmade_arts("Эггер Гагарин") == {"EPL265"}
+
+
+def test_handmade_agt_photos_are_recognised():
+    assert {"PRK215", "PRK223", "PRK224", "PRK225", "PRK226", "PRK913", "PRK923", "PRK924", "PRK925", "PRK929"} == add_photo.handmade_arts("AGT")

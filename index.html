@@ -300,10 +300,17 @@
   function loadImg(file) {
     return new Promise(function (res) {
       var im = new Image();
-      im.onload = function () { res(im); };
-      im.onerror = function () { res(null); };
-      im.src = URL.createObjectURL(file);
+      var url = URL.createObjectURL(file);
+      im.onload = function () { URL.revokeObjectURL(url); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(url); res(null); };
+      im.src = url;
     });
+  }
+  function saveBlob(blob, name) {
+    var a = document.createElement('a'), url = URL.createObjectURL(blob);
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   }
 
   // ───────── вкладки ─────────
@@ -402,7 +409,7 @@
       fetch('photos/manifest.json?t=' + Date.now()).then(function (r) { return r.json(); })
         .then(function (j) {
           REG = j.photos || []; REG_BY_HASH = {};
-          REG.forEach(function (e) { REG_BY_HASH[e.sha256] = e; });
+          REG.forEach(function (e) { (REG_BY_HASH[e.sha256] = REG_BY_HASH[e.sha256] || []).push(e); });
         }, function () { REG = []; }),
     ]).then(function () {
       $('regInfo').textContent = 'В реестре фото: ' + REG.length;
@@ -485,6 +492,7 @@
   function floorOf(im, reg) {
     ['printMm', 'seamMm', 'layoutX', 'viewMm'].forEach(function (k) { im[k] = reg && reg[k] || 0; });
     im.layout = reg && reg.layout || '';
+    return im;
   }
   // Предметы интерьера: выбор не запоминается — каждый раз начинаем с чистого пола, чтобы они не ушли дилерам случайно.
   var PROPS_ON = { studio: '', batch: '' };
@@ -503,8 +511,7 @@
   }
 
   function setStudioPhoto(im, name, reg) {
-    STUDIO.img = im;
-    floorOf(im, reg);
+    STUDIO.img = floorOf(im, reg);
     STUDIO.fileName = name || 'photo.jpg';
     STUDIO.regEntry = reg || null;
     if (reg) {
@@ -530,7 +537,9 @@
     if (!file || (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|avif)$/i.test(file.name || ''))) return;
     CardGen.init().then(function () {
       return file.arrayBuffer().then(sha256).then(function (h) {
-        var reg = REG_BY_HASH[h] || null;
+        var regs = Match.registeredFor(REG_BY_HASH[h], file.name);
+        // одно фото у нескольких коллекций, и имя файла не подсказало, у какой: коллекцию не угадываем
+        var reg = regs.length > 1 ? Object.assign({}, regs[0], { coll: '' }) : regs[0] || null;
         return loadImg(file).then(function (im) {
           if (!im) { toast('Не удалось открыть изображение'); return; }
           setStudioPhoto(im, file.name || 'pasted.png', reg);
@@ -596,7 +605,10 @@
     var hints = Match.hintedFactories(q);
     var factory = factoryHint || hints[0] || '';
     var mRes = PRODUCTS.length ? Match.match(q, PRODUCTS) : { list: [] };
-    var cat = (mRes.list[0] && mRes.list[0].p) || null;
+    var found = mRes.list.map(function (x) { return x.p; });
+    var ofFactory = found.filter(function (p) { return p.factory === factory; });
+    var pick = Match.pickByCollection(q, ofFactory.length ? ofFactory : found);
+    var cat = pick.p;
     if (!factory && cat) factory = cat.factory;
 
     var rec = null, best = 0;
@@ -650,7 +662,7 @@
     }
     var collObj = {
       factory: factory, collection: (rec && rec.collection) || (cat && cat.coll) || q,
-      name: (rec && (rec.name || rec.collection)) || '',
+      name: (rec && (rec.name || rec.collection)) || '', maker: (rec && rec.maker) || '',
       thickClass: (fields.thickness && fields.loadClass) ? fields.thickness.value + '/' + fields.loadClass.value : '',
       bevel: fields.bevel ? fields.bevel.value : '',
       bevelType: fields.bevelType ? fields.bevelType.value : '',
@@ -668,7 +680,8 @@
     return {
       ok: true, query: q, factory: factory, collection: collObj.collection,
       article: art || (cat && cat.art) || '', decor: (cat && cat.decor) || q, nom: (cat && cat.nom) || q,
-      fields: fields, collObject: collObj, warnings: [], checkedUrls: [],
+      fields: fields, collObject: collObj, checkedUrls: [],
+      warnings: pick.unclear.length ? ['Артикул есть в нескольких коллекциях: ' + pick.unclear.join(', ') + '. Показана ' + cat.coll + ' — допишите нужную в запрос.'] : [],
     };
   }
 
@@ -729,9 +742,10 @@
   }
 
   function statusTag(st) {
-    if (st === 'official_site') return '<span class="tag ok">Официально</span>';
+    if (/^official/.test(st)) return '<span class="tag ok">Официально</span>';
     if (st === 'multi_source') return '<span class="tag info">≥2 источника</span>';
     if (st === 'nomenclature_rule') return '<span class="tag warn">По маркировке</span>';
+    if (st === 'platform_saved') return '<span class="tag purp">Сохранено в базе</span>';
     if (st === 'manual_with_source') return '<span class="tag purp">Вручную (с источником)</span>';
     if (st === 'conflict') return '<span class="tag bad">Конфликт источников</span>';
     return '<span class="tag">Нет в источнике</span>';
@@ -906,9 +920,7 @@
     var st = studioProductAndColl();
     var name = Match.fileNameFor(st.p, ext);
     $('stCanvas').toBlob(function (b) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(b); a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
+      saveBlob(b, name);
     }, mime, 0.92);
   }
   $('stDlJpg').onclick = function () { downloadStudio('image/jpeg', 'jpg'); };
@@ -955,9 +967,9 @@
   // ══════════════════ ПАКЕТНЫЙ РЕЖИМ (СУЩЕСТВУЮЩИЙ) ══════════════════
   $('fromReg').onclick = function () {
     var q = Match.decorKey($('regFilter').value), have = {};
-    ITEMS.forEach(function (it) { if (it.reg) have[it.reg.sha256] = 1; });
+    ITEMS.forEach(function (it) { if (it.reg) have[it.reg.file] = 1; });
     var pick = REG.filter(function (e) {
-      return !have[e.sha256] && (!q || Match.decorKey(e.art + ' ' + e.decor + ' ' + e.factory).indexOf(q) >= 0);
+      return !have[e.file] && (!q || Match.decorKey(e.art + ' ' + e.decor + ' ' + e.factory).indexOf(q) >= 0);
     });
     if (!pick.length) { toast('В реестре нет таких фото'); return; }
     CardGen.init().then(function () {
@@ -965,11 +977,11 @@
         return fetch(e.file).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
           return sha256(buf).then(function (h) {
             if (h !== e.sha256) { toast('Файл ' + e.file + ' изменён после записи в реестр — пропускаю'); return; }
-            return loadImg(new Blob([buf])).then(function (im) { if (im) { floorOf(im, e); ITEMS.push({ file: e.file, img: im, reg: e }); } });
+            return loadImg(new Blob([buf])).then(function (im) { return im && { file: e.file, img: floorOf(im, e), reg: e }; });
           });
         }, function () { toast('Не открылся ' + e.file); });
       }));
-    }).then(rematch);
+    }).then(function (got) { ITEMS = ITEMS.concat(got.filter(Boolean)); rematch(); });   // порядок — как в реестре
   };
 
   var drop = $('drop'), input = $('files');
@@ -985,12 +997,11 @@
     CardGen.init().then(function () {
       return Promise.all(files.map(function (f) {
         return f.arrayBuffer().then(sha256).then(function (h) {
-          var reg = REG_BY_HASH[h];
-          if (!reg) { ITEMS.push({ file: f.name, img: null, reg: null }); return; }
+          var regs = Match.registeredFor(REG_BY_HASH[h], f.name);
+          if (!regs.length) { ITEMS.push({ file: f.name, img: null, reg: null }); return; }
           return loadImg(f).then(function (im) {
             if (!im) { toast('Не открылся файл ' + f.name); return; }
-            floorOf(im, reg);
-            ITEMS.push({ file: f.name, img: im, reg: reg });
+            regs.forEach(function (reg) { ITEMS.push({ file: f.name, img: floorOf(im, reg), reg: reg }); });
           });
         });
       }));
@@ -1064,8 +1075,12 @@
     redrawAll();
   }
   propsButtons($('btProps'), 'batch', [{ id: 'turn', name: 'Все по очереди' }], redrawAll);
+  // Рисуем порциями, чтобы страница не замирала; скачивание открываем, когда готовы все карточки.
+  var DRAW_RUN = 0;
   function redrawAll() {
-    [].forEach.call(document.querySelectorAll('#res .tile'), function (t, no) {
+    var run = ++DRAW_RUN, tiles = [].slice.call(document.querySelectorAll('#res .tile')), i = 0;
+    function lock(on) { ['zip', 'oneByOne', 'zipTg'].forEach(function (id) { $(id).disabled = on; }); }
+    function drawTile(t, no) {
       var it = ITEMS[+t.dataset.i], x = it.list[+t.dataset.j];
       var cd = draw(x, it.img, no);
       t.querySelector('.cv').appendChild(x.canvas);
@@ -1075,7 +1090,14 @@
       var cap = captionOf(x);
       t.querySelector('.ct').textContent = cap.text;
       t.querySelector('.ctodo').innerHTML = cap.todo.map(function (s) { return '<span class="tag warn">' + esc(s) + '</span>'; }).join('');
-    });
+    }
+    (function part() {
+      if (run !== DRAW_RUN) return;          // начата новая перерисовка — эта больше не нужна
+      var start = Date.now();
+      while (i < tiles.length && Date.now() - start < 60) { drawTile(tiles[i], i); i++; }
+      lock(i < tiles.length);
+      if (i < tiles.length) setTimeout(part, 0);
+    })();
   }
   Object.keys(Caption.FORMATS).forEach(function (k) {
     var o = document.createElement('option'); o.value = k; o.textContent = Caption.FORMATS[k].label; $('capFmt').appendChild(o);
@@ -1128,9 +1150,7 @@
       names[name] = 1;
       return new Promise(function (res) { x.canvas.toBlob(function (b) { zip.file(name, b); res(); }, 'image/jpeg', 0.9); });
     })).then(function () { return zip.generateAsync({ type: 'blob' }); }).then(function (blob) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'карточки-' + new Date().toISOString().slice(0, 10) + '.zip';
-      document.body.appendChild(a); a.click(); a.remove();
+      saveBlob(blob, 'карточки-' + new Date().toISOString().slice(0, 10) + '.zip');
       toast('Готово: ' + Object.keys(names).length + ' файлов');
     }).catch(function () { toast('Не получилось собрать архив'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Скачать отмеченные (ZIP)'; });
@@ -1193,9 +1213,7 @@
       dir.file(base + '.txt', y.text + '\n');
       return new Promise(function (res) { y.x.canvas.toBlob(function (b) { dir.file(base + '.jpg', b); res(); }, 'image/jpeg', 0.9); });
     })).then(function () { return zip.generateAsync({ type: 'blob' }); }).then(function (blob) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'рассылка-' + new Date().toISOString().slice(0, 10) + '.zip';
-      document.body.appendChild(a); a.click(); a.remove();
+      saveBlob(blob, 'рассылка-' + new Date().toISOString().slice(0, 10) + '.zip');
       toast('Готово: ' + picked.length + ' карточек с текстом');
     }).catch(function () { toast('Не получилось собрать архив'); })
       .then(function () { btn.disabled = false; btn.textContent = 'ZIP для рассылки в Telegram'; });

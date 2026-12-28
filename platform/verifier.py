@@ -229,6 +229,9 @@ def save_verified_entry(entry: dict[str, Any], path: Path = VERIFIED_PATH) -> di
         "country",
         "extraPreference",
         "verifiedBy",
+        "name",
+        "maker",
+        "boardWidth",
     ):
         val = entry.get(field)
         if val not in (None, ""):
@@ -250,6 +253,11 @@ def save_verified_entry(entry: dict[str, Any], path: Path = VERIFIED_PATH) -> di
                 "items": [],
             },
         )
+        old = next((it for it in data.get("items", []) if str(it.get("key", "")).lower() == key), {})
+        # The Studio form does not show these: keep them, or board seams and "checked, not confirmed" marks are lost.
+        for field, val in old.items():
+            if field not in clean_entry and (val == "" or field in ("name", "maker", "boardWidth")):
+                clean_entry[field] = val
         items = [it for it in data.get("items", []) if str(it.get("key", "")).lower() != key]
         items.append(clean_entry)
         data["items"] = items
@@ -926,6 +934,7 @@ def _match_local_db(parsed: dict[str, Any], catalog: list[dict[str, Any]]) -> di
 
     # 1a. Match catalog product
     cat_match: dict[str, Any] | None = None
+    unclear: list[str] = []
     if catalog:
         if art:
             cands = [p for p in catalog if p["key"] == re.sub(r"[^0-9A-Z]", "", art)]
@@ -933,6 +942,15 @@ def _match_local_db(parsed: dict[str, Any], catalog: list[dict[str, Any]]) -> di
                 fac_cands = [p for p in cands if p["factory"] == fac]
                 if fac_cands:
                     cands = fac_cands
+            # One article in several collections (PRK903: Effect, Effect Premium, Effect Elegance): take the one named in the
+            # query, the longest name first; not named — warn, a person must choose (same as pickByCollection in match.js).
+            asked = f" {q_norm} {norm_key(coll_hint)} "
+            named = [p for p in cands if norm_key(p["coll"]) and f" {norm_key(p['coll'])} " in asked]
+            if named:
+                longest = max(len(norm_key(p["coll"])) for p in named)
+                cands = [p for p in named if len(norm_key(p["coll"])) == longest]
+            elif len({p["coll"] for p in cands}) > 1:
+                unclear = list(dict.fromkeys(p["coll"] for p in cands))
             if len(cands) == 1:
                 cat_match = cands[0]
             elif cands and th_hint:
@@ -950,6 +968,8 @@ def _match_local_db(parsed: dict[str, Any], catalog: list[dict[str, Any]]) -> di
 
     eff_factory = fac or (cat_match["factory"] if cat_match else "")
     eff_coll = coll_hint or (cat_match["coll"] if cat_match else "")
+    if cat_match and cat_match["key"] and norm_key(cat_match["coll"]).startswith(norm_key(coll_hint)):
+        eff_coll = cat_match["coll"]          # the hint may be just the start of the name: «Effect» for «Effect Premium»
     eff_th = th_hint or (cat_match["th"] if cat_match else "")
     eff_cl = cl_hint or (cat_match["cl"] if cat_match else "")
 
@@ -1003,6 +1023,7 @@ def _match_local_db(parsed: dict[str, Any], catalog: list[dict[str, Any]]) -> di
         "verified": ver_match,
         "collection": coll_match,
         "factory": eff_factory,
+        "unclear": unclear,
         "collectionName": eff_coll or (ver_match or coll_match or {}).get("collection", ""),
     }
 
@@ -1038,9 +1059,17 @@ def lookup_product(
     fields: dict[str, dict[str, Any]] = {}
     warnings: list[str] = []
     checked_urls: list[dict[str, Any]] = []
+    if local["unclear"] and cat:
+        warnings.append(
+            f"Артикул есть в нескольких коллекциях: {', '.join(local['unclear'])}. Показана {eff_coll_name} — допишите нужную в запрос."
+        )
+
+    # An empty string in an official record means "checked, not confirmed": no later layer may fill it
+    # (same rule as mergedCollection in match.js). Example: AGT Effect, bare "24 h" (owner, 2026-12-26).
+    cleared = {k for k, v in (ver or {}).items() if v == ""} if str((ver or {}).get("verifiedBy") or "").startswith("official") else set()
 
     def set_if_empty(name: str, value: str, status: str, sources: list[str], note: str = "") -> None:
-        if not value:
+        if not value or name in cleared:
             return
         cur = fields.get(name)
         if cur and (cur.get("value") or cur.get("status") == "conflict"):
@@ -1097,7 +1126,7 @@ def lookup_product(
 
     # ─── Layer 2 & 3: Live Official Sites + Multi-Source Consensus ───
     core_keys = ("thickness", "loadClass", "ac", "emission", "waterHours", "bevel", "lock", "country")
-    missing_core = [k for k in core_keys if not fields.get(k, {}).get("value")]
+    missing_core = [k for k in core_keys if k not in cleared and not fields.get(k, {}).get("value")]
 
     if online and missing_core and parsed["raw"]:
         sites_map = load_sites()
@@ -1124,7 +1153,7 @@ def lookup_product(
                         set_if_empty(fk, finfo["value"], "official_site", [pg["url"]], finfo.get("snippet", ""))
 
         # Layer 3: Multi-source independent web consensus (>= 2 distinct domains)
-        missing_after_off = [k for k in core_keys if not fields.get(k, {}).get("value")]
+        missing_after_off = [k for k in core_keys if k not in cleared and not fields.get(k, {}).get("value")]
         if missing_after_off:
             search_q = f"{q_terms} ламинат характеристики"
             cand_urls = search_web_urls(search_q, limit=8)
@@ -1138,6 +1167,8 @@ def lookup_product(
                 agreed, cons_warns = consensus_from_pages(ext_pages, min_domains=2)
                 warnings.extend(cons_warns)
                 for fk, finfo in agreed.items():
+                    if fk in cleared:
+                        continue
                     if finfo.get("status") == "conflict":
                         if not fields.get(fk, {}).get("value"):
                             fields[fk] = finfo
@@ -1217,6 +1248,7 @@ def lookup_product(
         "factory": eff_factory,
         "collection": eff_coll_name or parsed["raw"],
         "name": eff_coll_name or (coll or {}).get("name") or (ver or {}).get("collection") or "",
+        "maker": (ver or {}).get("maker") or (coll or {}).get("maker") or "",
         "thickClass": (
             f"{fields['thickness']['value']}/{fields['loadClass']['value']}"
             if fields.get("thickness", {}).get("value") and fields.get("loadClass", {}).get("value")

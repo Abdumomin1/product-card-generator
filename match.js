@@ -285,6 +285,30 @@
     return r;
   }
 
+  /**
+   * Записи реестра с одним и тем же фото (AGT Effect, Effect Premium и Elegance: файлы одинаковые до байта).
+   * Имя файла выбирает только среди них; если не подсказало — возвращаем все.
+   */
+  function registeredFor(entries, fileName) {
+    var base = function (s) { return String(s || '').split(/[\\\/]/).pop().normalize('NFC').toLowerCase(); };
+    var same = (entries || []).filter(function (e) { return base(e.file) === base(fileName); });
+    return same.length ? same : (entries || []).slice();
+  }
+
+  /**
+   * Один артикул в нескольких коллекциях (PRK903: Effect, Effect Premium, Effect Elegance) — берём ту, что названа в запросе,
+   * самую длинную («Effect Premium» содержит и «Effect»). Не названа — unclear: список коллекций, выбрать должен человек.
+   */
+  function pickByCollection(query, products) {
+    var q = ' ' + decorKey(query) + ' ', best = null, len = 0, colls = [];
+    products.forEach(function (p) {
+      var c = decorKey(p.coll);
+      if (p.coll && colls.indexOf(p.coll) < 0) colls.push(p.coll);
+      if (c && c.length > len && q.indexOf(' ' + c + ' ') >= 0) { best = p; len = c.length; }
+    });
+    return { p: best || products[0] || null, unclear: !best && colls.length > 1 ? colls : [] };
+  }
+
   /** Строка справочника коллекций (data/collections.json) для товара: точное совпадение завода и коллекции. */
   function collectionFor(p, colls) {
     for (var i = 0; i < (colls || []).length; i++) {
@@ -313,7 +337,7 @@
   var api = {
     parseCSV: parseCSV, productsFromRows: productsFromRows, match: match, fileNameFor: fileNameFor,
     specsFromLine: specsFromLine, decorFrom: decorFrom, hintedFactories: hintedFactories, up: up,
-    matchRegistered: matchRegistered, collectionFor: collectionFor, mergedCollection: mergedCollection, decorKey: decorKey,
+    matchRegistered: matchRegistered, registeredFor: registeredFor, pickByCollection: pickByCollection, collectionFor: collectionFor, mergedCollection: mergedCollection, decorKey: decorKey,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Match = api;

@@ -85,3 +85,24 @@ test('AGT names with the article at the end: the decor is what stands before it'
   assert.deepStrictEqual(M.productsFromRows(rows, 'Ламинат').map((p) => p.decor),
     ['SAMOA', 'FLORIDA', 'Mantra', 'Marine', 'ALESTA', 'Casella']);
 });
+
+test('one picture registered for several collections: the file name picks one, otherwise all are offered', () => {
+  const E = ['Effect Elegance', 'Effect Premium', 'Effect'].map((coll) => ({ file: 'photos/AGT/PRK903 Everest ' + coll + '.jpg', coll }));
+  assert.deepStrictEqual(M.registeredFor(E, 'PRK903 Everest Effect Premium.jpg').map((e) => e.coll), ['Effect Premium']);
+  assert.strictEqual(M.registeredFor(E, 'everest.jpg').length, 3);
+  assert.deepStrictEqual(M.registeredFor(undefined, 'x.jpg'), []);
+});
+
+test('Studio takes the collection named in the query and does not guess silently', () => {
+  const E = ['Effect Elegance', 'Effect Premium', 'Effect'].map((coll) => ({ coll }));
+  assert.strictEqual(M.pickByCollection('AGT Effect Premium PRK903 Everest', E).p.coll, 'Effect Premium');
+  assert.strictEqual(M.pickByCollection('AGT Effect PRK903 Everest', E).p.coll, 'Effect');
+  assert.strictEqual(M.pickByCollection('PRK903 Everest', E).unclear.length, 3);
+  assert.deepStrictEqual(M.pickByCollection('PRK903', [E[0]]).unclear, []);
+});
+
+test('the generator page passes the scale of the photo everywhere a registry photo is opened', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(!/\bimg: im\b/.test(html));   // only floorOf(im, reg)
+  assert.strictEqual((html.match(/floorOf\(im, /g) || []).length, 4);
+});
