@@ -213,7 +213,7 @@
       <h2>1. Фото декоров — из реестра завода</h2>
       <p><b>Пакетный режим:</b> массовая генерация карточек и ZIP для Telegram-бота по проверенному реестру <code>photos/manifest.json</code>. Для работы с отдельным новым фото и автопоиском 7 характеристик используйте первую вкладку «Студия карточки».</p>
       <div class="row">
-        <input type="text" id="regFilter" placeholder="артикул или декор, пусто — все" style="max-width:320px">
+        <input type="text" id="regFilter" placeholder="артикул, декор, завод или коллекция, пусто — все" style="max-width:320px">
         <button class="pri" id="fromReg" type="button">Взять фото из реестра</button>
         <span class="mut" id="regInfo"></span>
       </div>
@@ -969,7 +969,7 @@
     var q = Match.decorKey($('regFilter').value), have = {};
     ITEMS.forEach(function (it) { if (it.reg) have[it.reg.file] = 1; });
     var pick = REG.filter(function (e) {
-      return !have[e.file] && (!q || Match.decorKey(e.art + ' ' + e.decor + ' ' + e.factory).indexOf(q) >= 0);
+      return !have[e.file] && (!q || Match.decorKey([e.art, e.decor, e.factory, e.coll || ''].join(' ')).indexOf(q) >= 0);
     });
     if (!pick.length) { toast('В реестре нет таких фото'); return; }
     CardGen.init().then(function () {

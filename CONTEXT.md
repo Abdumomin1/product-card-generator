@@ -44,7 +44,7 @@ updated: 2026-12-28
 
 - [x] Платформа, Студия, 7 значков и плашки стран работают; 8 карточек новинок от 18.12.2026 стоят в боте.
 - [x] AGT: 57 карточек, у пола с фаской — вид сверху со швами ([docs/floor-view.md](docs/floor-view.md)), логотипы коллекций и характеристики по каталогу завода ([docs/agt.md](docs/agt.md)).
-- [x] Стеновые панели AGT: черновики карточек в `incoming/agt-panels/cards/` ([docs/agt-panels.md](docs/agt-panels.md)).
+- [x] Стеновые панели AGT: 10 карточек в `incoming/agt-panels/cards/`, версия 3:4 для бота — в `cards-3x4/` ([docs/agt-panels.md](docs/agt-panels.md)).
 - [ ] AGT в `collections.json` (мастер — `maff-dealer-promo`) старые, от 12.12; уточняет их `verified_products.json`: пустое значение в официальной записи убирает старое.
 - [ ] Промо новинок: ZIP для рассылки с пометкой «Новый декор» (19.12.2026).
 - [ ] Ultrafloor (Castello 8072/8075/K470, MAJESTIC U601, ULTRASTEP 2598): нет официальных фото — [docs/open-questions.md](docs/open-questions.md).
