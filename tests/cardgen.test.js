@@ -222,6 +222,22 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
     // boards already visible on the photo are cut exactly where they meet
     if (seam) all.forEach((b) => assert.ok(Math.abs(((b.srcX - seam) % w + w) % w) < 1e-6));
   });
+  // floor built from the boards of an Egger / Swiss Krono photo: no gaps, real width, every visible part is a real piece of a board
+  [['egger-a', 78, 193, 1.0124], ['egger-b', 84, 193, 1.0124], ['swiss', 0, 191, 1.1588], ['swiss', 0, 157, 1.1588]].forEach(([name, x0, w, pxmm]) => {
+    const plan = CardGen.floorPlan(name, x0, w), cols = plan.reduce((m, b) => { (m[b.col] = m[b.col] || []).push(b); return m; }, []);
+    assert.ok(cols[0][0].x <= 0 && cols[cols.length - 1][0].x + w >= 1900);
+    cols.forEach((c, i) => {
+      assert.strictEqual(c[0].y, 0); c.forEach((b, j) => { if (j) assert.ok(Math.abs(b.y - c[j - 1].y - c[j - 1].h) < 1e-6); });
+      assert.ok(Math.abs(c[c.length - 1].y + c[c.length - 1].h - 1900) < 1e-6);
+      if (i) assert.ok(Math.abs(c[1].y - cols[i - 1][1].y) > 200 && c[0].piece !== cols[i - 1][0].piece);
+    });
+    plan.forEach((b) => assert.ok(b.sh + 12 >= b.need && Math.abs(b.sw / pxmm - w) < 8 && b.sx >= 0 && b.sy >= 0 && b.sy + b.sh <= 1600, name));
+  });
+  // props are drawn only when the scale of the floor is known
+  const kind = (photo, d) => CardGen.floorKind(photo, d || {});
+  assert.deepStrictEqual([kind(null), kind({}), kind({ printMm: 935 }), kind({ printMm: 935 }, { boardMm: 191 }), kind({ layout: 'swiss' }, { plankMm: 157 }),
+    kind({ layout: 'swiss' }, { plankMm: 242 }), kind({ viewMm: 1900 })], ['', '', '', 'print', 'boards', '', 'ready']);
+  CardGen.PROPS.forEach((p) => assert.ok(require('fs').existsSync(require('path').join(__dirname, '..', 'card', 'props', p.id + '.webp')), p.id));
   // the factory does not say what is protected for 24 h, so the owner chose a badge without hours
   ['Effect', 'Effect Premium', 'Effect Elegance', 'Natura Line', 'YOGA', 'Concept Neo'].forEach((c) => {
     assert.deepStrictEqual(CardGen.cardData({ factory: 'AGT', coll: c, decor: 'x', specs: {} }, {}, Object.assign({}, row(c), { thickClass: '' })).data.water, ['Водостойкий'], c);

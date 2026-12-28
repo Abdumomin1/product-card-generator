@@ -18,6 +18,7 @@
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
 | Источники: порядок поиска и список по заводам | [SOURCES.md](../SOURCES.md) | `data/sites.json` |
 | Дизайн карточки (вёрстка, баланс значков) | [card-design.md](card-design.md) | `card/cardgen.js`, `tests/cardgen.test.js` |
+| Вид на пол сверху, швы, предметы интерьера | [floor-view.md](floor-view.md) | `card/cardgen.js`, `photos/manifest.json`, `tools/props/` |
 | Аудит 85 коллекций (Antigravity) | [collections-audit.md](archive/collections-audit-2026-12-18.md) | Сводка 85 коллекций, 1С, каналы заводов, вопросы владельцу |
 | Joss Beaumont | [joss-beaumont.md](joss-beaumont.md) | — |
 | Текст для рассылки | [telegram.md](telegram.md) | `card/caption.js` |

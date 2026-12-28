@@ -206,7 +206,7 @@ def add(factory, art, decor, page, image, expect=None, fetch=get, today=None, co
         entry["enlargedFrom"] = small
     if coll:   # photo from one collection's page: the generator gives it only to that collection
         entry["coll"] = coll
-    for key in ("printMm", "seamMm"):   # mm of floor on the picture and where its boards meet: needed for board seams
+    for key in ("printMm", "seamMm", "layout", "layoutX", "viewMm"):   # how the boards lie on the picture: needed to build the floor
         if old.get(key):
             entry[key] = old[key]
     reg["photos"] = [e for e in reg["photos"] if e["file"] != entry["file"]] + [entry]

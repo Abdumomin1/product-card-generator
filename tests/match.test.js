@@ -103,6 +103,6 @@ test('Studio takes the collection named in the query and does not guess silently
 
 test('the generator page passes the scale of the photo everywhere a registry photo is opened', () => {
   const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-  assert.ok(!/\bimg: im\b/.test(html));   // only withScale(im, reg)
-  assert.strictEqual((html.match(/withScale\(im, /g) || []).length, 4);
+  assert.ok(!/\bimg: im\b/.test(html));   // only floorOf(im, reg)
+  assert.strictEqual((html.match(/floorOf\(im, /g) || []).length, 4);
 });
