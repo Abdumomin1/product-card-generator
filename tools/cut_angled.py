@@ -13,9 +13,10 @@ O=str(Path(__file__).resolve().parent.parent/'incoming/agt-panels/angled')+'/'
 def save(rgb,a,n):
     ys,xs=np.where(a>8);s=np.s_[ys.min():ys.max()+1,xs.min():xs.max()+1]
     im=Image.fromarray(np.dstack([rgb,a])[s]); print(n,im.size); im.save(O+n,quality=95,exact=True)
+LIT,TINT=92.5,.15      # lightness of the lit part; share of the shot's warm tint that stays
 def white_foil(rgb,a):
     from clean_panels import FACTORY_LAB
-    L0,a0,b0=FACTORY_LAB[('LB-3771','734')]
+    _,a0,b0=FACTORY_LAB[('LB-3771','734')]
     lab=cv2.cvtColor(rgb.astype(np.float32)/255,cv2.COLOR_RGB2LAB)
     mdf=((lab[...,2]>19)&(lab[...,0]<66)&(a>8)).astype(np.uint8)      # brown sawn end
     mdf=cv2.morphologyEx(cv2.morphologyEx(mdf,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)),cv2.MORPH_CLOSE,np.ones((7,7),np.uint8))
@@ -24,8 +25,13 @@ def white_foil(rgb,a):
     foil=(mdf==0)&(a>200)
     k=cv2.GaussianBlur(mdf.astype(np.float32),(0,0),1.0)[...,None]
     out=lab.copy()
-    out[...,0]=100*np.clip(lab[...,0]/100,0,1)**(np.log(L0/100)/np.log(lab[...,0][foil].mean()/100))   # lightness by a curve: shadows of the relief stay
-    out[...,1:]=(a0,b0)                                                # one-colour foil
+    # White balance and exposure only, as if shot in neutral light: the lit part reaches the sample, the shadows of the shot stay.
+    # A uniform sample colour looked drawn (the owner, 2026-12-28), so part of the shot's own tint is kept as well.
+    lin=lambda v:((v+16)/116)**3
+    lit=np.percentile(lab[...,0][foil],90)
+    out[...,0]=np.minimum(116*np.cbrt(lin(lab[...,0])*lin(LIT)/lin(lit))-16,97)
+    mean=lab[...,1:][foil].mean(0)
+    out[...,1:]=np.array((a0,b0))+TINT*mean+.5*(lab[...,1:]-mean)
     return np.clip(np.rint(cv2.cvtColor((out*(1-k)+lab*k).astype(np.float32),cv2.COLOR_LAB2RGB)*255),0,255).astype(np.uint8)
 if sys.argv[1]=='--recolour':
     im=np.array(Image.open(sys.argv[2]).convert('RGBA'))
