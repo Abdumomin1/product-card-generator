@@ -19,7 +19,10 @@ STRAIGHT = {'3011', '3023'}                 # flat shots with strictly vertical 
 SPECKLED = {'390'}                          # stone
 # Mean colour (CIE Lab) of the factory samples www.agtwood.com/products/panel/panel/trendy-panel/teak and /natural-touch-oak,
 # read on 2026-12-28; lightness x 0.95 for the shadows of the relief. The owner's decision, 2026-12-28.
-FACTORY_LAB = {('LB-2200', '248'): (56.1, 7.6, 24.4), ('LB-2200', '397'): (60.0, 9.8, 30.1)}
+FACTORY_LAB = {('LB-2200', '248'): (56.1, 7.6, 24.4), ('LB-2200', '397'): (60.0, 9.8, 30.1),
+               # samples 734 and 3023 at www.agt.com.tr (page LB-2050), read on 2026-12-28, the same x 0.95.
+               # 3023: tint of the sample, lightness of the photo: a photographed AGT panel has the same (42), the screen sample is almost black (24)
+               ('LB-3771', '734'): (94.7, -0.3, 2.0), ('LB-2050', '734'): (94.7, -0.3, 2.0), ('LB-2050', '3023'): (42.0, 1.6, -2.9)}
 
 
 SOFT = {('LB-3771', '248')}                 # the photo itself is out of focus: no smoothing, stronger sharpening
@@ -86,12 +89,15 @@ def clean(rgb, art):
     return out + amount * detail
 
 
-def match_colour(rgb, mask, target):
+def match_colour(rgb, mask, target, one_tint=False):
     lab = cv2.cvtColor(rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     mean = lab[mask].mean(axis=0)
     gamma = np.log(target[0] / 100) / np.log(mean[0] / 100)            # lightness by a curve: no clipped highlights
     lab[..., 0] = 100 * np.clip(lab[..., 0] / 100, 0, 1) ** gamma
-    lab[..., 1:] += np.array(target[1:], np.float32) - mean[1:]
+    if one_tint:                                                       # one-colour flat shot: coloured reflections on the ridges go
+        lab[..., 1:] = np.array(target[1:], np.float32)
+    else:
+        lab[..., 1:] += np.array(target[1:], np.float32) - mean[1:]
     return np.clip(np.rint(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB) * 255), 0, 255).astype(np.uint8)
 
 
@@ -123,7 +129,7 @@ def process(it):
     target = FACTORY_LAB.get((it['model'], it['art']))
     if target:
         background = (rgb.min(axis=2) >= 200) if it.get('whiteBackground') else None
-        out = match_colour(out, mask, target)
+        out = match_colour(out, mask, target, it['art'] == '3023')
         if background is not None:
             out[background] = 255                                  # render_panels.js clears white around the panel
     Image.fromarray(np.dstack([out, crisp_edge(alpha, rgb, it)])).save(DIR / 'clean' / (src.stem + '.webp'), quality=96, method=6, exact=True)
