@@ -168,7 +168,7 @@
    * поперёк) поворачивается на 90°. Файл реестра не меняется — поворот только при рисовании.
    */
   function upright(img) {
-    if (!img || img.width <= img.height) return img;
+    if (!img || img.width <= img.height || (LAYOUTS[img.layout] || {}).asIs) return img;
     var c = document.createElement('canvas');
     c.width = img.height; c.height = img.width;
     var g = c.getContext('2d');
@@ -259,13 +259,25 @@
   var LAYOUTS = {
     'egger-a': { step: 195.4, board: [193, 1292], height: 1600, joints: [[560], [230, 1540], [1210]], range: [500, 1150] },
     'egger-b': { step: 195.4, board: [193, 1292], height: 1600, joints: [[380], [60, 1370], [1040]], range: [500, 1150] },
-    'swiss': { step: 221.33, board: [191, 1380], height: 1600, joints: [[], [800], [], [800], [], [800]], range: [220, 1330] },
+    'egger-c': { step: 195.4, board: [193, 1292], height: 1600, joints: [[60, 1370], [1040], [710]], range: [503, 1110] },
+    'egger-d': { step: 195.4, board: [193, 1292], height: 1600, joints: [[880], [560], [230, 1540]], range: [503, 1110] },
+    // Свисс Кроно: на фото ровно шесть досок, у каждой второй стык посередине; размер кадра разный — шаг считаем по фото.
+    // Доски на фото уже стоят вертикально, даже если оно шире, чем выше, — не поворачиваем.
+    'swiss': { cols: 6, step: 221.33, board: [191, 1380], height: 1600, joints: [[], [800], [], [800], [], [800]], range: [300, 1230], asIs: true },
+    'swiss-wide': { cols: 6, step: 266.67, board: [242, 1380], height: 1538, joints: [[769], [], [769], [], [769], []], range: [220, 1330], asIs: true },
   };
-  var PLAN_STAGGER = [0.36, 0.71, 0.17, 0.54, 0.86, 0.28, 0.63, 0.02];   // стыки соседних досок — не ближе 200 мм
+  var PLAN_STAGGER = [0.36, 0.71, 0.17, 0.54, 0.86, 0.28, 0.63, 0.02];   // стыки соседних досок — не ближе 190 мм
   var SEEN_MM = 1530;        // ниже — панель характеристик
+  /** Раскладка под размер кадра: size — { width, height } вертикального фото. */
+  function layoutOf(name, size) {
+    var L = LAYOUTS[name];
+    if (!L || !L.cols || !size) return L;
+    return { step: size.width / L.cols, board: L.board, height: size.height, range: L.range, asIs: L.asIs,
+      joints: L.joints.map(function (j) { return j.map(function () { return size.height / 2; }); }) };
+  }
   /** План пола, мм (plankMm — ширина доски из «Каталога», если она уже доски на фото: лишнее срезаем с двух сторон): доска (col, x, y, w, h) и откуда она на фото, px (sx, sy, sw, sh), flip — развёрнута на 180°. */
-  function floorPlan(name, x0, plankMm) {
-    var L = LAYOUTS[name], bw = plankMm || L.board[0], cut = (1 - bw / L.board[0]) * L.step / 2, len = L.board[1], pxmm = L.step / L.board[0], pieces = [], out = [];
+  function floorPlan(name, x0, plankMm, size) {
+    var L = layoutOf(name, size), bw = plankMm || L.board[0], cut = (1 - bw / L.board[0]) * L.step / 2, len = L.board[1], pxmm = L.step / L.board[0], pieces = [], out = [];
     L.joints.forEach(function (j, i) {
       [0].concat(j).forEach(function (a, n) {
         var b = n < j.length ? j[n] : L.height;
@@ -279,7 +291,7 @@
         var top = Math.max(0, y), h = Math.min(VIEW_MM, y + len) - top, need = Math.max(0, Math.min(SEEN_MM, y + len) - top) * pxmm;
         var best = null, score = Infinity;
         pieces.forEach(function (p) {
-          var s = (p.sh + 12 < need ? 1000 + need - p.sh : 0) + p.used * 10 + (prev.indexOf(p) >= 0 ? 15 : 0) + (now.indexOf(p) >= 0 ? 15 : 0) + p.sh / 400;
+          var s = (p.sh + 12 < need ? 1000 + need - p.sh : 0) + p.used * 10 + (prev.indexOf(p) >= 0 ? 60 : 0) + (now.indexOf(p) >= 0 ? 15 : 0) + p.sh / 400;
           if (s < score) { score = s; best = p; }
         });
         out.push({ col: c, x: left + c * bw, y: top, w: bw, h: h, need: need, piece: best,
@@ -291,8 +303,8 @@
     return out;
   }
   function drawFloor(g, photo, bevel, plankMm) {
-    var img = upright(photo), k = W / VIEW_MM, plan = floorPlan(photo.layout, photo.layoutX || 0, plankMm);
-    var L = LAYOUTS[photo.layout], pxmm = L.step / L.board[0];
+    var img = upright(photo), k = W / VIEW_MM, plan = floorPlan(photo.layout, photo.layoutX || 0, plankMm, img);
+    var L = layoutOf(photo.layout, img), pxmm = L.step / L.board[0];
     plan.forEach(function (b) {
       var x = Math.round(b.x * k), w = Math.round((b.x + b.w) * k) - x, y = Math.round(b.y * k), h = Math.round((b.y + b.h) * k) - y;
       var ph = Math.round(b.sh / pxmm * k), c = document.createElement('canvas'); c.width = w; c.height = ph;

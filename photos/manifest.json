@@ -990,7 +990,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/1803_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/1815 Дуб Лунный Mediator.jpg",
@@ -1001,7 +1003,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/1815_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/1847 Дуб Супремо Mediator.jpg",
@@ -1012,7 +1016,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/1847_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/1871 Дуб Небесный Regista.jpg",
@@ -1049,7 +1055,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/1875_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/1876 Дуб Маллинс Mediator.jpg",
@@ -1073,7 +1081,9 @@
    "page": "https://swisskrono.ru/fanat.html",
    "image": "https://swisskrono.ru/fanat_files/2304_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Fanat"
+   "coll": "Fanat",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/2873 Дуб Вейвлесс Белый Mediator.jpg",
@@ -1084,7 +1094,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/2873_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/3066 Дуб Серебряный Fanat.jpg",
@@ -1095,7 +1107,9 @@
    "page": "https://swisskrono.ru/fanat.html",
    "image": "https://swisskrono.ru/fanat_files/3066_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Fanat"
+   "coll": "Fanat",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/3273 Дуб Шератан Mediator.jpg",
@@ -1106,7 +1120,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/3273_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/3280 Дуб Монталь Mediator.jpg",
@@ -1117,7 +1133,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/3280_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/3787 Дуб Ливиньо Eventum.jpg",
@@ -1128,7 +1146,9 @@
    "page": "https://swisskrono.ru/eventum.html",
    "image": "https://swisskrono.ru/eventum_files/3787_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Eventum"
+   "coll": "Eventum",
+   "layout": "swiss-wide",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/3896 Дуб Эльмас Dovod.jpg",
@@ -1230,7 +1250,9 @@
    "page": "https://swisskrono.ru/fanat.html",
    "image": "https://swisskrono.ru/fanat_files/4717_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Fanat"
+   "coll": "Fanat",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/4763 Дуб Мелоди Regista.jpg",
@@ -1254,7 +1276,9 @@
    "page": "https://swisskrono.ru/regista.html",
    "image": "https://swisskrono.ru/regista_files/4766_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Regista"
+   "coll": "Regista",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/4925 Дуб Мирто Magister.jpg",
@@ -1291,7 +1315,9 @@
    "page": "https://swisskrono.ru/eventum.html",
    "image": "https://swisskrono.ru/eventum_files/50167_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Eventum"
+   "coll": "Eventum",
+   "layout": "swiss-wide",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50227 Антея Dovod.jpg",
@@ -1315,7 +1341,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/50247_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50377 Астерион Mediator.jpg",
@@ -1326,7 +1354,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/50377_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50387 Дуб Леонис Caspian.jpg",
@@ -1337,7 +1367,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/50387_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50397 Мейсса Caspian.jpg",
@@ -1348,7 +1380,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/50397_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50417 Дуб Редмонд Caspian.jpg",
@@ -1359,7 +1393,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/50417_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50427 Граньяно Dovod.jpg",
@@ -1396,7 +1432,9 @@
    "page": "https://swisskrono.ru/magister.html",
    "image": "https://swisskrono.ru/magister_files/50507_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Magister"
+   "coll": "Magister",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50517 Дуб Миллор BIOM.jpg",
@@ -1472,7 +1510,9 @@
    "page": "https://swisskrono.ru/compliment.html",
    "image": "https://swisskrono.ru/compliment_files/50577_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Compliment"
+   "coll": "Compliment",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/50597 Рибальта BIOM.jpg",
@@ -1730,7 +1770,9 @@
    "page": "https://swisskrono.ru/eventum.html",
    "image": "https://swisskrono.ru/eventum_files/51017_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Eventum"
+   "coll": "Eventum",
+   "layout": "swiss-wide",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/51037 Дуб Ормонд Compliment.jpg",
@@ -1767,7 +1809,9 @@
    "page": "https://swisskrono.ru/fanat.html",
    "image": "https://swisskrono.ru/fanat_files/51137_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Fanat"
+   "coll": "Fanat",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/59967 Дуб Литакия Caspian.jpg",
@@ -1778,7 +1822,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/59967_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7046 Каллиано Mediator.jpg",
@@ -1789,7 +1835,9 @@
    "page": "https://swisskrono.ru/mediator.html",
    "image": "https://swisskrono.ru/mediator_files/7046_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Mediator"
+   "coll": "Mediator",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7049 Дуб Милано Натуральный Caspian.jpg",
@@ -1800,7 +1848,9 @@
    "page": "https://swisskrono.ru/caspian.html",
    "image": "https://swisskrono.ru/caspian_files/7049_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Caspian"
+   "coll": "Caspian",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7059 Ясень Арланда Fanat.jpg",
@@ -1811,7 +1861,9 @@
    "page": "https://swisskrono.ru/fanat.html",
    "image": "https://swisskrono.ru/fanat_files/7059_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Fanat"
+   "coll": "Fanat",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7063 Дуб Нова Regista.jpg",
@@ -1861,7 +1913,9 @@
    "page": "https://swisskrono.ru/fanat.html",
    "image": "https://swisskrono.ru/fanat_files/7067_assembly.jpg",
    "downloaded": "12.12.2026",
-   "coll": "Fanat"
+   "coll": "Fanat",
+   "layout": "swiss",
+   "layoutX": 0
   },
   {
    "file": "photos/Свисс Кроно/7069 Сосна Сорбус BIOM.jpg",
@@ -1972,7 +2026,9 @@
    "decor": "Сосна Касцина",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl017-cascina-pine/",
    "image": "https://www.egger-russia.ru/upload/iblock/60d/xazvdva0qqp15qqq101qpdu1oav20fpk.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 132
   },
   {
    "file": "photos/Эггер Гагарин/EHL032 Дуб Альвадос.jpg",
@@ -2006,7 +2062,9 @@
    "decor": "Дуб паркетный",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl039-parquet-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/e57/nwqo4xhvrhi6zlgnhaeu8nav8k3fjmcb.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-c",
+   "layoutX": 78
   },
   {
    "file": "photos/Эггер Гагарин/EHL077 Дуб Тосколано табак.jpg",
@@ -2086,7 +2144,9 @@
    "decor": "Дуб Ривалго белый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl122-rivalgo-oak-white/",
    "image": "https://www.egger-russia.ru/upload/iblock/939/praege9flhu0rpnm3l5o3aedl953h1q6.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-c",
+   "layoutX": 87
   },
   {
    "file": "photos/Эггер Гагарин/EHL132 Дуб Ставерн.jpg",
@@ -2300,7 +2360,9 @@
    "decor": "Дуб Канди Бежевый",
    "page": "https://www.egger-russia.ru/products/flooring/home-2026/2026-ehl236-beige-kandy-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/2b7/9093917zc4rp6w1mvroakqrd37h6ixbk.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-b",
+   "layoutX": 65
   },
   {
    "file": "photos/Эггер Гагарин/EHL237 Дуб Румчорр медовый.jpg",
@@ -2430,7 +2492,9 @@
    "decor": "Дуб Сория белый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl177-white-soria-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/860/v08wbbrgsgw97hta7wsciylawvzlrvmo.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-a",
+   "layoutX": 62
   },
   {
    "file": "photos/Эггер Гагарин/EPL178 Дуб Сория светло-серый.jpg",
@@ -2476,7 +2540,9 @@
    "decor": "Дуб Сория коричневый",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl181-brown-soria-oak/",
    "image": "https://www.egger-russia.ru/upload/iblock/578/mcfccmwuq8ur4z4d795f9sjx8fuf895q.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-d",
+   "layoutX": 85
   },
   {
    "file": "photos/Эггер Гагарин/EPL183 Дуб Шерман светлый.jpg",
@@ -2736,7 +2802,9 @@
    "decor": "Вяз Никко Натуральный",
    "page": "https://www.egger-russia.ru/products/flooring/pro-2026/2026-epl263-natural-nikko-elm/",
    "image": "https://www.egger-russia.ru/upload/iblock/c52/lf5ya60shq9x96u8qkpd1u8hzvybajo5.jpg",
-   "downloaded": "12.12.2026"
+   "downloaded": "12.12.2026",
+   "layout": "egger-d",
+   "layoutX": 76
   },
   {
    "file": "photos/Эггер Гагарин/EPL264 Вяз Никко Браун.jpg",

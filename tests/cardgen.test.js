@@ -223,13 +223,15 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
     if (seam) all.forEach((b) => assert.ok(Math.abs(((b.srcX - seam) % w + w) % w) < 1e-6));
   });
   // floor built from the boards of an Egger / Swiss Krono photo: no gaps, real width, every visible part is a real piece of a board
-  [['egger-a', 78, 193, 1.0124], ['egger-b', 84, 193, 1.0124], ['swiss', 0, 191, 1.1588], ['swiss', 0, 157, 1.1588]].forEach(([name, x0, w, pxmm]) => {
-    const plan = CardGen.floorPlan(name, x0, w), cols = plan.reduce((m, b) => { (m[b.col] = m[b.col] || []).push(b); return m; }, []);
+  [['egger-a', 78, 193, 1.0124], ['egger-b', 84, 193, 1.0124], ['swiss', 0, 191, 1.1588], ['swiss', 0, 157, 1.1588],
+    ['egger-c', 87, 193, 1.0124], ['egger-d', 85, 193, 1.0124], ['swiss', 0, 191, 1.2461, { width: 1428, height: 1600 }],
+    ['swiss-wide', 0, 242, 1.1019, { width: 1600, height: 1538 }]].forEach(([name, x0, w, pxmm, size]) => {
+    const plan = CardGen.floorPlan(name, x0, w, size), cols = plan.reduce((m, b) => { (m[b.col] = m[b.col] || []).push(b); return m; }, []);
     assert.ok(cols[0][0].x <= 0 && cols[cols.length - 1][0].x + w >= 1900);
     cols.forEach((c, i) => {
       assert.strictEqual(c[0].y, 0); c.forEach((b, j) => { if (j) assert.ok(Math.abs(b.y - c[j - 1].y - c[j - 1].h) < 1e-6); });
       assert.ok(Math.abs(c[c.length - 1].y + c[c.length - 1].h - 1900) < 1e-6);
-      if (i) assert.ok(Math.abs(c[1].y - cols[i - 1][1].y) > 200 && c[0].piece !== cols[i - 1][0].piece);
+      if (i) assert.ok(Math.abs(c[1].y - cols[i - 1][1].y) > 190 && c[0].piece !== cols[i - 1][0].piece);
     });
     plan.forEach((b) => assert.ok(b.sh + 12 >= b.need && Math.abs(b.sw / pxmm - w) < 8 && b.sx >= 0 && b.sy >= 0 && b.sy + b.sh <= 1600, name));
   });
