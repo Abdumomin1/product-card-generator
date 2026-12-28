@@ -45,11 +45,10 @@
       ['lato-black-italic.woff2', { weight: '900', style: 'italic' }],
       ['lato-bold-italic.woff2', { weight: '700', style: 'italic' }],
       ['lato-bold.woff2', { weight: '700', style: 'normal' }],
-      ['lato-normal.woff2', { weight: '400', style: 'normal' }],
     ].map(function (f) {
       var face = new FontFace('MaffLato', 'url(' + DIR + f[0] + ')', f[1]);
       return face.load().then(function (x) { document.fonts.add(x); }, function () {});
-    }).concat([['MaffScript', 'kaushan-script.woff2'], ['MaffSans', 'montserrat-semibold.woff2']].map(function (f) {
+    }).concat((COUNTRY_OFF['Узбекистан'] ? [] : [['MaffScript', 'kaushan-script.woff2'], ['MaffSans', 'montserrat-semibold.woff2']]).map(function (f) {
       // шрифты плашки «Made in Uzbekistan» (лицензия OFL — card/*.OFL.txt)
       return new FontFace(f[0], 'url(' + DIR + f[1] + ')').load().then(function (x) { document.fonts.add(x); }, function () {});
     }));
@@ -204,15 +203,17 @@
     var one = canvas(size, size), s = one.getContext('2d');
     drawCover(s, photo, 0, 0, size, size);
     // Рисунок на фото короче доски: продолжаем его вдоль волокон, верх следующей копии плавно проступает поверх предыдущей.
-    var soft = canvas(size, size), f = soft.getContext('2d'), fade = f.createLinearGradient(0, 0, 0, size - step);
-    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, '#000');
-    f.drawImage(one, 0, 0); f.globalCompositeOperation = 'destination-in'; f.fillStyle = fade; f.fillRect(0, 0, size, size);
     var long = canvas(size, Math.ceil(step + len) + size), l = long.getContext('2d');
     l.drawImage(one, 0, 0);
     // Где доски уже видны на фото (Marco Polo), верх темнее низа: там продолжаем зеркально, иначе на доске видно пятно.
     if (photo.seamMm) for (var m = 1; m * size < long.height; m++) {
       l.save(); l.translate(0, (m + m % 2) * size); l.scale(1, m % 2 ? -1 : 1); l.drawImage(one, 0, 0); l.restore();
-    } else for (var y = step; y < long.height; y += step) l.drawImage(soft, 0, y);
+    } else {
+      var soft = canvas(size, size), f = soft.getContext('2d'), fade = f.createLinearGradient(0, 0, 0, size - step);
+      fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, '#000');
+      f.drawImage(one, 0, 0); f.globalCompositeOperation = 'destination-in'; f.fillStyle = fade; f.fillRect(0, 0, size, size);
+      for (var y = step; y < long.height; y += step) l.drawImage(soft, 0, y);
+    }
 
     var boards = floorBoards(boardMm, P, photo.seamMm);
     boards.forEach(function (b) {

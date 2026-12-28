@@ -33,6 +33,36 @@ class TestVerifier(unittest.TestCase):
         self.assertEqual(q4["loadClass"], "33")
         self.assertEqual(q4["bevel"], "-")
 
+    def test_empty_value_of_official_record_is_not_refilled(self):
+        # AGT: "24 h" without what is protected was dropped by the owner on 2026-12-26; collections.json still has it.
+        for coll in ("Effect", "Effect Elegance", "Natura Line", "PRUVA"):
+            r = verifier.lookup_product(f"AGT {coll}", factory="AGT", collection=coll, online=False)
+            self.assertEqual(r["collection"], coll)
+            self.assertEqual(r["collObject"]["waterHours"], "", coll)
+        self.assertEqual(verifier.lookup_product("AGT MOOD", factory="AGT", collection="MOOD", online=False)["collObject"]["waterHours"], "72")
+
+    def test_article_in_several_collections(self):
+        row = {"sheet": "Ламинат", "factory": "AGT", "spec": "", "art": "PRK903", "key": "PRK903", "decor": "Everest", "ch": True}
+        cat = [{**row, "coll": c, "nom": c + " PRK903 Everest", "th": t, "cl": k}
+               for c, t, k in (("Effect Elegance", "12", "33"), ("Effect Premium", "12", "33"), ("Effect", "8", "32"))]
+        old = dict(verifier._CATALOG_CACHE)
+        verifier._CATALOG_CACHE.update(items=cat)
+        try:
+            for coll, tc in (("Effect", "8/32"), ("Effect Premium", "12/33"), ("Effect Elegance", "12/33")):
+                r = verifier.lookup_product(f"AGT {coll} PRK903 Everest", online=False)
+                self.assertEqual((r["collection"], r["collObject"]["thickClass"], r["warnings"]), (coll, tc, []))
+            self.assertIn("нескольких коллекциях", " ".join(verifier.lookup_product("PRK903 Everest", online=False)["warnings"]))
+        finally:
+            verifier._CATALOG_CACHE.clear()
+            verifier._CATALOG_CACHE.update(old)
+
+    def test_saving_keeps_fields_the_form_does_not_show(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "v.json"
+            base = {"factory": "AGT", "collection": "Effect", "thickClass": "8/32", "source": "x"}
+            verifier.save_verified_entry({**base, "boardWidth": "191"}, path=p)
+            self.assertEqual(verifier.save_verified_entry({**base, "ac": "4"}, path=p)["boardWidth"], "191")
+
     def test_aqua_plus_alone_gives_no_hours(self):
         # Egger Classic Aqua+ is 24 h, PRO 48 is 48 h: plain "Aqua+" must not imply 48.
         q = verifier.parse_query("EPL139 Дуб Муром Classic Aqua+ 8мм 33кл")

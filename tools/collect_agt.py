@@ -27,7 +27,6 @@ import add_photo  # noqa: E402
 
 FACTORY = "AGT"
 BASE = "https://www.agt.com.tr"
-FROM_CATALOG = {"PRK215", "PRK223", "PRK224", "PRK225", "PRK226"}   # Pruva 188 mm; the site only has Pruva XLarge, another print (owner, 2026-12-26)
 COLL = re.compile(r"<loc>https://www\.agt\.com\.tr(/urunler/agt-parke/koleksiyonlar/[^/<]+)(?:/[^/<]+)?</loc>")
 DECOR_LINK = re.compile(r"href=(/urunler/agt-parke/koleksiyonlar/[a-z0-9-]+/[a-z0-9-]+)[ >]")
 H1 = re.compile(r'<h1[^>]*>\s*<span[^>]*>(.*?)</span>\s*(.*?)\s*<span[^>]*>\s*(PRK\s?\d{3,4})\s*</span>', re.S)
@@ -74,9 +73,10 @@ def main(argv=None):
             pages[art].append((url, re.sub(r"\s+", " ", t.group(2)).strip(), t.group(1).strip(),
                                og.group(1) if og else None))
     done, skipped = 0, []
+    keep = add_photo.handmade_arts(FACTORY)   # Pruva from the catalogue, Yoga from interiors, Atlas matched to samples
     for art, found in sorted(pages.items()):
-        if art in FROM_CATALOG:
-            skipped.append(f"{art}: фото из каталога завода, на сайте — другая версия")
+        if art in keep:
+            skipped.append(f"{art}: фото подготовлено вручную по решению владельца, с сайта не беру")
             continue
         if len({c for _, _, c, _ in found}) > 1:
             shas = {hashlib.sha256(add_photo.get(img)).hexdigest() if img else None for _, _, _, img in found}

@@ -6,7 +6,7 @@ status: active
 obsidian_card: 'D:\Project V\Obsidian\Работа\Инструменты_и_Базы\product-card-generator.md'
 repo: "https://github.com/Abdumomin1/product-card-generator"
 keywords: [maff, cards, photos, manifest, github-pages, google-sheets, python, js]
-updated: 2026-12-18
+updated: 2026-12-28
 ---
 
 # Контекст проекта: product-card-generator
@@ -43,6 +43,9 @@ updated: 2026-12-18
 ## 5. Текущий статус и следующие 2–3 шага
 
 - [x] Платформа, Студия, 7 значков и плашки стран работают; 8 карточек новинок от 18.12.2026 стоят в боте.
+- [x] AGT: 57 карточек, у пола с фаской — вид сверху со швами ([docs/card-design.md](docs/card-design.md)), логотипы коллекций и характеристики по каталогу завода ([docs/agt.md](docs/agt.md)).
+- [x] Стеновые панели AGT: черновики карточек в `incoming/agt-panels/cards/` ([docs/agt-panels.md](docs/agt-panels.md)).
+- [ ] AGT в `collections.json` (мастер — `maff-dealer-promo`) старые, от 12.12; уточняет их `verified_products.json`: пустое значение в официальной записи убирает старое.
 - [ ] Промо новинок: ZIP для рассылки с пометкой «Новый декор» (19.12.2026).
 - [ ] Ultrafloor (Castello 8072/8075/K470, MAJESTIC U601, ULTRASTEP 2598): нет официальных фото — [docs/open-questions.md](docs/open-questions.md).
 - [ ] Обновить старую копию `card/cardgen.js` на `shop.maff.uz`.
