@@ -28,6 +28,11 @@ function surfaceOf(nom) {
   if (/\bmatt\b/i.test(nom)) return { top: 'Матовая', bottom: 'поверхность', value: 'Matt' };
   return null;
 }
+// The photo without camera noise (tools/clean_panels.py), if there is one
+function photoOf(it) {
+  const clean = DIR + 'clean/' + it.files[0].replace(/\.\w+$/, '.webp');
+  return fs.existsSync(path.join(ROOT, clean)) ? clean : DIR + it.files[0];
+}
 const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 
 (async () => {
@@ -103,8 +108,8 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         ].filter(Boolean);
         const out = document.createElement('canvas');
         CardGen.render(out, c, d);
-        return out.toDataURL('image/jpeg', 0.92);
-      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + DIR + it.files[0] });
+        return out.toDataURL('image/jpeg', 0.95);
+      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + photoOf(it) });
       const name = [it.model, it.art, it.decor.replace(/ /g, '-')].join('_') + '.jpg';
       fs.mkdirSync(path.join(ROOT, DIR, 'cards'), { recursive: true });
       fs.writeFileSync(path.join(ROOT, DIR, 'cards', name), Buffer.from(url.split(',')[1], 'base64'));
