@@ -5,12 +5,13 @@
  * Photos come from the owner, so the cards go to dealers only after the owner has checked them.
  * --tall: 1080x1440 versions into cards-3x4/ for the bot catalog, whose cells crop photos to 3:4.
  * --angled: the same tall cards with the older photos at an angle (angled/<model>_<art>.webp), into cards-angled/.
+ * --angled --square: the angled photos on 1080x1080 cards, into cards-angled-1x1/.
  * Needs Playwright with Chromium.
  */
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
-const ANGLED = process.argv.includes('--angled'), TALL = ANGLED || process.argv.includes('--tall'), OUT = ANGLED ? 'cards-angled' : TALL ? 'cards-3x4' : 'cards', EXTRA = TALL ? 360 : 0;   // EXTRA: added photo height, px
+const ANGLED = process.argv.includes('--angled'), SQUARE = process.argv.includes('--square'), TALL = !SQUARE && (ANGLED || process.argv.includes('--tall')), OUT = ANGLED ? (SQUARE ? 'cards-angled-1x1' : 'cards-angled') : TALL ? 'cards-3x4' : 'cards', EXTRA = TALL ? 360 : 0;   // EXTRA: added photo height, px
 
 // Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
 // sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
@@ -97,10 +98,10 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         } else {                                    // a cut-out panel: whole, on a plain background
           const bg = g.createLinearGradient(0, 0, 0, 862 + EXTRA); bg.addColorStop(0, '#E9E5DD'); bg.addColorStop(1, '#CFC9BE');
           g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080 + EXTRA);
-          const k = ANGLED ? Math.min(1000 / h, 960 / w) : Math.min((664 + EXTRA) / h, (EXTRA ? 440 : 640) / w);
+          const k = ANGLED ? (EXTRA ? Math.min(1000 / h, 960 / w) : Math.min(660 / h, 800 / w)) : Math.min((664 + EXTRA) / h, (EXTRA ? 440 : 640) / w);
           g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 16; g.shadowOffsetX = 6; g.shadowOffsetY = 8;   // tight: a wide shadow made the edge look blurred
-          const cx = spec.country && !ANGLED ? 485 : 540;           // left of center: the panel must not touch the country badge
-          g.drawImage(t, x0, y0, w, h, cx - w * k / 2, (ANGLED ? Math.max(590, 180 + h * k / 2) : 506 + EXTRA / 2) - h * k / 2, w * k, h * k);
+          const cx = spec.country && !ANGLED ? 485 : ANGLED && !EXTRA ? 500 : 540;           // left of center: the panel must not touch the country badge
+          g.drawImage(t, x0, y0, w, h, cx - w * k / 2, (ANGLED && !EXTRA ? 500 : ANGLED ? Math.max(590, 180 + h * k / 2) : 506 + EXTRA / 2) - h * k / 2, w * k, h * k);
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission, country: spec.country }).data;
