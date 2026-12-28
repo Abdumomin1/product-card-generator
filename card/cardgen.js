@@ -730,10 +730,17 @@
   // ───────── предметы интерьера ─────────
   /** Наборы предметов: прозрачные картинки с тенью в масштабе пола VIEW_MM (docs/floor-view.md). Ставит только человек. */
   var PROPS = [
-    { id: 'choy', name: 'Столик и сюзане' }, { id: 'kilim', name: 'Кресло и ковёр' },
-    { id: 'kurpacha', name: 'Курпача и чай' }, { id: 'pouf', name: 'Пуф и растение' },
+    { id: 'japandi', name: 'Джапанди' },
+    { id: 'anor', name: 'Минимал и гранат' },
+    { id: 'scandi', name: 'Сканди и книги' },
+    { id: 'botanical', name: 'Фикус и джут' },
+    { id: 'plov', name: 'Стол с пловом' },
   ];
-  function loadProps() { return Promise.all(PROPS.map(function (p) { return asset('props/' + p.id + '.webp'); })); }
+  function loadProps(id) {
+    if (id === '') return Promise.resolve([]);
+    if (id && PROPS.some(function (p) { return p.id === id; })) return asset('props/' + id + '.webp');
+    return Promise.all(PROPS.map(function (p) { return asset('props/' + p.id + '.webp'); }));
+  }
   /** Чем рисуем пол: 'print' — из сплошного рисунка, 'boards' — из досок с фото, 'ready' — фото уже в нужном масштабе, '' — фото как есть. */
   function floorKind(photo, d) {
     if (!photo) return '';
