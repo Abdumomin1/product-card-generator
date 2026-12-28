@@ -253,11 +253,17 @@ def save_verified_entry(entry: dict[str, Any], path: Path = VERIFIED_PATH) -> di
                 "items": [],
             },
         )
+        # Official records are edited in the file only (owner, 2026-12-28): batch mode would stop using a record saved by hand.
+        for it in data.get("items", []):
+            same = str(it.get("key", "")).lower() == key or (
+                it.get("factory") == factory and collection and norm_key(str(it.get("collection") or "")) == norm_key(collection)
+            )
+            if same and str(it.get("verifiedBy") or "").startswith("official"):
+                raise ValueError(f"{factory} {it.get('collection')}: данные подтверждены заводом, из Студии их не перезаписываем.")
         old = next((it for it in data.get("items", []) if str(it.get("key", "")).lower() == key), {})
-        # The Studio form does not show these: keep them, or board seams and "checked, not confirmed" marks are lost.
-        for field, val in old.items():
-            if field not in clean_entry and (val == "" or field in ("name", "maker", "boardWidth")):
-                clean_entry[field] = val
+        for field in ("name", "maker", "boardWidth"):      # the Studio form does not show these: keep them
+            if old.get(field) and field not in clean_entry:
+                clean_entry[field] = old[field]
         items = [it for it in data.get("items", []) if str(it.get("key", "")).lower() != key]
         items.append(clean_entry)
         data["items"] = items
