@@ -24,6 +24,9 @@ FACTORY_LAB = {('LB-2200', '248'): (56.1, 7.6, 24.4), ('LB-2200', '397'): (60.0,
 
 SOFT = {('LB-3771', '248')}                 # the photo itself is out of focus: no smoothing, stronger sharpening
 
+SAWN_TOP = {('LB-3771', '734'): 12}         # px of bare MDF (sawn end) seen above the white face
+FRINGE = {('LB-3771', '734'): 6, ('LB-2200', '248'): 4, ('LB-2050', '734'): 0}      # px of old background along the outline
+
 
 def sharpen_soft(rgb):
     out = rgb.astype(np.float32)
@@ -33,9 +36,23 @@ def sharpen_soft(rgb):
     return out + 1.6 * np.clip(add, -9, 9)[..., None]                 # limited: no halos along the ribs
 
 
-def crisp_edge(alpha):
-    """The cut-out edge of some photos fades over 9 px: make it about 3 px, in the same place."""
-    return np.clip((alpha.astype(np.float32) - 128) * 3 + 128, 0, 255).astype(np.uint8)
+def crisp_edge(alpha, rgb, it):
+    """Cut-out edge about 3 px wide (some photos fade over 9), without the fringe of the old background."""
+    key = (it['model'], it['art'])
+    if it.get('whiteBackground'):                                      # JPEG: white connected to the border is background
+        n, lab, stats, _ = cv2.connectedComponentsWithStats((rgb.min(axis=2) >= 200).astype(np.uint8), connectivity=4)
+        border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+        alpha = np.where(np.isin(lab, border[border > 0]), 0, 255).astype(np.uint8)
+    if alpha.min() > 128:
+        return alpha                                                   # a flat shot without background
+    solid = (alpha > 128).astype(np.uint8)
+    if key in SAWN_TOP:                                                # the same depth everywhere: the outline keeps its shape
+        cut = SAWN_TOP[key]
+        solid[cut:] &= solid[:-cut].copy()
+        solid[:cut] = 0
+    solid = cv2.erode(solid, np.ones((3, 3), np.uint8), iterations=FRINGE.get(key, 1)) if FRINGE.get(key, 1) else solid
+    soft = cv2.GaussianBlur(solid.astype(np.float32) * 255, (0, 0), 2.5)          # evens out the steps of the outline
+    return np.clip((soft - 128) * 2.2 + 128, 0, 255).astype(np.uint8)
 
 
 def clean(rgb, art):
@@ -43,6 +60,9 @@ def clean(rgb, art):
         out, amount = rgb.astype(np.float32), 0.35
     elif art in STRAIGHT:
         out, amount = cv2.blur(rgb.astype(np.float32), (1, 151), borderType=cv2.BORDER_REFLECT), 0.5
+        if art == '3023':                                              # soft on the photo; the drawing has clear ridges
+            out = cv2.GaussianBlur(out, (0, 0), 3)                     # JPEG steps
+            out += 1.2 * (out - cv2.GaussianBlur(out, (0, 0), 9))
     elif art in PLAIN:                                                 # float Lab: 8 bits give colour blotches
         lab = cv2.cvtColor(cv2.medianBlur(rgb, 7).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)      # median: dust specks
         lum = lab[..., 0].copy()
@@ -106,7 +126,7 @@ def process(it):
         out = match_colour(out, mask, target)
         if background is not None:
             out[background] = 255                                  # render_panels.js clears white around the panel
-    Image.fromarray(np.dstack([out, crisp_edge(alpha)])).save(DIR / 'clean' / (src.stem + '.webp'), quality=96, method=6, exact=True)
+    Image.fromarray(np.dstack([out, crisp_edge(alpha, rgb, it)])).save(DIR / 'clean' / (src.stem + '.webp'), quality=96, method=6, exact=True)
     print('clean:', src.stem, 'factory colour' if target else 'photo colour', 'mean colour shift', np.abs(out[mask].mean(axis=0) - rgb[mask].mean(axis=0)).max().round(2))
 
 
