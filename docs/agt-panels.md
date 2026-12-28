@@ -11,6 +11,19 @@
 **Старые фото под углом (28.12.2026):** владельцу у LB-2050 390 и LB-3771 734 они нравятся больше. Карточки с ними — `node tools/render_panels.js --angled`
 → `cards-angled/`, вырезка фона — `tools/cut_angled.py`; форму и цвет не меняем. Обе стоят в «Каталоге» по решению владельца.
 
+**Картинки для бота (28.12.2026):** девять карточек загружены в черновик teletype «AGT стеновые панели», ссылки ниже — для столбца `Link`
+в `Nomenclature.xlsx`. LB-2050 3023 не загружена: цвет не сверен.
+
+- 2.Group LB 2050 390 2,8*0,14 Matt Stone Grey — https://img4.teletype.in/files/fa/cf/facfcdf0-5a08-4f3d-9f02-096300a9649e.jpeg
+- 2.Group LB 2050 734 2,8*0,14 Matt Soft  Touch White — https://img2.teletype.in/files/98/a4/98a464a5-1610-4acc-86af-3a4c8fbc5b53.jpeg
+- 1.Group LB 2200 248 2,8*0,1 Matt Teak — https://img2.teletype.in/files/95/5c/955c4900-12ce-4b58-82f0-a9b815b78092.jpeg
+- 2.Group LB 2200 397 2,8*0,1 Matt Natural touch oak — https://img2.teletype.in/files/5f/2e/5f2e25f1-5304-4ae7-a338-b5e85615f7d8.jpeg
+- 1.Group LB 3771 239 2,8*0,121 Matt Light Walnut — https://img4.teletype.in/files/76/b1/76b13ac6-c0e6-412c-9770-91191b4e382f.jpeg
+- 1.Group LB 3771 248 2,8*0,121 Matt Teak — https://img2.teletype.in/files/5e/1f/5e1f7bd1-2e31-43f6-a46a-79fe76602ed4.jpeg
+- Supramat LB 3771 3011 2,8*0,121 London Blues — https://img1.teletype.in/files/04/3f/043fede0-aeca-494c-be95-1eb1d962ce2e.jpeg
+- 2.Group LB 3771 723 2,8*0,121 Matt Soft Touch Black — https://img4.teletype.in/files/73/37/73375e7b-e1ca-4a52-9640-292128bc0a8e.jpeg
+- 2.Group LB 3771 734 2,8*0,121 Matt Soft Touch White — https://img2.teletype.in/files/98/6e/986ebd6a-48c6-4708-aedf-7cdbb95dc61e.jpeg
+
 **Без зерна (владелец, 28.12.2026):** `python tools/clean_panels.py` убирает шум камеры и пишет фото в `clean/`, карточки берут их оттуда;
 исходники не меняются. Однотонные (734, 723, 3011, 3023) — сильнее, у дерева — слабо, у камня 390 крапинка — это декор, там только резкость.
 LB-3771 248 снята не в фокусе (рисунок в 3–5 раз мягче, чем у 239): её не чистим, а усиливаем резкость. Край вырезанных панелей — около 3 точек, тень уже.
