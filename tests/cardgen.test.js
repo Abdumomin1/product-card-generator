@@ -250,6 +250,7 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
   // an entry saved by hand in the Studio does not override the reference row
   const manual = [{ factory: 'AGT', collection: 'Effect', lock: 'X', verifiedBy: 'platform_saved' }];
   assert.strictEqual(M.mergedCollection({ factory: 'AGT', coll: 'Effect' }, COLLS, manual).lock, 'L2C');
+  return CardGen.loadProps('').then((res) => assert.deepStrictEqual(res, []));
 });
 
 test('wall panels: own facts become icons after the standard ones', () => {

@@ -506,7 +506,7 @@
       if (!b) return;
       PROPS_ON[key] = b.dataset.props;
       [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b); });
-      CardGen.loadProps().then(redraw);
+      CardGen.loadProps(PROPS_ON[key]).then(redraw);
     };
   }
 
