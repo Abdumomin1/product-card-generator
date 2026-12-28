@@ -13,7 +13,7 @@ O=str(Path(__file__).resolve().parent.parent/'incoming/agt-panels/angled')+'/'
 def save(rgb,a,n):
     ys,xs=np.where(a>8);s=np.s_[ys.min():ys.max()+1,xs.min():xs.max()+1]
     im=Image.fromarray(np.dstack([rgb,a])[s]); print(n,im.size); im.save(O+n,quality=95,exact=True)
-LIT,TINT=92.5,.15      # lightness of the lit part; share of the shot's warm tint that stays
+LIT,TINT,EVEN=92.5,.15,.85      # lightness of the lit part; share of the shot's warm tint that stays; share of the uneven light removed
 def white_foil(rgb,a):
     from clean_panels import FACTORY_LAB
     _,a0,b0=FACTORY_LAB[('LB-3771','734')]
@@ -25,13 +25,20 @@ def white_foil(rgb,a):
     foil=(mdf==0)&(a>200)
     k=cv2.GaussianBlur(mdf.astype(np.float32),(0,0),1.0)[...,None]
     out=lab.copy()
-    # White balance and exposure only, as if shot in neutral light: the lit part reaches the sample, the shadows of the shot stay.
+    # White balance and exposure only, as if shot in neutral light: the lit part reaches the sample, the shadows of the relief stay.
     # A uniform sample colour looked drawn (the owner, 2026-12-28), so part of the shot's own tint is kept as well.
     lin=lambda v:((v+16)/116)**3
-    lit=np.percentile(lab[...,0][foil],90)
-    out[...,0]=np.minimum(116*np.cbrt(lin(lab[...,0])*lin(LIT)/lin(lit))-16,97)
+    # The lamp lit only the near end: a smooth surface fitted to the light is divided out, the relief (fine shadows) stays.
+    y,x=np.mgrid[-1:1:rgb.shape[0]*1j,-1:1:rgb.shape[1]*1j]
+    P=np.stack([x**i*y**j for i in range(5) for j in range(5-i)],-1)
+    logy=np.log(np.maximum(lin(lab[...,0]),1e-4)); w=foil.copy()
+    for _ in range(4):                                                 # grooves must not pull the fit down
+        fit=P@np.linalg.lstsq(P[w],logy[w],rcond=None)[0]; w=foil&(np.abs(logy-fit)<.12)
+    even=np.exp(logy-EVEN*(fit-np.percentile(fit[foil],90)))
+    ref=np.percentile(even[foil],90)
+    out[...,0]=np.minimum(116*np.cbrt(even*lin(LIT)/ref)-16,97)
     mean=lab[...,1:][foil].mean(0)
-    out[...,1:]=np.array((a0,b0))+TINT*mean+.5*(lab[...,1:]-mean)
+    out[...,1:]=np.array((a0,b0))+TINT*mean+.2*(lab[...,1:]-mean)
     return np.clip(np.rint(cv2.cvtColor((out*(1-k)+lab*k).astype(np.float32),cv2.COLOR_LAB2RGB)*255),0,255).astype(np.uint8)
 if sys.argv[1]=='--recolour':
     im=np.array(Image.open(sys.argv[2]).convert('RGBA'))
