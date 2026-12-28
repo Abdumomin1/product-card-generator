@@ -99,6 +99,9 @@
   }
 
   /** Строки листа → товары. rows — массив массивов, первая строка — заголовки. */
+  // Опечатки в названии декора. «Номенклатуру» в «Каталоге» не правим — по ней подтягиваются остатки из 1С.
+  function fixSpelling(decor) { return decor.replace(/(серебрян)н(?=ый|ая|ое|ые)/gi, '$1'); }
+
   function productsFromRows(rows, sheet) {
     if (!rows.length) return [];
     var head = rows[0].map(function (h) { return norm(h).toLowerCase(); });
@@ -126,7 +129,7 @@
       out.push({
         sheet: sheet || '', factory: cell(r, 'factory'), coll: coll, spec: spec,
         art: artMain, artFull: art === '—' ? '' : art, nom: nom,
-        decor: cell(r, 'decor') || stripColl(decorFrom(nom, art), coll),
+        decor: fixSpelling(cell(r, 'decor') || stripColl(decorFrom(nom, art), coll)),
         specs: sp,
         width: num(cell(r, 'width')),     // ширина доски, мм — формат пола на карточке
         key: key,

@@ -106,3 +106,12 @@ test('the generator page passes the scale of the photo everywhere a registry pho
   assert.ok(!/\bimg: im\b/.test(html));   // only floorOf(im, reg)
   assert.strictEqual((html.match(/floorOf\(im, /g) || []).length, 4);
 });
+
+test('a misspelt decor is corrected for the card, the 1C name stays untouched', () => {
+  const nom = 'ЛП 8мм 31кл Fanat 3066 Дуб Серебрянный Aqua Lock';
+  const p = M.productsFromRows([HEAD, ['Свисс Кроно', '8/31', 'Fanat', '3066 FN', nom, '8', '31', '-', '']], 'Ламинат');
+  assert.equal(p[0].decor, 'Дуб Серебряный');
+  assert.equal(p[0].nom, nom);
+  const r = M.matchRegistered({ factory: 'Свисс Кроно', art: '3066', decor: 'Дуб Серебряный', coll: 'Fanat' }, p);
+  assert.equal(r.list[0].on, true);
+});
