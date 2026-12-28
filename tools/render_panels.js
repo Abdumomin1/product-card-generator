@@ -3,11 +3,13 @@
  * Reads incoming/agt-panels/list.json, renders only items with "confirmed": true (several
  * nomenclatures = one product under old and new names, one card), writes incoming/agt-panels/cards/*.jpg. Uses the shared template card/cardgen.js.
  * Photos come from the owner, so the cards go to dealers only after the owner has checked them.
+ * --tall: 1080x1440 versions into cards-3x4/ for the bot catalog, whose cells crop photos to 3:4.
  * Needs Playwright with Chromium.
  */
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
+const TALL = process.argv.includes('--tall'), OUT = TALL ? 'cards-3x4' : 'cards', EXTRA = TALL ? 360 : 0;   // EXTRA: added photo height, px
 
 // Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
 // sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
@@ -56,7 +58,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
       const spec = SPECS[it.model];
       const profile = profiles[it.model];
       if (!spec || !profile) throw new Error('no sourced specs or profile for ' + it.model);
-      const url = await page.evaluate(async ({ it, spec, profile, surface, src }) => {
+      const url = await page.evaluate(async ({ it, spec, profile, surface, src, EXTRA }) => {
         await CardGen.init();
         const brand = Object.assign({}, BRANDS.AGT, { title: it.model + ' {art} {decor}' });
         await CardGen.asset(brand.logo);
@@ -84,18 +86,18 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         }
         let w = x1 - x0 + 1, h = y1 - y0 + 1;
         if (it.crop) { [x0, y0, w, h] = it.crop; opaque = w * h; }   // [x, y, w, h] — the photo has stray pixels around the panel
-        const c = document.createElement('canvas'); c.width = c.height = 1080;
+        const c = document.createElement('canvas'); c.width = 1080; c.height = 1080 + EXTRA;
         const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
         if (opaque / (w * h) > 0.995) {             // a flat surface shot: fill the card
-          const k = Math.max(1080 / w, 862 / h), sw = 1080 / k, sh = Math.min(h, 1080 / k);
+          const k = Math.max(1080 / w, (862 + EXTRA) / h), sw = 1080 / k, sh = Math.min(h, (1080 + EXTRA) / k);
           g.drawImage(t, x0 + (w - sw) / 2, y0 + (h - sh) / 2, sw, sh, 0, 0, 1080, sh * k);
         } else {                                    // a cut-out panel: whole, on a plain background
-          const bg = g.createLinearGradient(0, 0, 0, 862); bg.addColorStop(0, '#E9E5DD'); bg.addColorStop(1, '#CFC9BE');
-          g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080);
-          const k = Math.min(664 / h, 640 / w);
+          const bg = g.createLinearGradient(0, 0, 0, 862 + EXTRA); bg.addColorStop(0, '#E9E5DD'); bg.addColorStop(1, '#CFC9BE');
+          g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080 + EXTRA);
+          const k = Math.min((664 + EXTRA) / h, (EXTRA ? 440 : 640) / w);
           g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 16; g.shadowOffsetX = 6; g.shadowOffsetY = 8;   // tight: a wide shadow made the edge look blurred
           const cx = spec.country ? 485 : 540;           // left of center: the panel must not touch the country badge
-          g.drawImage(t, x0, y0, w, h, cx - w * k / 2, 506 - h * k / 2, w * k, h * k);
+          g.drawImage(t, x0, y0, w, h, cx - w * k / 2, 506 + EXTRA / 2 - h * k / 2, w * k, h * k);
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission, country: spec.country }).data;
@@ -107,12 +109,33 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
           spec.tse && { top: 'Сертификат', bottom: 'качества', value: 'TSE' },
         ].filter(Boolean);
         const out = document.createElement('canvas');
-        CardGen.render(out, c, d);
+        if (EXTRA) {
+          // The template is square. Render it over black and over white, recover the badges with their transparency,
+          // then put the top ones at the top and the country badge and the bottom panel EXTRA px lower.
+          const layer = (color) => {
+            const f = document.createElement('canvas'); f.width = f.height = 1080;
+            const fg = f.getContext('2d'); fg.fillStyle = color; fg.fillRect(0, 0, 1080, 1080);
+            const o = document.createElement('canvas'); CardGen.render(o, f, d);
+            return o.getContext('2d').getImageData(0, 0, 1080, 1080);
+          };
+          const b = layer('#000'), w2 = layer('#fff'), bp = b.data, wp = w2.data;
+          for (let i = 0; i < bp.length; i += 4) {
+            const a = 255 - Math.max(0, Math.min(255, Math.round((wp[i] + wp[i + 1] + wp[i + 2] - bp[i] - bp[i + 1] - bp[i + 2]) / 3)));
+            for (let j = 0; j < 3; j++) bp[i + j] = a ? Math.min(255, Math.round(bp[i + j] * 255 / a)) : 0;
+            bp[i + 3] = a;
+          }
+          const ov = document.createElement('canvas'); ov.width = ov.height = 1080; ov.getContext('2d').putImageData(b, 0, 0);
+          out.width = 1080; out.height = 1080 + EXTRA;
+          const og = out.getContext('2d'), CUT = 400;      // between the profile badge and the country badge
+          og.drawImage(c, 0, 0);
+          og.drawImage(ov, 0, 0, 1080, CUT, 0, 0, 1080, CUT);
+          og.drawImage(ov, 0, CUT, 1080, 1080 - CUT, 0, CUT + EXTRA, 1080, 1080 - CUT);
+        } else CardGen.render(out, c, d);
         return out.toDataURL('image/jpeg', 0.95);
-      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + photoOf(it) });
+      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + photoOf(it), EXTRA });
       const name = [it.model, it.art, it.decor.replace(/ /g, '-')].join('_') + '.jpg';
-      fs.mkdirSync(path.join(ROOT, DIR, 'cards'), { recursive: true });
-      fs.writeFileSync(path.join(ROOT, DIR, 'cards', name), Buffer.from(url.split(',')[1], 'base64'));
+      fs.mkdirSync(path.join(ROOT, DIR, OUT), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, DIR, OUT, name), Buffer.from(url.split(',')[1], 'base64'));
       console.log('card:', name);
     }
   } finally { await browser.close(); srv.close(); }
