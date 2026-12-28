@@ -1,7 +1,8 @@
 """Remove camera noise from the owner's photos of AGT wall panels: python tools/clean_panels.py
 Reads the main photo of every confirmed item in incoming/agt-panels/list.json, writes incoming/agt-panels/clean/<name>.webp
 (tools/render_panels.js takes it instead of the original; originals stay untouched).
-Only filters, nothing is drawn or generated: the decor pattern stays the factory's own. The mean colour is kept.
+Only filters, nothing is drawn or generated: the decor pattern stays the factory's own. The mean colour is kept,
+except FACTORY_LAB: photos darker than the factory sample are matched to it.
 Needs Pillow, numpy, opencv-python-headless.
 """
 import json
@@ -16,6 +17,9 @@ DIR = Path(__file__).resolve().parent.parent / 'incoming' / 'agt-panels'
 PLAIN = {'734', '723', '3011', '3023'}      # one-colour decors: any fine texture on the photo is camera noise
 STRAIGHT = {'3011', '3023'}                 # flat shots with strictly vertical relief: average along the panel
 SPECKLED = {'390'}                          # stone
+# Mean colour (CIE Lab) of the factory samples www.agtwood.com/products/panel/panel/trendy-panel/teak and /natural-touch-oak,
+# read on 2026-12-28; lightness x 0.95 for the shadows of the relief. The owner's decision, 2026-12-28.
+FACTORY_LAB = {('LB-2200', '248'): (56.1, 7.6, 24.4), ('LB-2200', '397'): (60.0, 9.8, 30.1)}
 
 
 def clean(rgb, art):
@@ -46,6 +50,15 @@ def clean(rgb, art):
     return out + amount * detail
 
 
+def match_colour(rgb, mask, target):
+    lab = cv2.cvtColor(rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    mean = lab[mask].mean(axis=0)
+    gamma = np.log(target[0] / 100) / np.log(mean[0] / 100)            # lightness by a curve: no clipped highlights
+    lab[..., 0] = 100 * np.clip(lab[..., 0] / 100, 0, 1) ** gamma
+    lab[..., 1:] += np.array(target[1:], np.float32) - mean[1:]
+    return np.clip(np.rint(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB) * 255), 0, 255).astype(np.uint8)
+
+
 def process(it):
     src = DIR / it['files'][0]
     im = np.array(Image.open(src).convert('RGBA'))
@@ -71,8 +84,14 @@ def process(it):
     full += (rgb[mask].mean(axis=0) - full[mask].mean(axis=0))     # keep the mean colour (within 1 level of 255)
     noise = np.random.default_rng(0).random(full.shape, np.float32) - 0.5   # rounding dither: no banding
     out = np.clip(np.rint(full + (noise if it['art'] in PLAIN else 0)), 0, 255).astype(np.uint8)
+    target = FACTORY_LAB.get((it['model'], it['art']))
+    if target:
+        background = (rgb.min(axis=2) >= 200) if it.get('whiteBackground') else None
+        out = match_colour(out, mask, target)
+        if background is not None:
+            out[background] = 255                                  # render_panels.js clears white around the panel
     Image.fromarray(np.dstack([out, alpha])).save(DIR / 'clean' / (src.stem + '.webp'), quality=96, method=6, exact=True)
-    print('clean:', src.stem, 'mean colour shift', np.abs(out[mask].mean(axis=0) - rgb[mask].mean(axis=0)).max().round(2))
+    print('clean:', src.stem, 'factory colour' if target else 'photo colour', 'mean colour shift', np.abs(out[mask].mean(axis=0) - rgb[mask].mean(axis=0)).max().round(2))
 
 
 def main():
