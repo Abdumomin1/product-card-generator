@@ -714,6 +714,23 @@
     fitText(g, 'Форма панели в разрезе', cx + 6, 122, 250, 'italic', '700', 21, 12, NAVY);
   }
 
+  // ───────── предметы интерьера ─────────
+  /** Наборы предметов: прозрачные картинки с тенью в масштабе пола VIEW_MM (docs/floor-view.md). Ставит только человек. */
+  var PROPS = [
+    { id: 'choy', name: 'Столик и сюзане' }, { id: 'kilim', name: 'Кресло и ковёр' },
+    { id: 'kurpacha', name: 'Курпача и чай' }, { id: 'pouf', name: 'Пуф и растение' },
+  ];
+  function loadProps() { return Promise.all(PROPS.map(function (p) { return asset('props/' + p.id + '.webp'); })); }
+  /** Чем рисуем пол: 'print' — из сплошного рисунка, 'boards' — из досок с фото, 'ready' — фото уже в нужном масштабе, '' — фото как есть. */
+  function floorKind(photo, d) {
+    if (!photo) return '';
+    if (photo.printMm && d.boardMm) return 'print';
+    var L = LAYOUTS[photo.layout];
+    // доска товара шире, чем на фото, — такой пол из него не собрать: показываем фото завода как есть
+    if (L && !(d.plankMm > L.board[0] + 4)) return 'boards';
+    return photo.viewMm === VIEW_MM ? 'ready' : '';
+  }
+
   // ───────── сборка ─────────
   /**
    * Рисует карточку на canvas. photo — Image/Canvas/Bitmap с чистым фото декора.
@@ -724,11 +741,12 @@
     var g = canvas.getContext('2d');
     g.imageSmoothingQuality = 'high';
     g.fillStyle = '#ddd'; g.fillRect(0, 0, W, H);
-    if (photo && photo.printMm && d.boardMm) drawBoards(g, photo, d.boardMm);
-    // доска товара шире, чем на фото, — такой пол из него не собрать: показываем фото завода как есть
-    else if (photo && LAYOUTS[photo.layout] && !(d.plankMm > LAYOUTS[photo.layout].board[0] + 4)) drawFloor(g, photo, d.bevel === true, d.plankMm);
+    var floor = floorKind(photo, d), props = d.props && images['props/' + d.props + '.webp'];
+    if (floor === 'print') drawBoards(g, photo, d.boardMm);
+    else if (floor === 'boards') drawFloor(g, photo, d.bevel === true, d.plankMm);
     else if (photo) drawCover(g, upright(photo), 0, 0, W, H);
-    if (d.props) g.drawImage(d.props, 0, 0, W, H);       // предметы интерьера: под логотипом, страной и панелью
+    // предметы — под логотипом, страной и панелью; масштаб пола неизвестен — предметов нет: вышли бы не того размера
+    if (props && floor) g.drawImage(props, 0, 0, W, H);
 
     var b = d.brand;
 
@@ -803,6 +821,7 @@
     W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META, COUNTRY_OFF: COUNTRY_OFF,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, logosOf: logosOf, iconsFor: iconsFor,
     render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, floorBoards: floorBoards, floorPlan: floorPlan,
+    PROPS: PROPS, loadProps: loadProps, floorKind: floorKind,
   };
   root.CardGen = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

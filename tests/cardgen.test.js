@@ -233,6 +233,11 @@ test('AGT batch data: verified factory catalog completes collections.json, Spark
     });
     plan.forEach((b) => assert.ok(b.sh + 12 >= b.need && Math.abs(b.sw / pxmm - w) < 8 && b.sx >= 0 && b.sy >= 0 && b.sy + b.sh <= 1600, name));
   });
+  // props are drawn only when the scale of the floor is known
+  const kind = (photo, d) => CardGen.floorKind(photo, d || {});
+  assert.deepStrictEqual([kind(null), kind({}), kind({ printMm: 935 }), kind({ printMm: 935 }, { boardMm: 191 }), kind({ layout: 'swiss' }, { plankMm: 157 }),
+    kind({ layout: 'swiss' }, { plankMm: 242 }), kind({ viewMm: 1900 })], ['', '', '', 'print', 'boards', '', 'ready']);
+  CardGen.PROPS.forEach((p) => assert.ok(require('fs').existsSync(require('path').join(__dirname, '..', 'card', 'props', p.id + '.webp')), p.id));
   // the factory does not say what is protected for 24 h, so the owner chose a badge without hours
   ['Effect', 'Effect Premium', 'Effect Elegance', 'Natura Line', 'YOGA', 'Concept Neo'].forEach((c) => {
     assert.deepStrictEqual(CardGen.cardData({ factory: 'AGT', coll: c, decor: 'x', specs: {} }, {}, Object.assign({}, row(c), { thickClass: '' })).data.water, ['Водостойкий'], c);
