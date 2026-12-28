@@ -56,6 +56,17 @@ class TestVerifier(unittest.TestCase):
             verifier._CATALOG_CACHE.clear()
             verifier._CATALOG_CACHE.update(old)
 
+    def test_official_record_is_not_overwritten_from_the_studio(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "v.json"
+            p.write_text(verifier.VERIFIED_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+            before = p.read_bytes()
+            for coll, tc in (("Effect", "8/32"), ("EFFECT", "12/33"), ("Marco Polo", "")):
+                with self.assertRaisesRegex(ValueError, "подтверждены заводом"):
+                    verifier.save_verified_entry({"factory": "AGT", "collection": coll, "thickClass": tc, "source": "x",
+                                                  "verifiedBy": "platform_saved"}, path=p)
+            self.assertEqual(p.read_bytes(), before)
+
     def test_saving_keeps_fields_the_form_does_not_show(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "v.json"
