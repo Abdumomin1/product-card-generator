@@ -283,3 +283,9 @@ test('AGT wall panels: the decor on the card is named as in 1C', () => {
     assert.strictEqual(norm(it.decor), name, nom);
   }
 });
+
+test('the bottom block is raised on every card, whatever the factory (the owner, 2026-12-29)', () => {
+  assert.strictEqual(CardGen.BOTTOM_LIFT, 24);
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../card/cardgen.js'), 'utf8');
+  assert.match(src, /g\.translate\(0, -BOTTOM_LIFT\);\s+smoothRect\(g, 3, 862,/);
+});

@@ -12,7 +12,6 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
 const ANGLED = process.argv.includes('--angled'), SQUARE = process.argv.includes('--square'), TALL = !SQUARE && (ANGLED || process.argv.includes('--tall')), OUT = ANGLED ? (SQUARE ? 'cards-angled-1x1' : 'cards-angled') : TALL ? 'cards-3x4' : 'cards', EXTRA = TALL ? 360 : 0;   // EXTRA: added photo height, px
-const LIFT = 24;   // px: the bottom block is raised, the icons stood too close to the lower edge (the owner, 2026-12-29)
 
 // Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
 // sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
@@ -76,7 +75,8 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
       const spec = SPECS[it.model];
       const profile = profiles[it.model];
       if (!spec || (!profile && !spec.strip && !spec.noProfile)) throw new Error('no sourced specs or profile for ' + it.model);
-      const url = await page.evaluate(async ({ it, spec, profile, surface, src, EXTRA, ANGLED, LIFT }) => {
+      const url = await page.evaluate(async ({ it, spec, profile, surface, src, EXTRA, ANGLED }) => {
+        const LIFT = CardGen.BOTTOM_LIFT;      // the template raises the bottom block, the panel gives it room
         await CardGen.init();
         const brand = Object.assign({}, BRANDS.AGT, { title: it.model + ' {art} {decor}' });
         await CardGen.asset(brand.logo);
@@ -124,7 +124,6 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission, country: spec.country }).data;
         if (profile) { d.profile = profile; d.profileWidth = spec.width; }
-        d.bottomLift = LIFT;
         d.facts = [
           { top: 'Длина', bottom: spec.strip ? 'планки' : 'панели', value: spec.length + ' мм' },
           !profile && spec.width && { top: 'Ширина', bottom: spec.strip ? 'планки' : 'панели', value: spec.width + ' мм' },
@@ -156,7 +155,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
           og.drawImage(ov, 0, CUT, 1080, 1080 - CUT, 0, CUT + EXTRA, 1080, 1080 - CUT);
         } else CardGen.render(out, c, d);
         return out.toDataURL('image/jpeg', 0.95);
-      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + photoOf(it), EXTRA, ANGLED, LIFT });
+      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + photoOf(it), EXTRA, ANGLED });
       const name = [it.model, it.art, it.decor.replace(/ /g, '-')].join('_') + '.jpg';
       fs.mkdirSync(path.join(ROOT, DIR, OUT), { recursive: true });
       fs.writeFileSync(path.join(ROOT, DIR, OUT, name), Buffer.from(url.split(',')[1], 'base64'));

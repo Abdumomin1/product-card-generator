@@ -476,6 +476,7 @@
   // ───────── значки нижней панели ─────────
   // Равные просветы: край панели → значок → … → край, все промежутки одинаковые (docs/card-design.md).
   var PANEL_L = 14, PANEL_R = W - 14;
+  var BOTTOM_LIFT = 24;   // px: нижний блок поднят, чтобы экокласс и другие значки не прижимались к краю (владелец, 29.12.2026) — для всех карточек
   var PANEL_R0 = 175;   // плавный угол верха панели (владелец, 26.12.2026: больше и мягче прежних 74 и 110)
   function iconCenters(n) {
     if (n < 1) return [];
@@ -791,8 +792,8 @@
     // Страна производства — справа над панелью
     drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));
 
-    // нижняя панель; d.bottomLift — на сколько поднять её вместе с названием и значками, чтобы снизу был отступ
-    g.save(); g.translate(0, -(d.bottomLift || 0));
+    // нижняя панель вместе с названием и значками; BOTTOM_LIFT — отступ под значками
+    g.save(); g.translate(0, -BOTTOM_LIFT);
     smoothRect(g, 3, 862, W - 6, H, PANEL_R0, PANEL_R0, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 7; g.strokeStyle = GOLD; g.stroke();
 
@@ -842,7 +843,7 @@
   var api = {
     W: W, H: H, DEFAULT_BRANDS: DEFAULT_BRANDS, AC_BY_CLASS: AC_BY_CLASS, COUNTRY_META: COUNTRY_META, COUNTRY_OFF: COUNTRY_OFF,
     init: init, asset: asset, upright: upright, cardData: cardData, titleOf: titleOf, logosOf: logosOf, iconsFor: iconsFor,
-    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, floorBoards: floorBoards, floorPlan: floorPlan,
+    render: render, scaled: scaled, encode: encode, drawCover: drawCover, resolveExtra: resolveExtra, iconCenters: iconCenters, BOTTOM_LIFT: BOTTOM_LIFT, floorBoards: floorBoards, floorPlan: floorPlan,
     PROPS: PROPS, loadProps: loadProps, floorKind: floorKind,
   };
   root.CardGen = api;
