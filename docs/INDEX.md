@@ -15,6 +15,7 @@
 | Стеновые панели AGT (фото владельца, размеры, сертификаты) | [agt-panels.md](agt-panels.md) | `incoming/agt-panels/list.json`, `tools/render_panels.js` |
 | Панели AGT: ссылки на картинки для бота | [agt-panels-links.md](agt-panels-links.md) | `incoming/agt-panels/cards-angled-1x1/`, `cards/` |
 | Панели AGT без чёткого фото: вид по чертежу и образцу | [agt-panels-views.md](agt-panels-views.md) | `tools/render_panel_view.py` |
+| Двери в боте: картинки, проверка, ссылки | [doors.md](doors.md), [doors-links.md](doors-links.md) | `incoming/doors/bot/` |
 | Логотипы | [logos.md](logos.md) | `brands.js`, `card/logo-*.png` |
 | AGT: логотипы коллекций, характеристики | [agt.md](agt.md) | `brands.js`, `card/agt/`, `data/verified_products.json` |
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
