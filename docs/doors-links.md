@@ -1,6 +1,6 @@
 # Двери: ссылки для бота
 
-41 картинка в неопубликованном черновике teletype «Двери для бота» (29.12.2026), ссылки для столбца `Link` в `Nomenclature.xlsx`.
+49 картинок в неопубликованном черновике teletype «Двери для бота» (29.12.2026), ссылки для столбца `Link` в `Nomenclature.xlsx`.
 Файлы: `incoming/doors/bot/`.
 
 - Classic Baguette Венеция ПО В3 Белый матовый Сатинато с рамкой — https://img3.teletype.in/files/22/84/22843235-f466-41b0-a66e-bed1feef9f7e.jpeg
@@ -10,16 +10,16 @@
 - Квалитет К7 Topan Дуб серый продольный — https://img1.teletype.in/files/4f/90/4f907ced-74a1-4bd1-86d5-1ba78c75fa65.jpeg
 - Классико-12.1 Флекс Эмаль Shellac White — https://img2.teletype.in/files/10/20/1020c01b-282b-452e-b498-f1e018c0ea6b.jpeg
 - Классико-12.2 Флекс Эмаль Shellac White — https://img4.teletype.in/files/74/73/7473626c-b6ee-4ae5-8036-a67b4a15530f.jpeg
-- Классико-13.1 Флекс Эмаль Shellac White Milling White — https://img1.teletype.in/files/04/bf/04bfb9fa-02db-4be1-a673-348c722c9c31.jpeg
-- Классико-13.2 Флекс Эмаль Shellac White Milling White — https://img2.teletype.in/files/1c/7a/1c7aa785-f1e6-45fe-9c0a-68af5fb6b81a.jpeg
+- Классико-13.1 Флекс Эмаль Shellac White Milling White — https://img1.teletype.in/files/c8/fd/c8fdd2fa-1d53-4467-9a64-c1085eb96e88.jpeg
+- Классико-13.2 Флекс Эмаль Shellac White Milling White — https://img1.teletype.in/files/02/83/028333e5-8e81-466d-b536-92439e350c9b.jpeg
 - Классико-32 ПП Alaska — https://img4.teletype.in/files/ff/9e/ff9e8a57-05e0-4378-a5ae-3f2aa1e19bee.jpeg
-- Классико-33 ПП Alaska White Сrystal — https://img3.teletype.in/files/61/f4/61f44b27-7bc9-4b62-a169-cddc7091406c.jpeg
+- Классико-33 ПП Alaska White Сrystal — https://img2.teletype.in/files/96/71/96710ecd-9d9a-44c5-a9d0-5584862328b4.jpeg
 - Классико-42 ПП Alaska — https://img1.teletype.in/files/45/7b/457b02d7-45db-4db9-918f-1065d2e6fd9f.jpeg
 - Классико-42 ПП Nardo Grey — https://img4.teletype.in/files/b3/ec/b3ec6ecd-a1b9-4ca1-a2b2-6ef251e85baa.jpeg
 - Классико-42 ЭКО Ice — https://img4.teletype.in/files/77/5a/775af086-4a80-4ed6-9d42-fce5c2d0bf17.jpeg
 - Классико-43 ПП Alaska White Сrystal — https://img2.teletype.in/files/5e/26/5e261e5b-78be-46ac-9caf-e060c4527e8f.jpeg
 - Классико-43 ПП Nardo Grey White Сrystal — https://img1.teletype.in/files/ce/c2/cec269e0-8b13-4315-9d58-c1edce0e9ee5.jpeg
-- Классико-43 ЭКО Ice Milling White II — https://img4.teletype.in/files/37/54/37543fc9-33e0-47f8-8028-b8a82b5eb3fd.jpeg
+- Классико-43 ЭКО Ice Milling White II — https://img1.teletype.in/files/0f/e0/0fe0e835-285e-4d5b-81bf-a561045db6de.jpeg
 - Классико-82 ПП Alaska — https://img4.teletype.in/files/3e/2d/3e2db0ba-74e5-454a-afcd-a5946c1dd2f5.jpeg
 - Неаполь ПГ В3 Белый матовый — https://img3.teletype.in/files/2b/dd/2bddd451-926f-47c5-87b3-7147d231b507.jpeg
 - Неаполь ПГ В3 Матовый кремовый — https://img1.teletype.in/files/06/d1/06d158dd-e787-4a0d-81e1-6a8b1bd46813.jpeg
@@ -44,3 +44,11 @@
 - Порта-51 4AB ПП Alpik Oak Black Star — https://img1.teletype.in/files/0a/12/0a12f0f2-f792-42ef-8452-79397cae631b.jpeg
 - Порта-58 4AB ПП Grey Oak — https://img4.teletype.in/files/3e/4e/3e4efcae-ed9e-4214-8058-c928dea2f487.jpeg
 - Турин ПГ В4 Серый матовый — https://img2.teletype.in/files/9a/e9/9ae96e4a-1a23-4be0-b50c-e617b9de96f8.jpeg
+- S23 ПО Матовый графит Сатинато — https://img4.teletype.in/files/34/b6/34b68cf8-8c87-44f1-9054-230319cebf98.jpeg
+- Zadoor-S Classic Неаполь ПО АК2 Белый матовый Сатинато — https://img2.teletype.in/files/52/94/52942ae2-551e-44c8-80bb-365ba1af8e2f.jpeg
+- Zadoor-S Classic Неаполь ПО АК2 Графит премьер мат Прозрачное стекло — https://img3.teletype.in/files/2a/87/2a87d5c4-2b07-4e88-978d-9ee8ee1e8351.jpeg
+- Квалитет К2 ALU Black Toppan Дуб натуральный продольный Black Lacobel — https://img2.teletype.in/files/54/89/5489aab1-0245-40a7-bee0-7ad0fbb0edb1.jpeg
+- Квалитет К7 Toppan Орех Шоколад продольный — https://img2.teletype.in/files/19/ef/19ef9350-8c8e-4079-b986-cdbe6ed3583f.jpeg
+- Classic Baguette Неаполь ПГ B1 Белый матовый — https://img1.teletype.in/files/88/5c/885c54d5-1263-4060-b655-dd1929bc4c74.jpeg
+- Classic Baguette Неаполь ПГ B1 Матовый кремовый — https://img2.teletype.in/files/da/39/da398802-3ce7-4319-b682-bc216bb86d6a.jpeg
+- Classic Baguette Неаполь ПО B3 Серый матовый Сатинато с рамкой — https://img3.teletype.in/files/6a/43/6a43df1f-06ad-42bb-af86-6c478e3c10e6.jpeg
