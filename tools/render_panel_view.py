@@ -134,6 +134,14 @@ for j0 in range(0, h, 300):
         for s, e in zip(p, np.roll(p, -1, 0)):
             if s[1] != e[1]: k ^= ((s[1] > cy) != (e[1] > cy)) & (cx < (e[0] - s[0]) * (cy - s[1]) / (e[1] - s[1]) + s[0])
         ins |= k
+    k = (cx > PITCH[model]) & (cx < poly[:, 0].max() + 1.5) & (cy > 0) & (cy < th) & ~ins   # the slot inside the closed joint: a stray line on the cut
+    for q in (1, -1):                                                 # only where there is material both above and below
+        cover = np.zeros(cx.shape, bool)
+        for p in polys:
+            for s, e in zip(p, np.roll(p, -1, 0)):
+                if s[0] != e[0]: cover |= ((s[0] > cx) != (e[0] > cx)) & (q * ((e[1] - s[1]) * (cx - s[0]) / (e[0] - s[0]) + s[1] - cy) > 0)
+        k &= cover
+    ins |= k
     g = grain[np.clip((cy * 12).astype(int), 0, grain.shape[0] - 1), np.clip((cx * 12).astype(int), 0, grain.shape[1] - 1)]
     col[ins] = (MDF * (.82 + g[..., None]))[ins]; a[ins] = 1
     t, i, u = hit(cx, cy, d[..., 0], d[..., 1]); z = d[..., 2] * t

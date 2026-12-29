@@ -791,7 +791,8 @@
     // Страна производства — справа над панелью
     drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));
 
-    // нижняя панель
+    // нижняя панель; d.bottomLift — на сколько поднять её вместе с названием и значками, чтобы снизу был отступ
+    g.save(); g.translate(0, -(d.bottomLift || 0));
     smoothRect(g, 3, 862, W - 6, H, PANEL_R0, PANEL_R0, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 7; g.strokeStyle = GOLD; g.stroke();
 
@@ -809,6 +810,7 @@
     var size = captionSize(g, icons.map(function (it, i) { return { lines: it.label, room: rooms[i] }; }));
     g.letterSpacing = '0px';
     icons.forEach(function (it, i) { drawIcon(g, it, xs[i], d, rooms[i], size); });
+    g.restore();
     return canvas;
   }
 

@@ -12,6 +12,7 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DIR = 'incoming/agt-panels/';
 const ANGLED = process.argv.includes('--angled'), SQUARE = process.argv.includes('--square'), TALL = !SQUARE && (ANGLED || process.argv.includes('--tall')), OUT = ANGLED ? (SQUARE ? 'cards-angled-1x1' : 'cards-angled') : TALL ? 'cards-3x4' : 'cards', EXTRA = TALL ? 360 : 0;   // EXTRA: added photo height, px
+const LIFT = 24;   // px: the bottom block is raised, the icons stood too close to the lower edge (the owner, 2026-12-29)
 
 // Factory sources only. Thickness, width, length, material: AGT technical drawings (LB-3771_4, LB-2050_4, LB-2200_4,
 // sent by the owner on 2026-12-26, not in git: AGT forbids copying them). E0 and TSE: wall covering certificates
@@ -75,7 +76,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
       const spec = SPECS[it.model];
       const profile = profiles[it.model];
       if (!spec || (!profile && !spec.strip && !spec.noProfile)) throw new Error('no sourced specs or profile for ' + it.model);
-      const url = await page.evaluate(async ({ it, spec, profile, surface, src, EXTRA, ANGLED }) => {
+      const url = await page.evaluate(async ({ it, spec, profile, surface, src, EXTRA, ANGLED, LIFT }) => {
         await CardGen.init();
         const brand = Object.assign({}, BRANDS.AGT, { title: it.model + ' {art} {decor}' });
         await CardGen.asset(brand.logo);
@@ -111,18 +112,19 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         } else {                                    // a cut-out panel: whole, on a plain background
           const bg = g.createLinearGradient(0, 0, 0, 862 + EXTRA); bg.addColorStop(0, '#E9E5DD'); bg.addColorStop(1, '#CFC9BE');
           g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080 + EXTRA);
-          const k = ANGLED ? (EXTRA ? Math.min(1000 / h, 960 / w) : Math.min(660 / h, 800 / w)) : Math.min((664 + EXTRA) / h, (EXTRA ? 440 : 640) / w);
+          const k = ANGLED ? (EXTRA ? Math.min(1000 / h, 960 / w) : Math.min((660 - LIFT) / h, 800 / w)) : Math.min((664 - LIFT + EXTRA) / h, (EXTRA ? 440 : 640) / w);
           g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 16; g.shadowOffsetX = 6; g.shadowOffsetY = 8;   // tight: a wide shadow made the edge look blurred
           const cx = spec.country && !ANGLED ? 485 : ANGLED && !EXTRA ? 500 : 540;           // left of center: the panel must not touch the country badge
           if (ANGLED && !EXTRA && w > h) {          // a wide view of the sawn end: between the top badges and the country badge
             const k2 = Math.min(980 / w, 500 / h);
             g.drawImage(t, x0, y0, w, h, 540 - w * k2 / 2, 398 - h * k2 / 2, w * k2, h * k2);
           } else
-            g.drawImage(t, x0, y0, w, h, cx - w * k / 2, (ANGLED && !EXTRA ? 500 : ANGLED ? Math.max(590, 180 + h * k / 2) : 506 + EXTRA / 2) - h * k / 2, w * k, h * k);
+            g.drawImage(t, x0, y0, w, h, cx - w * k / 2, (ANGLED && !EXTRA ? 500 - LIFT / 2 : ANGLED ? Math.max(590, 180 + h * k / 2) : 506 + (EXTRA - LIFT) / 2) - h * k / 2, w * k, h * k);
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission, country: spec.country }).data;
         if (profile) { d.profile = profile; d.profileWidth = spec.width; }
+        d.bottomLift = LIFT;
         d.facts = [
           { top: 'Длина', bottom: spec.strip ? 'планки' : 'панели', value: spec.length + ' мм' },
           !profile && spec.width && { top: 'Ширина', bottom: spec.strip ? 'планки' : 'панели', value: spec.width + ' мм' },
@@ -154,7 +156,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
           og.drawImage(ov, 0, CUT, 1080, 1080 - CUT, 0, CUT + EXTRA, 1080, 1080 - CUT);
         } else CardGen.render(out, c, d);
         return out.toDataURL('image/jpeg', 0.95);
-      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + photoOf(it), EXTRA, ANGLED });
+      }, { it, spec, profile, surface: surfaceOf(it.nomenclature[0]), src: '/' + photoOf(it), EXTRA, ANGLED, LIFT });
       const name = [it.model, it.art, it.decor.replace(/ /g, '-')].join('_') + '.jpg';
       fs.mkdirSync(path.join(ROOT, DIR, OUT), { recursive: true });
       fs.writeFileSync(path.join(ROOT, DIR, OUT, name), Buffer.from(url.split(',')[1], 'base64'));
