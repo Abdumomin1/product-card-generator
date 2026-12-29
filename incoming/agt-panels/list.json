@@ -297,12 +297,15 @@
    "model": "LB-2250",
    "art": "735",
    "decor": "Matt Soft Touch Relax Green",
-   "confirmed": false,
+   "confirmed": true,
+   "angledOnly": true,
    "nomenclature": [
     "2.Group LB 2250 735 2,8*0,115 Matt Soft Touch Relax Green"
    ],
-   "files": [],
-   "note": "есть только интерьер, цвет стены темнее образца 735, контура профиля нет: нужно фото панели"
+   "files": [
+    "angled/LB-2250_735.webp"
+   ],
+   "note": "фото дилера viyar.pl (товар 129351), решение владельца 29.12.2026; цвет как на фото, образец завода светлее и зеленее"
   }
  ]
 }

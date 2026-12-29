@@ -26,6 +26,8 @@ const SPECS = {
   // Drawings LB-3783, LB-3821; E0 and TSE: the models' pages at www.agtwood.com, read on 2026-12-28 (the page gives 127 mm for LB-3821)
   'LB-3783': { ...BASE, th: 12, width: 158 },
   'LB-3821': { ...BASE, width: 128 },
+  // Size, material, E0 and TSE: the model's page at www.agtwood.com, read on 2026-12-29. No AGT drawing, so no profile badge.
+  'LB-2250': { ...BASE, th: 12, width: 115, noProfile: true },
   // End strips: size and material from the AGT brochure of the distributor Richelieu, width also in the 1C name.
   // No drawing, so no profile badge; the certificates are not confirmed for the strips, so no E0 and TSE.
   'LB-3771-A': { ...BASE, width: 35, emission: null, tse: false, strip: true },
@@ -69,7 +71,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
       if (ANGLED && !fs.existsSync(path.join(ROOT, photoOf(it)))) continue;
       const spec = SPECS[it.model];
       const profile = profiles[it.model];
-      if (!spec || (!profile && !spec.strip)) throw new Error('no sourced specs or profile for ' + it.model);
+      if (!spec || (!profile && !spec.strip && !spec.noProfile)) throw new Error('no sourced specs or profile for ' + it.model);
       const url = await page.evaluate(async ({ it, spec, profile, surface, src, EXTRA, ANGLED }) => {
         await CardGen.init();
         const brand = Object.assign({}, BRANDS.AGT, { title: it.model + ' {art} {decor}' });
@@ -116,7 +118,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         if (profile) { d.profile = profile; d.profileWidth = spec.width; }
         d.facts = [
           { top: 'Длина', bottom: spec.strip ? 'планки' : 'панели', value: spec.length + ' мм' },
-          spec.strip && { top: 'Ширина', bottom: 'планки', value: spec.width + ' мм' },
+          !profile && { top: 'Ширина', bottom: spec.strip ? 'планки' : 'панели', value: spec.width + ' мм' },
           { top: 'Материал', bottom: 'основы', value: spec.material },
           surface,                                                     // width is on the profile badge
           spec.tse && { top: 'Сертификат', bottom: 'качества', value: 'TSE' },
