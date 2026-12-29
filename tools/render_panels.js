@@ -114,7 +114,11 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
           const k = ANGLED ? (EXTRA ? Math.min(1000 / h, 960 / w) : Math.min(660 / h, 800 / w)) : Math.min((664 + EXTRA) / h, (EXTRA ? 440 : 640) / w);
           g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 16; g.shadowOffsetX = 6; g.shadowOffsetY = 8;   // tight: a wide shadow made the edge look blurred
           const cx = spec.country && !ANGLED ? 485 : ANGLED && !EXTRA ? 500 : 540;           // left of center: the panel must not touch the country badge
-          g.drawImage(t, x0, y0, w, h, cx - w * k / 2, (ANGLED && !EXTRA ? 500 : ANGLED ? Math.max(590, 180 + h * k / 2) : 506 + EXTRA / 2) - h * k / 2, w * k, h * k);
+          if (ANGLED && !EXTRA && w > h) {          // a wide view of the sawn end: between the top badges and the country badge
+            const k2 = Math.min(980 / w, 500 / h);
+            g.drawImage(t, x0, y0, w, h, 540 - w * k2 / 2, 398 - h * k2 / 2, w * k2, h * k2);
+          } else
+            g.drawImage(t, x0, y0, w, h, cx - w * k / 2, (ANGLED && !EXTRA ? 500 : ANGLED ? Math.max(590, 180 + h * k / 2) : 506 + EXTRA / 2) - h * k / 2, w * k, h * k);
         }
         const p = { factory: 'AGT', art: it.art, decor: it.decor, nom: it.nomenclature[0], specs: { th: spec.th } };
         const d = CardGen.cardData(p, brand, { emission: spec.emission, country: spec.country }).data;

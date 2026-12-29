@@ -13,6 +13,7 @@
 |---|---|---|
 | Фото декоров | [photos.md](photos.md) | `photos/manifest.json`, `tools/add_photo.py`, `tools/collect_*.py` |
 | Стеновые панели AGT (фото владельца, размеры, сертификаты) | [agt-panels.md](agt-panels.md) | `incoming/agt-panels/list.json`, `tools/render_panels.js` |
+| Панели AGT без чёткого фото: вид по чертежу и образцу | [agt-panels-views.md](agt-panels-views.md) | `tools/render_panel_view.py` |
 | Логотипы | [logos.md](logos.md) | `brands.js`, `card/logo-*.png` |
 | AGT: логотипы коллекций, характеристики | [agt.md](agt.md) | `brands.js`, `card/agt/`, `data/verified_products.json` |
 | Характеристики коллекций | [data/COLLECTIONS.md](../data/COLLECTIONS.md) | `data/collections.json` ← `maff-dealer-promo/specs/collections.xlsx` |
