@@ -4,7 +4,7 @@
 поэтому в `photos/manifest.json` их нет, а карточки (`cards/`) идут дилерам только после проверки владельцем.
 Пересобрать карточки: `node tools/render_panels.js`.
 
-**Каталог в боте (28.12.2026):** ячейка каталога — 3:4 и обрезает квадрат по бокам, поэтому туда идут карточки 1080×1440 из `cards-3x4/`:
+**Каталог в боте (28.12.2026):** ячейка каталога — 3:4 и обрезает квадрат по бокам, поэтому до 29.12.2026 туда шли карточки 1080×1440 из `cards-3x4/`:
 `node tools/render_panels.js --tall`. Имя файла на Диске — «Коллекция + Модель» из листа «Стеновые панели и профили» + `.jpg`.
 Цвет 734 — по образцу agt.com.tr. 3023 — оттенок по образцу, светлота как на фото: у снятой панели AGT она такая же, а экранный образец почти чёрный.
 
@@ -13,29 +13,8 @@
 У 390 цвет как на фото. 734 на старом фото вышла бежевой: исправлен баланс белого и яркость, свет по длине выровнен (дальний край был в тени), мелкие тени рельефа и доля тёплого тона снимка оставлены, торец МДФ не тронут.
 Ровный цвет образца по всей плёнке не делать: выглядит нарисованным (владелец, 28.12.2026). Квадратные 1080×1080 — `--angled --square` → `cards-angled-1x1/`.
 
-**Картинки для бота (28.12.2026):** 20 карточек загружены в черновик teletype «AGT стеновые панели», ссылки ниже — для столбца `Link`
-в `Nomenclature.xlsx`.
-
-- 2.Group LB 2050 390 2,8*0,14 Matt Stone Grey — https://img4.teletype.in/files/fa/cf/facfcdf0-5a08-4f3d-9f02-096300a9649e.jpeg
-- 2.Group LB 2050 734 2,8*0,14 Matt Soft  Touch White — https://img2.teletype.in/files/98/a4/98a464a5-1610-4acc-86af-3a4c8fbc5b53.jpeg
-- 1.Group LB 2200 248 2,8*0,1 Matt Teak — https://img2.teletype.in/files/95/5c/955c4900-12ce-4b58-82f0-a9b815b78092.jpeg
-- 2.Group LB 2200 397 2,8*0,1 Matt Natural touch oak — https://img2.teletype.in/files/5f/2e/5f2e25f1-5304-4ae7-a338-b5e85615f7d8.jpeg
-- 1.Group LB 3771 239 2,8*0,121 Matt Light Walnut — https://img4.teletype.in/files/76/b1/76b13ac6-c0e6-412c-9770-91191b4e382f.jpeg
-- 1.Group LB 3771 248 2,8*0,121 Matt Teak — https://img2.teletype.in/files/5e/1f/5e1f7bd1-2e31-43f6-a46a-79fe76602ed4.jpeg
-- Supramat LB 3771 3011 2,8*0,121 London Blues — https://img1.teletype.in/files/04/3f/043fede0-aeca-494c-be95-1eb1d962ce2e.jpeg
-- 2.Group LB 3771 723 2,8*0,121 Matt Soft Touch Black — https://img4.teletype.in/files/73/37/73375e7b-e1ca-4a52-9640-292128bc0a8e.jpeg
-- 2.Group LB 3771 734 2,8*0,121 Matt Soft Touch White — https://img3.teletype.in/files/2e/a2/2ea24718-9382-4ddc-87f6-9b573e31111e.jpeg
-- 1.Group LB 2050 369 2,8*0,14 Matt German Oak — https://img3.teletype.in/files/63/56/635615bb-4e7b-4aa9-bcca-beecc2b861a4.jpeg
-- 1.Group LB 3771 369 2,8*0,121 Matt German oak — https://img2.teletype.in/files/13/49/1349488b-b99a-4041-9e52-7e182ca0cdaf.jpeg
-- 1.Group LB 3771-A 248 2,8*0,035 Matt Teak — https://img2.teletype.in/files/d6/c1/d6c10f77-dea0-4879-b3b2-60daf1c15d65.jpeg
-- 1.Group LB 3771-B 248 2,8*0,038 Matt Teak — https://img2.teletype.in/files/98/4b/984ba8cb-7810-4997-8856-cc60df8e7a99.jpeg
-- Supramat LB 3783 3026 2,8*0,158 Rustic Red — https://img4.teletype.in/files/bd/e5/bde572ed-016f-4e4e-88ca-e748ef5d80a6.jpeg
-- 2.Group LB 3783 3037 2,8*0,158 Matt Teksas Oak — https://img3.teletype.in/files/60/a3/60a3a453-b0b0-4ded-9721-a5a07c7a7724.jpeg
-- Supramat LB 3821 3016 2,8*0,128 Pinky Daisy — https://img3.teletype.in/files/a9/08/a9088ad2-36be-4503-b8f8-aa8bfb84fd36.jpeg
-- Supramat LB 2050 3023 2,8*0,14 Dolphin Grey — https://img2.teletype.in/files/df/5f/df5f1005-0b83-438a-8a30-1c54c78f7668.jpeg
-- 1.Group LB 3783 231 2,8*0,158 Matt Bute White — https://img4.teletype.in/files/b0/5f/b05f7714-cf71-4e75-8456-adb1e6583f82.jpeg
-- Supramat LB 3821 3029 2,8*0,128 Glamorous Pasific — https://img2.teletype.in/files/1e/1c/1e1cda99-3484-4723-96d2-5317c215a35f.jpeg
-- 2.Group LB 2250 735 2,8*0,115 Matt Soft Touch Relax Green — https://img4.teletype.in/files/7a/40/7a40bcd9-a6cc-4c07-892c-b821ec79fa24.jpeg
+**Формат (владелец, 29.12.2026):** все 26 карточек AGT — 1:1 везде: в боте, в «Каталоге» и на компьютере. Ячейка «Каталога» обрезает квадрат по бокам,
+владелец видел и согласился. Карточки 3:4 остались в репозитории, но никуда не стоят. Ссылки для столбца `Link` — [agt-panels-links.md](agt-panels-links.md).
 
 **Без зерна (владелец, 28.12.2026):** `python tools/clean_panels.py` убирает шум камеры и пишет фото в `clean/`, карточки берут их оттуда;
 исходники не меняются. Однотонные (734, 723, 3011, 3023) — сильнее, у дерева — слабо, у камня 390 крапинка — это декор, там только резкость.
