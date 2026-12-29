@@ -306,6 +306,76 @@
     "angled/LB-2250_735.webp"
    ],
    "note": "фото дилера viyar.pl (товар 129351), решение владельца 29.12.2026; цвет как на фото, образец завода светлее и зеленее"
+  },
+  {
+   "model": "LB-2050",
+   "art": "3019",
+   "decor": "Sahara Cream",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "Supramat LB 2050 3019 2,8*0,14 Sahara Cream"
+   ],
+   "files": [
+    "angled/LB-2050_3019.webp"
+   ],
+   "note": "фото дилера viyar.pl, владелец поручил найти 29.12.2026, готовую карточку ещё не подтвердил"
+  },
+  {
+   "model": "LB-5014",
+   "art": "248",
+   "decor": "Matt Teak",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "1.Group LB 5014 248 2,8*0,134 Matt Teak"
+   ],
+   "files": [
+    "angled/LB-5014_248.webp"
+   ],
+   "note": "фото дилера viyar.pl, владелец поручил найти 29.12.2026, готовую карточку ещё не подтвердил"
+  },
+  {
+   "model": "LB-2050",
+   "art": "3063",
+   "decor": "3P Croco Grey",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "9.Group LB 2050 3063 2,8*0,14 3P Croco Grey"
+   ],
+   "files": [
+    "angled/LB-2050_3063.webp"
+   ],
+   "note": "картинка с сайта Maff maff.uz (интерьер с логотипом AGT), владелец поручил найти 29.12.2026, готовую карточку ещё не подтвердил"
+  },
+  {
+   "model": "LB-3786",
+   "art": "3057",
+   "decor": "3P Slate Grey",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "9.Group LB 3786 3057 2,8*0,158 3P Slate Grey"
+   ],
+   "files": [
+    "angled/LB-3786_3057.webp"
+   ],
+   "note": "картинка с сайта Maff maff.uz (интерьер с логотипом AGT), владелец поручил найти 29.12.2026, готовую карточку ещё не подтвердил; образец завода темнее"
+  },
+  {
+   "model": "LB-3821",
+   "art": "3058",
+   "decor": "3P Slate Coffe",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "9.Group LB 3821 3058 2,8*0,128 3P Slate Coffe"
+   ],
+   "files": [
+    "angled/LB-3821_3058.webp"
+   ],
+   "note": "картинка с сайта Maff maff.uz (интерьер с логотипом AGT), владелец поручил найти 29.12.2026, готовую карточку ещё не подтвердил"
   }
  ]
 }

@@ -28,6 +28,9 @@ const SPECS = {
   'LB-3821': { ...BASE, width: 128 },
   // Size, material, E0 and TSE: the model's page at www.agtwood.com, read on 2026-12-29. No AGT drawing, so no profile badge.
   'LB-2250': { ...BASE, th: 12, width: 115, noProfile: true },
+  'LB-5014': { ...BASE, width: 134, noProfile: true },
+  // The factory page and two dealers give 195 mm, the 1C name 0,158: no width until the owner settles it.
+  'LB-3786': { ...BASE, th: 12, width: null, noProfile: true },
   // End strips: size and material from the AGT brochure of the distributor Richelieu, width also in the 1C name.
   // No drawing, so no profile badge; the certificates are not confirmed for the strips, so no E0 and TSE.
   'LB-3771-A': { ...BASE, width: 35, emission: null, tse: false, strip: true },
@@ -118,7 +121,7 @@ const MIME = { '.js': 'text/javascript; charset=utf-8', '.html': 'text/html', '.
         if (profile) { d.profile = profile; d.profileWidth = spec.width; }
         d.facts = [
           { top: 'Длина', bottom: spec.strip ? 'планки' : 'панели', value: spec.length + ' мм' },
-          !profile && { top: 'Ширина', bottom: spec.strip ? 'планки' : 'панели', value: spec.width + ' мм' },
+          !profile && spec.width && { top: 'Ширина', bottom: spec.strip ? 'планки' : 'панели', value: spec.width + ' мм' },
           { top: 'Материал', bottom: 'основы', value: spec.material },
           surface,                                                     // width is on the profile badge
           spec.tse && { top: 'Сертификат', bottom: 'качества', value: 'TSE' },
