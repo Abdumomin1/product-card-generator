@@ -733,8 +733,13 @@
     { id: 'japandi', name: 'Джапанди' },
     { id: 'anor', name: 'Минимал и гранат' },
     { id: 'scandi', name: 'Сканди и книги' },
+    { id: 'boucle', name: 'Букле и мрамор' },
+    { id: 'kilim', name: 'Ковёр и икат' },
     { id: 'botanical', name: 'Фикус и джут' },
     { id: 'plov', name: 'Стол с пловом' },
+    { id: 'loft', name: 'Лофт и стекло' },
+    { id: 'choy', name: 'Чай и латунь' },
+    { id: 'wabisabi', name: 'Ваби-саби' },
   ];
   function loadProps(id) {
     if (id === '') return Promise.resolve([]);
