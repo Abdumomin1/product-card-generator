@@ -1,7 +1,7 @@
 # Панели AGT: ссылки для бота
 
-26 квадратных карточек в черновике teletype «AGT стеновые панели» (29.12.2026), ссылки — для столбца `Link` в `Nomenclature.xlsx`.
-Карточки LB 2200 стоят и на строках LB 2200-Y. Действуют последние 26 картинок черновика; первые 46 — прежние варианты, их ссылки есть в истории Git.
+28 квадратных карточек в черновике teletype «AGT стеновые панели» (29–30.12.2026), ссылки — для столбца `Link` в `Nomenclature.xlsx`.
+Карточки LB 2200 стоят и на строках LB 2200-Y. Действуют последние 28 картинок черновика; первые 46 — прежние варианты, их ссылки есть в истории Git.
 
 - 2.Group LB 3771 734 2,8*0,121 Matt Soft Touch White — https://img4.teletype.in/files/31/e1/31e1afd3-7efc-47bf-9f7c-152c3bcba55b.jpeg
 - 1.Group LB 3771 239 2,8*0,121 Matt Light Walnut — https://img2.teletype.in/files/d5/a3/d5a36122-8644-4f24-b227-cf8b7dc38929.jpeg
@@ -29,3 +29,5 @@
 - 9.Group LB 3786 3057 2,8*0,158 3P Slate Grey — https://img3.teletype.in/files/ac/99/ac990e90-46d2-40c8-b534-b6963235a8ef.jpeg
 - 9.Group LB 3821 3058 2,8*0,128 3P Slate Coffe — https://img4.teletype.in/files/f0/53/f053079d-c9e8-4263-b95c-23379ad585e2.jpeg
 - 2.Group LB 2050 231 2,8*0,14 Matt Plain White — https://img3.teletype.in/files/6b/97/6b975a5e-900f-4e24-bdc6-68943139a97b.jpeg
+- Supramat LB 3783 3019 2,8*0,158 Sahara Cream — https://img4.teletype.in/files/74/12/7412aafd-0326-4dc0-b37e-4b11b2547eaa.jpeg
+- Supramat LB 3783 3029 2,8*0,158 Glamorous Pasific — https://img1.teletype.in/files/c6/04/c604f584-20c8-45d7-8252-3a7c7c1e9e02.jpeg
