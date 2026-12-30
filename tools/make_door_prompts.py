@@ -5,15 +5,28 @@ of spisok.csv in the TZ folder. The prompts never ask the model for logos or tex
 """
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# The model once built a separate room on each side of the door. Words that invite that are not allowed in a scene.
+BANNED = re.compile(r"niche|alcove|window|curtain|corner of|in the corner|side wall|\bwalls\b|column|pillar|archway|open wardrobe", re.I)
+WALL = ("The wall, the most important rule after the door: the whole background is ONE single flat wall, seen straight on, running without a break "
+        "from the left edge of the image to the right edge. The door is set into this very wall. To the left of the door, above the door and to the right of the door "
+        "it is the same surface in the same plane, with the same colour and finish. One skirting board, one floor and, if a cornice is visible, one cornice run "
+        "in a straight level line across the whole image, interrupted only by the door. The wall never ends, turns, steps back or opens beside the door. "
+        "All furniture stands on the same floor directly in front of this wall, with its back to it, and all pictures and textiles hang on it. "
+        "There is only one room in the image: no niches, no alcoves, no recesses, no columns, no projecting wall pieces, no openings, no second room, "
+        "no side walls, no room corners and no windows in the frame.")
+FRONT = "A broad soft neutral light from behind the camera lights the door and the wall beside it."
+FADE = (" From there the wall dims smoothly and gradually towards the left and right edges and stays the same wall in the same colour, "
+        "with no hard edge between light and dark.")
 TIME = {
-    "утро": "Soft early morning daylight fills the room.",
-    "день": "Soft diffused daylight fills the room.",
-    "вечер": "It is evening: dusk outside, lamps glowing warmly at the sides of the room.",
-    "ночь": "It is night: darkness outside the window, lamps glowing warmly at the sides of the room, a cosy half-light in the corners.",
+    "утро": "Soft early morning daylight comes from behind the camera and lights the whole wall evenly.",
+    "день": "Soft diffused daylight comes from behind the camera and lights the whole wall evenly.",
+    "вечер": "It is evening, small lamps glow warmly beside the furniture. " + FRONT + FADE,
+    "ночь": "It is night, the mood is calm and cosy, small lamps glow warmly beside the furniture. " + FRONT + FADE,
 }
 
 
@@ -22,16 +35,17 @@ def prompt(p):
         "Photorealistic interior photograph, square 1:1, for a door catalogue. The attached photo shows the exact product: "
         "%s. Place this very door, unchanged, into the wall of the room described below." % p["look"],
         p.get("extra"),
+        WALL,
         "Composition: straight frontal eye-level view, vertical lines perfectly vertical. The door is closed and horizontally centred. "
-        "The top of its casing is at about 9% of the image height and its bottom edge at about 79%, so the whole door with its casing is visible, a strip of bare floor shows right below it "
-        "and the lowest fifth of the image is only floor with a rug. A strip of clear wall about a hand wide stays on both sides of the casing; "
-        "all furniture and objects stand beyond it, to the left and to the right. The upper left corner is plain wall.",
-        "Room: %s. It looks lived-in and designed by an interior stylist, with several layers of furniture, textiles, light and decor on both sides." % p["room"],
-        "Uzbek details, exactly these and no more: %s. They are the main accent of the decor: recognisable at first glance even on a phone screen, in saturated national colours, in sharp focus and well lit, placed beside the door at mid height, not on the floor and not cut off by the frame. They are authentic, natural in size and part of everyday life." % p["uz"],
+        "The top of its casing is at about 9% of the image height and its bottom edge at about 79%, so the whole door with its casing is visible and a strip of bare floor shows right below it. "
+        "The lowest fifth of the image is floor with a rug, nothing important lies there. The furniture starts about a hand's width away from the casing on both sides, "
+        "and between them the same wall is simply visible. The upper left area of the image is plain wall.",
+        "Room: %s. It looks lived-in and designed by an interior stylist, with layers of furniture, textiles, light and decor on both sides of the door, all in front of the one wall." % p["room"],
+        "Uzbek details, exactly these and no more: %s. They are the main accent of the decor: recognisable at first glance even on a phone screen, in saturated national colours, in sharp focus and well lit, close to the door but not touching it, not cut off by the frame. They are authentic, natural in size and part of everyday life." % p["uz"],
         "Light: %s The door itself is lit evenly by neutral white light and keeps exactly the colour of the attached photo. "
-        "Its surface is clean: sunbeams, lamp glow, coloured reflections and cast shadows fall only on the side walls and the floor. "
+        "Its surface is clean: no sunbeams, lamp glow, coloured reflections or cast shadows on it. "
         "The door is equally bright from top to bottom, with no darkening near the floor." % TIME[p["time"]],
-        "Style: editorial interior magazine photo, 35 mm lens, natural materials, true colours, sharp focus on the door.",
+        "Style: editorial interior magazine photo, 50 mm lens, flat frontal perspective, natural materials, true colours, sharp focus on the door.",
         "Keep the door identical to the attached photo: the same number, shape and position of panels, glass, inserts and lines, the same colour "
         "and grain, the same handle on the same side, the same hinges and casing. Books have blank spines and pictures are abstract ornaments. "
         "No people, no text, no letters, no logos, no watermarks.",
@@ -58,6 +72,9 @@ def main(folder):
             raise SystemExit("prompt for a waiting door: " + card["file"])
         if not (folder / r["Исходное фото"]).exists():
             raise SystemExit("no source photo: " + r["Исходное фото"])
+        bad = BANNED.search(p["room"] + " " + p["uz"])
+        if bad:
+            raise SystemExit("door %d: '%s' breaks the single wall" % (p["n"], bad.group()))
         r["Комната"], r["Время суток"] = p["ru"].lower(), p["time"]
         out += ["## %d. %s" % (p["n"], card["title"]), "%s, %s" % (p["ru"], p["time"]), "",
                 "- Приложить фото: `%s`" % r["Исходное фото"],
