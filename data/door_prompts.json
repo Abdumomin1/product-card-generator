@@ -1,18 +1,131 @@
 [
-{"n":1,"ru":"Спальня","time":"утро","look":"a warm greige-beige satin door with two raised-moulding panels, a tall one on top and a smaller one below, a black round-rosette lever handle on the left, black hinges on the right and a plain matching casing","room":"a neoclassical bedroom with soft olive walls and slim wall mouldings; the edge of an upholstered bed with layered linen on the left, a walnut chest of drawers with a table lamp on the right, long curtains and a wool rug","uz":"adras ikat cushions and a folded ikat throw on the bed; a hand-embroidered suzani hanging above the chest; a small blue-and-white piyola tea bowl by the lamp"},
-{"n":2,"ru":"Кухня со столовой","time":"день","look":"a completely smooth flat light greige door with a thin black aluminium edge around the leaf, a black round-rosette lever handle on the left, black hinges on the right and a plain matching casing","room":"a modern kitchen with a dining corner, terracotta-plaster walls; oak cabinets and open shelves with dishes on the left, a round dining table with two chairs and a pendant lamp on the right","uz":"a large ceramic lyagan platter of steaming plov on the table; a blue-and-white teapot with matching piyola tea bowls; a golden round non flatbread on an ikat runner"},
-{"n":3,"ru":"Детская","time":"день","look":"a pure bright white door; the upper panel is white frosted glass with a diamond lattice pattern, the lower one is a raised-moulding panel; a dark round-rosette lever handle on the left, dark hinges on the right","room":"a cosy child's room with a muted sage two-tone wall; a low wooden bed with soft bedding on the left, a shelf with wooden toys and baskets, a small table with a chair on the right, a round rug, a string of tiny lamps","uz":"a patchwork kurak quilt on the bed; an embroidered black-and-white doppi skullcap on the shelf; a small hand-painted clay whistle toy from Uzbek folk craft"},
-{"n":4,"ru":"Гостиная","time":"ночь","look":"a warm pinkish-brown walnut-caramel wood-grain door with one tall narrow glossy black glass strip on the left side of the leaf and four pairs of thin black horizontal lines on the right part; a square-rosette satin metal lever handle on the left","room":"a modern living room with deep blue-grey walls; a linen sofa with cushions and a floor lamp on the left, a low cabinet with books and a plant on the right, a window with the night city","uz":"a dark red Bukhara carpet; two khan-atlas silk ikat cushions on the sofa; a blue-and-white teapot with piyola bowls and a dish of dried apricots on a low table"},
-{"n":5,"ru":"Прихожая","time":"день","look":"a grey-olive wood-grain door with one tall narrow glossy black glass strip on the left side of the leaf and four pairs of thin black horizontal lines on the right part; a square-rosette satin metal lever handle on the left","room":"a welcoming entrance hall with warm cream walls and wooden slats; a bench with baskets and a coat rack with coats on the left, a slim console with a round mirror and a lamp on the right","uz":"an embroidered doppi skullcap on the console; a bright adras ikat scarf hanging on the rack; a narrow woven Uzbek runner rug"},
-{"n":6,"ru":"Гостиная в стиле лофт","time":"вечер","look":"a dark blue-grey concrete-texture door, not wood, with one tall narrow glossy black glass strip on the left side of the leaf and four pairs of thin dark horizontal lines on the right part; a square-rosette satin metal lever handle on the left","room":"a loft living room with light plaster and a brick accent; a cognac leather armchair with a floor lamp on the left, a black metal shelf with books, plants and records on the right","uz":"a geometric handwoven kilim; a turquoise Rishtan ceramic plate on the shelf; a two-string Uzbek dutar with a long thin neck and a pear-shaped ribbed wooden body on a stand"},
-{"n":7,"ru":"Спальня","time":"ночь","look":"a cream satin door with a single tall raised-moulding panel almost the full height of the leaf; a dark round-rosette lever handle on the left and a classic matching casing","room":"a calm neoclassical bedroom with deep green panelled walls; a bed with velvet headboard and layered bedding on the left, a dressing table with a mirror and a lamp on the right, a dark window with curtains","uz":"a suzani-embroidered bedspread; a carved wooden sandiq chest at the foot of the bed; a pierced ceramic lamp casting patterns on the side wall only"},
-{"n":8,"ru":"Столовая","time":"вечер","look":"a dark graphite matte door with a clear transparent glass lattice of exactly 12 panes, 3 columns by 4 rows, a plain rail at the bottom and a dark round-rosette lever handle on the left; a softly lit neighbouring room is visible through the clear glass","room":"an elegant dining room with warm ivory walls and mouldings; the end of a long wooden table with chairs on the right, a sideboard with candles and dishes on the left, a brass chandelier","uz":"a brass samovar on the sideboard; a lyagan platter of plov and a bowl of pomegranates on the table; an adras ikat table runner","extra":"The photo is cropped at the bottom: complete the door downwards with the same plain dark rail and casing."},
-{"n":9,"ru":"Домашний кабинет","time":"день","look":"a very dark grey, almost black wood-grain door with thin black horizontal lines grouped in pairs across the leaf; a square-rosette satin metal lever handle on the left","room":"a home office with light sand walls; a wooden desk with a lamp and a chair on the right, a tall bookcase with books and boxes on the left, a big plant and a rug","uz":"a carved wooden lauh book stand with an open blank-page book; a blue Rishtan vase; an adras ikat cushion on the chair"},
-{"n":10,"ru":"Комната школьника","time":"день","look":"a dark brown rustic oak wood-grain door with horizontal planks inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left","room":"a teenager's room with light grey-blue walls; a bed with a knitted throw on the left, a desk with a lamp, a globe and a shelf on the right, a football on the floor","uz":"a colourful varrak paper kite on the side wall; an ikat blanket on the bed; a doppi skullcap on the shelf"},
-{"n":11,"ru":"Кухня","time":"вечер","look":"a warm pinkish-brown walnut-caramel wood-grain door with two panels, one above the other, separated by a wide horizontal rail, and two narrow black glass inserts on the left, one in the upper part and one in the lower part; a square-rosette satin metal lever handle on the left","room":"a warm family kitchen with cream walls; dark green cabinets with a wooden worktop on the left, a small table with stools, hanging copper pans and a pendant lamp on the right","uz":"a basket of fresh samsa and stamped non bread; a blue-and-white teapot with piyola bowls; an ikat kitchen towel"},
-{"n":12,"ru":"Гардеробная","time":"день","look":"a grey-brown wood-grain door with horizontal planks and soft wavy grain inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left","room":"a neat dressing room with warm white walls; open wardrobes with clothes, boxes and built-in light on the left, a pouf, a tall mirror and a shoe shelf on the right","uz":"a striped ikat chapan robe on a hanger inside the wardrobe; a khan-atlas silk scarf over the pouf; two doppi skullcaps on a shelf"},
-{"n":13,"ru":"Классическая гостиная","time":"день","look":"a matte white door; the upper part is greyish-green satin frosted glass with a curved arched top and bottom, the lower part is a raised panel with a curved arched top; a dark round-rosette lever handle on the left","room":"a classic living room with dusty-blue walls and white mouldings; a curved velvet sofa with a side table on the left, a fireplace console with a mirror and flowers on the right","uz":"a silk Samarkand carpet; a carved ganch plaster niche with a turquoise vase; a tray with a teapot, piyola bowls and grapes"},
-{"n":14,"ru":"Спальня","time":"день","look":"a light grey satin door with two raised-moulding panels, a tall one on top and a small one below; a dark round-rosette lever handle on the left and a classic matching casing","room":"a bright bedroom with muted terracotta-rose walls; a bed with a linen headboard and many cushions on the left, an armchair with a floor lamp and a small table on the right","uz":"adras ikat cushions; a quilted kurpacha seat pad on the armchair; pomegranate branches in a clay vase"},
-{"n":15,"ru":"Кухня","time":"ночь","look":"a light cool-grey satin door with a single tall raised-moulding panel almost the full height of the leaf; a black round-rosette lever handle on the left and black hinges on the right","room":"a neoclassical kitchen with dark navy cabinets and a marble worktop on the left, a small table with two chairs and a glowing wall lamp on the right, a dark window","uz":"an embossed copper kumgan jug; painted Rishtan plates on an open shelf; a cut melon and grapes on a ceramic dish"},
-{"n":17,"ru":"Детская","time":"ночь","look":"a cream, clearly not white, satin door with a single tall panel framed by a wide decorative moulding, almost the full height of the leaf; a dark round-rosette lever handle on the left and a classic matching casing","room":"a nursery at bedtime with muted blue-green walls and white panelling; a baby cot with soft bedding on the left, an armchair with a throw and a small round table with a night lamp on the right, a dark window with tiny lamps","uz":"a painted wooden beshik cradle with an ikat cover as an accent in the corner; a felt camel toy; a small suzani on the side wall"}
+ {
+  "n": 1,
+  "ru": "Спальня",
+  "time": "утро",
+  "look": "a warm greige-beige satin door with two raised-moulding panels, a tall one on top and a smaller one below, a black round-rosette lever handle on the left, black hinges on the right and a plain matching casing",
+  "room": "a neoclassical bedroom with soft olive walls and slim wall mouldings; the edge of an upholstered bed with layered linen on the left, a walnut chest of drawers with a table lamp on the right, long curtains and a wool rug",
+  "uz": "a large hand-embroidered suzani with red and indigo rosettes hanging on the wall above the chest of drawers; bright adras ikat cushions and a folded ikat throw on the bed; a blue-and-white teapot with two piyola tea bowls on the chest"
+ },
+ {
+  "n": 2,
+  "ru": "Кухня со столовой",
+  "time": "день",
+  "look": "a completely smooth flat light greige door with a thin black aluminium edge around the leaf, a black round-rosette lever handle on the left, black hinges on the right and a plain matching casing",
+  "room": "a modern kitchen with a dining corner, terracotta-plaster walls; oak cabinets and open shelves with dishes on the left, a round dining table with two chairs and a pendant lamp on the right",
+  "uz": "a large ceramic lyagan platter heaped with steaming plov in the middle of the table; a blue-and-white cotton-flower teapot with matching piyola tea bowls; a golden round non flatbread on a bright ikat runner; painted Rishtan plates on the open shelves"
+ },
+ {
+  "n": 3,
+  "ru": "Детская",
+  "time": "день",
+  "look": "a pure bright white door; the upper panel is white frosted glass with a diamond lattice pattern, the lower one is a raised-moulding panel; a dark round-rosette lever handle on the left, dark hinges on the right",
+  "room": "a cosy child's room with a muted sage two-tone wall; a low wooden bed with soft bedding on the left, a shelf with wooden toys and baskets, a small table with a chair on the right, a round rug, a string of tiny lamps",
+  "uz": "a colourful patchwork kurak quilt covering the bed; a bright khan-atlas silk ikat curtain; an embroidered black-and-white doppi skullcap displayed at eye level on the shelf; a hand-painted clay whistle toy beside it"
+ },
+ {
+  "n": 4,
+  "ru": "Гостиная",
+  "time": "ночь",
+  "look": "a warm pinkish-brown walnut-caramel wood-grain door with one tall narrow glossy black glass strip on the left side of the leaf and four pairs of thin black horizontal lines on the right part; a square-rosette satin metal lever handle on the left",
+  "room": "a modern living room with deep blue-grey walls; a linen sofa with cushions and a floor lamp on the left, a low cabinet with books and a plant on the right, a window with the night city",
+  "uz": "a dark red Bukhara carpet hanging on the wall above the sofa, as in traditional Uzbek homes; bright khan-atlas silk ikat cushions on the sofa; a blue-and-white teapot with piyola bowls and a dish of dried apricots on the low cabinet"
+ },
+ {
+  "n": 5,
+  "ru": "Прихожая",
+  "time": "день",
+  "look": "a grey-olive wood-grain door with one tall narrow glossy black glass strip on the left side of the leaf and four pairs of thin black horizontal lines on the right part; a square-rosette satin metal lever handle on the left",
+  "room": "a welcoming entrance hall with warm cream walls and wooden slats; a bench with baskets and a coat rack with coats on the left, a slim console with a round mirror and a lamp on the right",
+  "uz": "a bright adras ikat scarf and an embroidered chapan robe hanging on the coat rack; an embroidered black-and-white doppi skullcap on the console under the mirror; a large painted Rishtan ceramic plate on the wall"
+ },
+ {
+  "n": 6,
+  "ru": "Гостиная в стиле лофт",
+  "time": "вечер",
+  "look": "a dark blue-grey concrete-texture door, not wood, with one tall narrow glossy black glass strip on the left side of the leaf and four pairs of thin dark horizontal lines on the right part; a square-rosette satin metal lever handle on the left",
+  "room": "a loft living room with light plaster and a brick accent; a cognac leather armchair with a floor lamp on the left, a black metal shelf with books, plants and records on the right",
+  "uz": "a geometric handwoven kilim; a turquoise Rishtan ceramic plate on the shelf; a two-string Uzbek dutar with a long thin neck and a pear-shaped ribbed wooden body on a stand"
+ },
+ {
+  "n": 7,
+  "ru": "Спальня",
+  "time": "ночь",
+  "look": "a cream satin door with a single tall raised-moulding panel almost the full height of the leaf; a dark round-rosette lever handle on the left and a classic matching casing",
+  "room": "a calm neoclassical bedroom with deep green panelled walls; a bed with velvet headboard and layered bedding on the left, a dressing table with a mirror and a lamp on the right, a dark window with curtains",
+  "uz": "a suzani-embroidered bedspread; a carved wooden sandiq chest at the foot of the bed; a pierced ceramic lamp casting patterns on the side wall only"
+ },
+ {
+  "n": 8,
+  "ru": "Столовая",
+  "time": "вечер",
+  "look": "a dark graphite matte door with a clear transparent glass lattice of exactly 12 panes, 3 columns by 4 rows, a plain rail at the bottom and a dark round-rosette lever handle on the left; a softly lit neighbouring room is visible through the clear glass",
+  "room": "an elegant dining room with warm ivory walls and mouldings; the end of a long wooden table with chairs on the right, a sideboard with candles and dishes on the left, a brass chandelier",
+  "uz": "a brass samovar on the sideboard; a lyagan platter of plov and a bowl of pomegranates on the table; an adras ikat table runner",
+  "extra": "The photo is cropped at the bottom: complete the door downwards with the same plain dark rail and casing."
+ },
+ {
+  "n": 9,
+  "ru": "Домашний кабинет",
+  "time": "день",
+  "look": "a very dark grey, almost black wood-grain door with thin black horizontal lines grouped in pairs across the leaf; a square-rosette satin metal lever handle on the left",
+  "room": "a home office with light sand walls; a wooden desk with a lamp and a chair on the right, a tall bookcase with books and boxes on the left, a big plant and a rug",
+  "uz": "a carved wooden lauh book stand with an open blank-page book; a blue Rishtan vase; an adras ikat cushion on the chair"
+ },
+ {
+  "n": 10,
+  "ru": "Комната школьника",
+  "time": "день",
+  "look": "a dark brown rustic oak wood-grain door with horizontal planks inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left",
+  "room": "a teenager's room with light grey-blue walls; a bed with a knitted throw on the left, a desk with a lamp, a globe and a shelf on the right, a football on the floor",
+  "uz": "a colourful varrak paper kite on the side wall; an ikat blanket on the bed; a doppi skullcap on the shelf"
+ },
+ {
+  "n": 11,
+  "ru": "Кухня",
+  "time": "вечер",
+  "look": "a warm pinkish-brown walnut-caramel wood-grain door with two panels, one above the other, separated by a wide horizontal rail, and two narrow black glass inserts on the left, one in the upper part and one in the lower part; a square-rosette satin metal lever handle on the left",
+  "room": "a warm family kitchen with cream walls; dark green cabinets with a wooden worktop on the left, a small table with stools, hanging copper pans and a pendant lamp on the right",
+  "uz": "a basket of fresh samsa and stamped non bread; a blue-and-white teapot with piyola bowls; an ikat kitchen towel"
+ },
+ {
+  "n": 12,
+  "ru": "Гардеробная",
+  "time": "день",
+  "look": "a grey-brown wood-grain door with horizontal planks and soft wavy grain inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left",
+  "room": "a neat dressing room with warm white walls; open wardrobes with clothes, boxes and built-in light on the left, a pouf, a tall mirror and a shoe shelf on the right",
+  "uz": "a striped ikat chapan robe on a hanger inside the wardrobe; a khan-atlas silk scarf over the pouf; two doppi skullcaps on a shelf"
+ },
+ {
+  "n": 13,
+  "ru": "Классическая гостиная",
+  "time": "день",
+  "look": "a matte white door; the upper part is greyish-green satin frosted glass with a curved arched top and bottom, the lower part is a raised panel with a curved arched top; a dark round-rosette lever handle on the left",
+  "room": "a classic living room with dusty-blue walls and white mouldings; a curved velvet sofa with a side table on the left, a fireplace console with a mirror and flowers on the right",
+  "uz": "a silk Samarkand carpet; a carved ganch plaster niche with a turquoise vase; a tray with a teapot, piyola bowls and grapes"
+ },
+ {
+  "n": 14,
+  "ru": "Спальня",
+  "time": "день",
+  "look": "a light grey satin door with two raised-moulding panels, a tall one on top and a small one below; a dark round-rosette lever handle on the left and a classic matching casing",
+  "room": "a bright bedroom with muted terracotta-rose walls; a bed with a linen headboard and many cushions on the left, an armchair with a floor lamp and a small table on the right",
+  "uz": "adras ikat cushions; a quilted kurpacha seat pad on the armchair; pomegranate branches in a clay vase"
+ },
+ {
+  "n": 15,
+  "ru": "Кухня",
+  "time": "ночь",
+  "look": "a light cool-grey satin door with a single tall raised-moulding panel almost the full height of the leaf; a black round-rosette lever handle on the left and black hinges on the right",
+  "room": "a neoclassical kitchen with dark navy cabinets and a marble worktop on the left, a small table with two chairs and a glowing wall lamp on the right, a dark window",
+  "uz": "an embossed copper kumgan jug; painted Rishtan plates on an open shelf; a cut melon and grapes on a ceramic dish"
+ },
+ {
+  "n": 17,
+  "ru": "Детская",
+  "time": "ночь",
+  "look": "a cream, clearly not white, satin door with a single tall panel framed by a wide decorative moulding, almost the full height of the leaf; a dark round-rosette lever handle on the left and a classic matching casing",
+  "room": "a nursery at bedtime with muted blue-green walls and white panelling; a baby cot with soft bedding on the left, an armchair with a throw and a small round table with a night lamp on the right, a dark window with tiny lamps",
+  "uz": "a painted wooden beshik cradle with an ikat cover as an accent in the corner; a felt camel toy; a small suzani on the side wall"
+ }
 ]

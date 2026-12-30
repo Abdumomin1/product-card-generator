@@ -27,7 +27,7 @@ def prompt(p):
         "and the lowest fifth of the image is only floor with a rug. A strip of clear wall about a hand wide stays on both sides of the casing; "
         "all furniture and objects stand beyond it, to the left and to the right. The upper left corner is plain wall.",
         "Room: %s. It looks lived-in and designed by an interior stylist, with several layers of furniture, textiles, light and decor on both sides." % p["room"],
-        "Uzbek details, exactly these and no more: %s. They are authentic, natural in size and part of everyday life." % p["uz"],
+        "Uzbek details, exactly these and no more: %s. They are the main accent of the decor: recognisable at first glance even on a phone screen, in saturated national colours, in sharp focus and well lit, placed beside the door at mid height, not on the floor and not cut off by the frame. They are authentic, natural in size and part of everyday life." % p["uz"],
         "Light: %s The door itself is lit evenly by neutral white light and keeps exactly the colour of the attached photo. "
         "Its surface is clean: sunbeams, lamp glow, coloured reflections and cast shadows fall only on the side walls and the floor." % TIME[p["time"]],
         "Style: editorial interior magazine photo, 35 mm lens, natural materials, true colours, sharp focus on the door.",
