@@ -390,6 +390,34 @@
     "angled/LB-2050_231.webp"
    ],
    "note": "вид панели построен по чертежу AGT и образцу декора завода (`tools/render_panel_view.py`), не фото; владелец поручил найти 29.12.2026 и просил чётко, карточку подтвердил 29.12.2026; фото этой панели не нашлось"
+  },
+  {
+   "model": "LB-3783",
+   "art": "3019",
+   "decor": "Sahara Cream",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "Supramat LB 3783 3019 2,8*0,158 Sahara Cream"
+   ],
+   "files": [
+    "angled/LB-3783_3019.webp"
+   ],
+   "note": "вид построен по чертежу завода (tools/render_panel_view.py), чёткого фото нет; цвет — по фото этой панели у дилера viyar.ua, образец завода бежевее; ждёт ответа владельца 30.12.2026"
+  },
+  {
+   "model": "LB-3783",
+   "art": "3029",
+   "decor": "Glamorous Pasific",
+   "confirmed": true,
+   "angledOnly": true,
+   "nomenclature": [
+    "Supramat LB 3783 3029 2,8*0,158 Glamorous Pasific"
+   ],
+   "files": [
+    "angled/LB-3783_3029.webp"
+   ],
+   "note": "вид построен по чертежу завода (tools/render_panel_view.py), чёткого фото нет; цвет как на карточке LB-3821 3029, образец завода зеленее; ждёт ответа владельца 30.12.2026"
   }
  ]
 }

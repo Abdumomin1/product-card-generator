@@ -1,6 +1,6 @@
 """Draws a wall panel in perspective from its cross-section and the factory's decor sample. Not a photo, no neural networks.
 
-Usage: python -I tools/render_panel_view.py <LB-2050|LB-3786|LB-3821> <sample.jpg> <LB-2050_3063> [r,g,b]
+Usage: python -I tools/render_panel_view.py <LB-2050|LB-3783|LB-3786|LB-3821> <sample.jpg> <LB-2050_3063> [r,g,b]
 r,g,b: mean colour, when a photo of the real panel disagrees with the sample (LB-3786 3057: 124,120,116).
 Used only when there is no sharp photo of the panel (docs/agt-panels.md). Shape: data/agt_profiles.json (AGT drawings);
 LB-3786 has no drawing, its outline is measured on the model's picture at www.agtwood.com (195 x 12 mm, read on 2026-12-29).
@@ -17,8 +17,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 LB3786 = [[0, 12], [0, 7.4], [14, 7.4], [14, 3.4], [8.2, 3.4], [8.2, 0], [86.9, 0], [87.3, 2.8], [94.3, 2.8], [97.8, 0], [176.5, 0],
           [176.5, 3.8], [195, 3.8], [195, 7.2], [180, 7.2], [180, 12]]
-PITCH = {'LB-2050': 127.2, 'LB-3821': 114.0, 'LB-3786': 180.2}      # one panel to the next, mm
-LENGTH, MM = {'LB-2050': 330, 'LB-3821': 300, 'LB-3786': 420}, 3.4   # visible length, mm; sample pixels per mm
+PITCH = {'LB-2050': 127.2, 'LB-3821': 114.0, 'LB-3786': 180.2, 'LB-3783': 140.0}      # one panel to the next, mm
+LENGTH, MM = {'LB-2050': 330, 'LB-3821': 300, 'LB-3786': 420, 'LB-3783': 340}, 3.4   # visible length, mm; sample pixels per mm
 W, SS = 1500, 3
 model, sample, name = sys.argv[1:4]
 rng = np.random.default_rng(7)
@@ -134,7 +134,7 @@ for j0 in range(0, h, 300):
         for s, e in zip(p, np.roll(p, -1, 0)):
             if s[1] != e[1]: k ^= ((s[1] > cy) != (e[1] > cy)) & (cx < (e[0] - s[0]) * (cy - s[1]) / (e[1] - s[1]) + s[0])
         ins |= k
-    k = (cx > PITCH[model]) & (cx < poly[:, 0].max() + 1.5) & (cy > 0) & (cy < th) & ~ins   # the slot inside the closed joint: a stray line on the cut
+    k = (cx > PITCH[model] - 1.5) & (cx < poly[:, 0].max() + 1.5) & (cy > 0) & (cy < th) & ~ins   # the slot inside the closed joint: a stray line on the cut
     for q in (1, -1):                                                 # only where there is material both above and below
         cover = np.zeros(cx.shape, bool)
         for p in polys:
