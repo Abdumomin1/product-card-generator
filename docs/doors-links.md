@@ -1,6 +1,6 @@
 # Двери: ссылки для бота
 
-49 картинок в неопубликованном черновике teletype «Двери для бота» (29.12.2026), ссылки для столбца `Link` в `Nomenclature.xlsx`.
+54 картинки в неопубликованном черновике teletype «Двери для бота» (29–30.12.2026), ссылки для столбца `Link` в `Nomenclature.xlsx`.
 Файлы: `incoming/doors/bot/`.
 
 - Classic Baguette Венеция ПО В3 Белый матовый Сатинато с рамкой — https://img3.teletype.in/files/22/84/22843235-f466-41b0-a66e-bed1feef9f7e.jpeg
@@ -52,3 +52,8 @@
 - Classic Baguette Неаполь ПГ B1 Белый матовый — https://img1.teletype.in/files/88/5c/885c54d5-1263-4060-b655-dd1929bc4c74.jpeg
 - Classic Baguette Неаполь ПГ B1 Матовый кремовый — https://img2.teletype.in/files/da/39/da398802-3ce7-4319-b682-bc216bb86d6a.jpeg
 - Classic Baguette Неаполь ПО B3 Серый матовый Сатинато с рамкой — https://img3.teletype.in/files/6a/43/6a43df1f-06ad-42bb-af86-6c478e3c10e6.jpeg
+- Неоклассико-12 Эксимер Keramik Beige — https://img1.teletype.in/files/88/f2/88f2c916-04da-4b46-823d-17985c48595b.jpeg
+- Порта-50 4AB Эксимер Keramik Valse — https://img1.teletype.in/files/01/6b/016b27df-6190-4a3d-a622-ceb680ea3c8a.jpeg
+- Классико-83 ПП Alaska White Crystal — https://img1.teletype.in/files/40/fe/40fe51e0-41f8-4239-95ba-592ff421f5de.jpeg
+- SP66 SP Орех карамель Черный лакобель — https://img3.teletype.in/files/e1/58/e1583073-430e-443b-83f3-0a0fa4efb576.jpeg
+- SP66 SP Светло-серый Черный лакобель — https://img4.teletype.in/files/bd/6f/bd6f654e-69f0-4a27-8190-7dfa37eba41d.jpeg
