@@ -7,11 +7,11 @@
 - ЭГГЕР → `card/logo-egger-official.png`, `logoSource: https://www.egger-russia.ru/`. Старый `logo-egger.png` удалён.
 - СВИСС КРОНО → `card/logo-swisskrono.png`, `logoSource: https://swisskrono.ru/`.
 - PORTIKA → `card/logo-portika.png`, но в `brands.js` **не подключён**: portika.ru — фабрика дверей, в «Каталоге»
-  её нет. Спросить владельца, будет ли генератор делать карточки дверей.
+  её нет. С 30.12.2026 стоит на карточках дверей (`data/door_cards.json`, [doors.md](doors.md)).
 - AGT → `card/logo-agt.png`, `logoSource: https://www.agt.com.tr/` (второй пакет логотипов, тоже 12.12.2026).
   Белый фон исходника убран, внутренний квадрат и просветы в буквах теперь прозрачные.
 - AGT, коллекции → `card/agt/*.png`, 10 логотипов (26.12.2026) — [agt.md](agt.md).
-- ZADOOR → `card/logo-zadoor.png`, совпадает с za-door.ru. Тоже двери, как PORTIKA: в `brands.js` не подключён.
+- ZADOOR → `card/logo-zadoor.png`, совпадает с za-door.ru. Тоже двери, как PORTIKA: в `brands.js` не подключён, стоит на карточках дверей.
 - JOSS BEAUMONT → `card/logo-joss-beaumont.png`, подключён. По решению владельца только надпись JOSS BEAUMONT,
   без «est 2016», подписи про завод и черты. Надпись совпадает с jossbeaumont.ru.
 - KRONOTEX → `card/logo-kronotex.png`, `logoSource: https://www.kronotex.ru/` (третий пакет, 12.12.2026).
