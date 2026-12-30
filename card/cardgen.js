@@ -762,12 +762,36 @@
    * Рисует карточку на canvas. photo — Image/Canvas/Bitmap с чистым фото декора.
    * Перед первым вызовом дождитесь CardGen.init().
    */
+  /** Плашка «Сделано в России» для дверей: rect — прямоугольный флаг, circle — круглый, small — одна низкая строка. */
+  function drawDoorRussia(g, kind) {
+    var small = kind === 'small', h = small ? 44 : 70, w = small ? 176 : 222, x = W - w, y = COMPACT_TOP - 52 - h;
+    var fh = small ? 24 : kind === 'circle' ? 50 : 40, fw = kind === 'circle' ? fh : fh * 1.5, fx = x + (small ? 18 : 22), fy = y + (h - fh) / 2;
+    g.save();
+    roundRect(g, x, y, w + 20, h, h / 2, 0, 0, h / 2);
+    g.fillStyle = CREAM; g.fill(); g.lineWidth = 4; g.strokeStyle = GOLD; g.stroke();
+    function shape() { if (kind === 'circle') { g.beginPath(); g.arc(fx + fh / 2, fy + fh / 2, fh / 2, 0, Math.PI * 2); } else roundRect(g, fx, fy, fw, fh, 3, 3, 3, 3); }
+    g.save(); shape(); g.clip();
+    ['#FFFFFF', '#0039A6', '#D52B1E'].forEach(function (c, i) { g.fillStyle = c; g.fillRect(fx, fy + i * fh / 3, fw, fh / 3 + 0.5); });
+    g.restore();
+    shape(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(17,44,71,0.45)'; g.stroke();      // иначе белая полоса сливается с плашкой
+    var tx = fx + fw + 12, tw = W - 10 - tx;
+    if (small) fitText(g, 'Россия', tx + tw / 2, y + h / 2 + 1, tw, 'normal', '700', 26, 16, NAVY);
+    else {
+      fitText(g, 'Сделано', tx + tw / 2, y + 23, tw, 'normal', '700', 25, 16, NAVY);
+      fitText(g, 'в России', tx + tw / 2, y + 49, tw, 'normal', '700', 25, 16, NAVY);
+    }
+    g.restore();
+  }
+
   /** Низкий блок для дверей (владелец, 30.12.2026): название и до 5 характеристик { value, caption } в один ряд, около 15 % высоты. */
   var COMPACT_TOP = 914;
   function drawCompact(g, d) {
-    g.save(); g.translate(W * 0.2, 126 + 690 * 0.2 - 26); g.scale(0.8, 0.8);      // страна — меньше и сразу над блоком
-    drawCountryBadge(g, d.country);
-    g.restore();
+    if (d.country === 'Россия') drawDoorRussia(g, d.flag || 'rect');
+    else {
+      g.save(); g.translate(W * 0.2, 126 + 690 * 0.2 - 26); g.scale(0.8, 0.8);      // страна — меньше и сразу над блоком
+      drawCountryBadge(g, d.country);
+      g.restore();
+    }
     smoothRect(g, 3, COMPACT_TOP, W - 6, H, 90, 90, 0, 0);
     g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
     g.letterSpacing = '1px';

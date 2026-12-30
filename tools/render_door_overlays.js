@@ -1,5 +1,5 @@
 /**
- * Transparent card overlays for doors: node tools/render_door_overlays.js <output folder>
+ * Transparent card overlays for doors: node tools/render_door_overlays.js <output folder> [rect|circle|small]
  * One PNG 1080x1080 per door of data/door_cards.json: factory logo, country badge, bottom panel with specs, drawn by
  * card/cardgen.js. The interiors are made elsewhere (Antigravity) and only get the overlay on top, so no text is typed there.
  * Needs Playwright with Chromium.
@@ -30,10 +30,10 @@ if (!OUT) { console.error('usage: node tools/render_door_overlays.js <output fol
       if (door.wait) { console.log('skip:', door.file, '-', door.wait); continue; }
       const logo = cfg.logos[door.factory];
       if (!logo) throw new Error('no official logo for ' + door.factory);
-      const url = await page.evaluate(async ({ door, logo, country, logoTab }) => {
+      const url = await page.evaluate(async ({ door, logo, country, flag, logoTab }) => {
         await CardGen.init();
         if (!await CardGen.asset(logo)) throw new Error('logo not loaded: ' + logo);
-        const d = { title: door.title, compact: true, country, facts: [{ value: door.th + ' мм', caption: 'Толщина' }].concat(door.facts), brand: { logo, logoTab, logoSource: 'docs/logos.md' } };
+        const d = { title: door.title, compact: true, country, flag, facts: [{ value: door.th + ' мм', caption: 'Толщина' }].concat(door.facts), brand: { logo, logoTab, logoSource: 'docs/logos.md' } };
         // the template is opaque: draw it over black and over white and recover the transparency
         const layer = (color) => {
           const f = document.createElement('canvas'); f.width = f.height = 1080;
@@ -49,7 +49,7 @@ if (!OUT) { console.error('usage: node tools/render_door_overlays.js <output fol
         }
         const out = document.createElement('canvas'); out.width = out.height = 1080; out.getContext('2d').putImageData(b, 0, 0);
         return out.toDataURL('image/png');
-      }, { door, logo, country: cfg.country, logoTab: cfg.logoTab });
+      }, { door, logo, country: cfg.country, flag: process.argv[3] || cfg.flag, logoTab: cfg.logoTab });
       fs.writeFileSync(path.join(OUT, door.file + '.png'), Buffer.from(url.split(',')[1], 'base64'));
       console.log('overlay:', door.file);
     }
