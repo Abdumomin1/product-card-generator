@@ -786,7 +786,7 @@
   /** Низкий блок для дверей (владелец, 30.12.2026): название и до 5 характеристик { value, caption } в один ряд, около 15 % высоты. */
   var COMPACT_TOP = 914;
   function drawCompact(g, d) {
-    if (d.country === 'Россия') drawDoorRussia(g, d.flag || 'rect');
+    if (d.country === 'Россия') drawDoorRussia(g, d.flag || 'circle');
     else {
       g.save(); g.translate(W * 0.2, 126 + 690 * 0.2 - 26); g.scale(0.8, 0.8);      // страна — меньше и сразу над блоком
       drawCountryBadge(g, d.country);
