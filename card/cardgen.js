@@ -762,6 +762,27 @@
    * Рисует карточку на canvas. photo — Image/Canvas/Bitmap с чистым фото декора.
    * Перед первым вызовом дождитесь CardGen.init().
    */
+  /** Низкий блок для дверей (владелец, 30.12.2026): название и до 5 характеристик { value, caption } в один ряд, около 15 % высоты. */
+  var COMPACT_TOP = 914;
+  function drawCompact(g, d) {
+    g.save(); g.translate(W * 0.2, 126 + 690 * 0.2 - 26); g.scale(0.8, 0.8);      // страна — меньше и сразу над блоком
+    drawCountryBadge(g, d.country);
+    g.restore();
+    smoothRect(g, 3, COMPACT_TOP, W - 6, H, 90, 90, 0, 0);
+    g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+    g.letterSpacing = '1px';
+    fitText(g, d.title, W / 2, COMPACT_TOP + 28, 900, 'italic', '900', 34, 22, TITLE);
+    g.letterSpacing = '0px';
+    var list = d.facts.slice(0, 5), n = list.length, pad = 24, gap = 10, w = (W - 2 * pad - (n - 1) * gap) / n;
+    list.forEach(function (f, i) {
+      var x = pad + i * (w + gap), y = COMPACT_TOP + 52;
+      smoothRect(g, x, y, w, 46, 23, 10, 23, 23);
+      g.lineWidth = 4; g.strokeStyle = NAVY; g.stroke();
+      fitText(g, f.value, x + w / 2, y + 24, w - 18, 'normal', '700', 28, 18, NAVY);
+      fitText(g, f.caption, x + w / 2, y + 65, w - 8, 'italic', '900', 21, 14, NAVY);
+    });
+  }
+
   function render(canvas, photo, d) {
     canvas.width = W; canvas.height = H;
     var g = canvas.getContext('2d');
@@ -782,17 +803,20 @@
     if (logo) {
       var cl = d.collectionLogo ? images[d.collectionLogo] : null;
       // ширина плашки — по логотипу: слева и справа одинаковый отступ LOGO_PAD
-      var ph = 100, lk = Math.min(1, 436 / logo.width, (ph - 24) / logo.height);
-      var lw = logo.width * lk, lh = logo.height * lk, lx = LOGO_PAD, pw = lw + 2 * LOGO_PAD;
+      // logoTab — высота плашки; меньше 100 только у дверей (владелец, 30.12.2026)
+      var ph = b.logoTab || 100, tk = ph / 100, lk = Math.min(1, 436 * tk / logo.width, 76 * tk / logo.height);
+      var lw = logo.width * lk, lh = logo.height * lk, lx = LOGO_PAD * tk, pw = lw + 2 * lx;
       var ck = cl ? Math.min(170 / cl.width, 60 / cl.height) : 0, clw = cl ? cl.width * ck : 0;
       if (cl) pw += 26 + clw;      // логотип завода + логотип коллекции, как на карточках владельца
-      smoothRect(g, -40, -40, pw + 40, ph + 40, 0, 0, 92, 0);
-      g.fillStyle = CREAM; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+      smoothRect(g, -40, -40, pw + 40, ph + 40, 0, 0, 92 * tk, 0);
+      g.fillStyle = CREAM; g.fill(); g.lineWidth = tk < 1 ? 4 : 6; g.strokeStyle = GOLD; g.stroke();
       g.drawImage(logo, lx, (ph - lh) / 2, lw, lh);
       if (cl) g.drawImage(cl, lx + lw + 26, (ph - cl.height * ck) / 2, clw, cl.height * ck);
     }
 
     if (d.profile && d.profile.length > 2) drawProfile(g, d.profile, d.profileWidth);
+
+    if (d.compact) { drawCompact(g, d); return canvas; }
 
     // Страна производства — справа над панелью
     drawCountryBadge(g, d.country || (d.madeInRussia ? 'Россия' : ''));

@@ -27,12 +27,13 @@ if (!OUT) { console.error('usage: node tools/render_door_overlays.js <output fol
     await page.goto('http://127.0.0.1:' + srv.address().port + '/');
     fs.mkdirSync(OUT, { recursive: true });
     for (const door of cfg.doors) {
+      if (door.wait) { console.log('skip:', door.file, '-', door.wait); continue; }
       const logo = cfg.logos[door.factory];
       if (!logo) throw new Error('no official logo for ' + door.factory);
-      const url = await page.evaluate(async ({ door, logo, country }) => {
+      const url = await page.evaluate(async ({ door, logo, country, logoTab }) => {
         await CardGen.init();
         if (!await CardGen.asset(logo)) throw new Error('logo not loaded: ' + logo);
-        const d = { title: door.title, th: String(door.th), facts: door.facts, water: [], bevel: null, country, brand: { logo, logoSource: 'docs/logos.md' } };
+        const d = { title: door.title, compact: true, country, facts: [{ value: door.th + ' мм', caption: 'Толщина' }].concat(door.facts), brand: { logo, logoTab, logoSource: 'docs/logos.md' } };
         // the template is opaque: draw it over black and over white and recover the transparency
         const layer = (color) => {
           const f = document.createElement('canvas'); f.width = f.height = 1080;
@@ -48,7 +49,7 @@ if (!OUT) { console.error('usage: node tools/render_door_overlays.js <output fol
         }
         const out = document.createElement('canvas'); out.width = out.height = 1080; out.getContext('2d').putImageData(b, 0, 0);
         return out.toDataURL('image/png');
-      }, { door, logo, country: cfg.country });
+      }, { door, logo, country: cfg.country, logoTab: cfg.logoTab });
       fs.writeFileSync(path.join(OUT, door.file + '.png'), Buffer.from(url.split(',')[1], 'base64'));
       console.log('overlay:', door.file);
     }
