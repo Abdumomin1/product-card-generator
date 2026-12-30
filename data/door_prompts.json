@@ -59,16 +59,16 @@
   "n": 8,
   "ru": "Столовая",
   "time": "вечер",
-  "look": "a dark graphite matte door with a clear transparent glass lattice of exactly 12 panes, 3 columns by 4 rows, a plain rail at the bottom and a dark round-rosette lever handle on the left; a softly lit neighbouring room is visible through the clear glass",
+  "look": "a dark graphite matte door with a glass lattice of exactly 12 equal upright panes, 3 columns by 4 rows, a plain rail at the bottom and a dark round-rosette lever handle on the left; a softly lit neighbouring room is visible through the clear glass",
   "room": "an elegant dining room with warm ivory walls and mouldings; the end of a long wooden table with chairs on the right, a sideboard with candles and dishes on the left, a brass chandelier",
   "uz": "a brass samovar on the sideboard; a lyagan platter of plov and a bowl of pomegranates on the table; an adras ikat table runner",
-  "extra": "The photo is cropped at the bottom: complete the door downwards with the same plain dark rail and casing."
+  "extra": "One difference from the attached photo: the glass is completely clear and transparent, not frosted. The lattice, its proportions and everything else stay exactly as in the photo."
  },
  {
   "n": 9,
   "ru": "Домашний кабинет",
   "time": "день",
-  "look": "a very dark grey, almost black wood-grain door with thin black horizontal lines grouped in pairs across the leaf; a square-rosette satin metal lever handle on the left",
+  "look": "a very dark grey, almost black wood-grain door with exactly four pairs of thin black horizontal lines across the leaf, eight lines in all, the two lines of a pair standing a hand's width apart; a square-rosette satin metal lever handle on the left",
   "room": "a home office with light sand walls; a wooden desk with a lamp and a chair on the right, a tall bookcase with books and boxes on the left, a big plant and a rug",
   "uz": "a carved wooden lauh book stand with an open blank-page book; a blue Rishtan vase; an adras ikat cushion on the chair"
  },
@@ -76,9 +76,9 @@
   "n": 10,
   "ru": "Комната школьника",
   "time": "день",
-  "look": "a dark brown rustic oak wood-grain door with horizontal planks inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left",
+  "look": "a dark brown rustic oak wood-grain door with eleven equal horizontal planks inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left",
   "room": "a teenager's room with light grey-blue walls; a bed with a knitted throw on the left, a desk with a lamp, a globe and a shelf on the right, a football on the floor",
-  "uz": "a colourful varrak paper kite on the side wall; an ikat blanket on the bed; a doppi skullcap on the shelf"
+  "uz": "a colourful varrak paper kite on the side wall; an ikat blanket on the bed; a small doppi skullcap (a real soft four-sided cap, about 17 cm wide, not a box) on the shelf"
  },
  {
   "n": 11,
@@ -92,9 +92,9 @@
   "n": 12,
   "ru": "Гардеробная",
   "time": "день",
-  "look": "a grey-brown wood-grain door with horizontal planks and soft wavy grain inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left",
+  "look": "a grey-brown wood-grain door with eleven equal horizontal planks and soft wavy grain inside a plain frame, solid, without glass; a square-rosette satin metal lever handle on the left",
   "room": "a neat dressing room with warm white walls; open wardrobes with clothes, boxes and built-in light on the left, a pouf, a tall mirror and a shoe shelf on the right",
-  "uz": "a striped ikat chapan robe on a hanger inside the wardrobe; a khan-atlas silk scarf over the pouf; two doppi skullcaps on a shelf"
+  "uz": "a striped ikat chapan robe on a hanger inside the wardrobe; a khan-atlas silk scarf over the pouf; two small doppi skullcaps (real soft four-sided caps, about 17 cm wide, not boxes) on a shelf"
  },
  {
   "n": 13,
@@ -108,7 +108,7 @@
   "n": 14,
   "ru": "Спальня",
   "time": "день",
-  "look": "a light grey satin door with two raised-moulding panels, a tall one on top and a small one below; a dark round-rosette lever handle on the left and a classic matching casing",
+  "look": "a light grey satin door with two panels, a tall one on top and a small one below; each panel has a grooved horizontal moulding above and below it and plain thin edges at the sides; a dark round-rosette lever handle on the left and a classic matching casing",
   "room": "a bright bedroom with muted terracotta-rose walls; a bed with a linen headboard and many cushions on the left, an armchair with a floor lamp and a small table on the right",
   "uz": "adras ikat cushions; a quilted kurpacha seat pad on the armchair; pomegranate branches in a clay vase"
  },
