@@ -19,9 +19,9 @@
   "n": 3,
   "ru": "Детская",
   "time": "день",
-  "look": "a pure bright white door; the upper panel is white frosted glass with a diamond lattice pattern, the lower one is a raised-moulding panel; a dark round-rosette lever handle on the left, dark hinges on the right",
+  "look": "a pure bright white door; the upper panel is white frosted glass with a diamond lattice pattern, the lower one is a completely flat smooth recessed panel inside a single plain bevelled frame, without any second moulding or raised centre; a thin dark line runs around both frames; a dark round-rosette lever handle on the left, dark hinges on the right",
   "room": "a cosy child's room with a muted sage two-tone wall; a low wooden bed with soft bedding on the left, a shelf with wooden toys and baskets, a small table with a chair on the right, a round rug, a string of tiny lamps",
-  "uz": "a colourful patchwork kurak quilt covering the bed; a bright khan-atlas silk ikat curtain; an embroidered black-and-white doppi skullcap displayed at eye level on the shelf; a hand-painted clay whistle toy beside it"
+  "uz": "a colourful patchwork kurak quilt covering the bed; a bright khan-atlas silk ikat curtain; an embroidered black-and-white doppi skullcap (a real soft four-sided cap with fine stitched ornament, about 17 cm wide, that is about one twelfth of the door height, not a box) on the shelf; a hand-painted clay whistle toy beside it"
  },
  {
   "n": 4,
@@ -37,7 +37,7 @@
   "time": "день",
   "look": "a grey-olive wood-grain door with one tall narrow glossy black glass strip on the left side of the leaf and four pairs of thin black horizontal lines on the right part; a square-rosette satin metal lever handle on the left",
   "room": "a welcoming entrance hall with warm cream walls and wooden slats; a bench with baskets and a coat rack with coats on the left, a slim console with a round mirror and a lamp on the right",
-  "uz": "a bright adras ikat scarf and an embroidered chapan robe hanging on the coat rack; an embroidered black-and-white doppi skullcap on the console under the mirror; a large painted Rishtan ceramic plate on the wall"
+  "uz": "a bright adras ikat scarf and an embroidered chapan robe hanging on the coat rack; an embroidered black-and-white doppi skullcap (a real soft four-sided cap with fine stitched ornament, about 17 cm wide, that is about one twelfth of the door height, not a box) on the console under the mirror; a large painted Rishtan ceramic plate on the wall"
  },
  {
   "n": 6,
