@@ -52,7 +52,7 @@
       // шрифты плашки «Made in Uzbekistan» (лицензия OFL — card/*.OFL.txt)
       return new FontFace(f[0], 'url(' + DIR + f[1] + ')').load().then(function (x) { document.fonts.add(x); }, function () {});
     }));
-    var pics = ['icon-water.png', 'icon-bevel.png', 'icon-nobevel.png', 'made-in-russia.png', 'made-in-turkiye.png'].map(asset);
+    var pics = ['icon-water.png', 'icon-bevel.png', 'icon-nobevel.png', 'made-in-russia.png', 'made-in-turkiye.png', 'made-in-russia-ru.png'].map(asset);
     ready = Promise.all(fonts.concat(pics));
     return ready;
   }
@@ -762,32 +762,15 @@
    * Рисует карточку на canvas. photo — Image/Canvas/Bitmap с чистым фото декора.
    * Перед первым вызовом дождитесь CardGen.init().
    */
-  /** «Сделано в России» для дверей (владелец, 30.12.2026): развевающийся флаг во всю высоту плашки. Рисунок свой: «птичка» РЭЦ — только по сертификату. */
+  /** «Сделано в России» для дверей (владелец, 30.12.2026): знак RU Студии Лебедева, лицензия открытая. Форму и пропорции не менять, только цвет. */
   function drawDoorRussia(g) {
-    var h = 76, w = 250, x = W - w, y = COMPACT_TOP - 52 - h, left = x - 6, span = 110, n = 60;
-    var edges = [-14, h * 0.35, h * 0.67, h + 14];
-    function tab() { roundRect(g, x, y, w + 20, h, h / 2, 0, 0, h / 2); }
-    function wave(k, edge) { g.lineTo(left + k / n * span, y + edge + 7 * Math.sin(k / n * Math.PI * 1.75 + 0.5)); }
+    var im = images['made-in-russia-ru.png'];
+    if (!im) return;
+    var h = 76, mh = 52, mw = im.width * mh / im.height, w = mw + 54, x = W - w, y = COMPACT_TOP - 52 - h;
     g.save();
-    tab(); g.fillStyle = CREAM; g.fill();
-    g.save(); tab(); g.clip();
-    ['#FFFFFF', '#0039A6', '#D52B1E'].forEach(function (c, i) {
-      var k;
-      g.beginPath();
-      for (k = 0; k <= n; k++) wave(k, edges[i]);
-      for (k = n; k >= 0; k--) wave(k, edges[i + 1] + (i < 2 ? 1 : 0));
-      g.closePath(); g.fillStyle = c; g.fill();
-    });
-    var shade = g.createLinearGradient(left, 0, left + span, 0);      // складки ткани
-    [[0, 0.10], [0.3, 0], [0.55, 0.16], [0.8, 0], [1, 0.10]].forEach(function (a) { shade.addColorStop(a[0], 'rgba(17,44,71,' + a[1] + ')'); });
-    g.fillStyle = shade; g.fillRect(left, y, span, h);
-    g.beginPath(); g.moveTo(x + 96, y - 4); g.bezierCurveTo(x + 74, y + h * 0.35, x + 112, y + h * 0.62, x + 86, y + h + 4);
-    g.lineTo(W + 20, y + h + 4); g.lineTo(W + 20, y - 4); g.closePath();
-    g.fillStyle = CREAM; g.fill(); g.lineWidth = 3; g.strokeStyle = GOLD; g.stroke();
-    g.restore();
-    tab(); g.lineWidth = 4; g.strokeStyle = GOLD; g.stroke();
-    fitText(g, 'Сделано', x + 171, y + 25, 130, 'normal', '700', 26, 16, NAVY);
-    fitText(g, 'в России', x + 171, y + 51, 130, 'normal', '700', 26, 16, NAVY);
+    roundRect(g, x, y, w + 20, h, h / 2, 0, 0, h / 2);
+    g.fillStyle = CREAM; g.fill(); g.lineWidth = 4; g.strokeStyle = GOLD; g.stroke();
+    g.drawImage(im, x + 32, y + (h - mh) / 2, mw, mh);
     g.restore();
   }
 
